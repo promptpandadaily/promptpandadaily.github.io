@@ -1,0 +1,40 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import LessonPlayer from '@/components/LessonPlayer.tsx';
+import { LESSONS, TRACKS, type Lesson } from '@/data/curriculum';
+import { withBase } from '@/lib/url';
+
+export function getStaticPaths() {
+  return LESSONS.map((lesson, idx) => ({
+    params: { slug: lesson.slug },
+    props: {
+      lesson,
+      prev: idx > 0 ? { slug: LESSONS[idx - 1].slug, title: LESSONS[idx - 1].title } : undefined,
+      next: idx < LESSONS.length - 1 ? { slug: LESSONS[idx + 1].slug, title: LESSONS[idx + 1].title } : undefined,
+    },
+  }));
+}
+
+interface Props {
+  lesson: Lesson;
+  prev?: { slug: string; title: string };
+  next?: { slug: string; title: string };
+}
+
+const { lesson, prev, next } = Astro.props;
+const track = TRACKS.find((t) => t.id === lesson.trackId);
+---
+
+<BaseLayout title={`${lesson.title} — Prompt Panda`} description={lesson.summary}>
+  <section class="pp-container py-10 sm:py-14 space-y-5">
+    <nav class="text-xs font-code flex flex-wrap items-center gap-2 no-print" style="color: var(--ink-muted);">
+      <a href={withBase('/tracks')} class="hover:underline">Tracks</a>
+      <span>/</span>
+      <span>Track {track?.number}: {track?.title}</span>
+      <span>/</span>
+      <span style="color: var(--ink);">{lesson.title}</span>
+    </nav>
+
+    <LessonPlayer client:load lesson={lesson} prev={prev} next={next} baseUrl={import.meta.env.BASE_URL || '/'} />
+  </section>
+</BaseLayout>

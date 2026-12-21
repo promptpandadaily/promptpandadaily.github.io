@@ -1,0 +1,27 @@
+{
+  "lastUpdated": "2026-12-21",
+  "note": "Updated cleanly via src/data/news.json (ready for daily GitHub Actions automation).",
+  "items": [
+    {
+      "date": "2026-12-21",
+      "tag": "Local AI",
+      "title": "Quantized 8B–14B open-weight coding models now run comfortably inside 8 GB VRAM laptops",
+      "summary": "Better Q4_K_M quantization and faster KV-cache handling make offline flight coding and private document RAG practical on student hardware.",
+      "url": "/local-ai-lab"
+    },
+    {
+      "date": "2026-12-18",
+      "tag": "Agents & MCP",
+      "title": "Model Context Protocol (MCP) becomes the standard bridge for enterprise AI deployments",
+      "summary": "Forward Deployed Engineers now connect LLMs to SQL databases, issue trackers, and internal docs using typed, least-privilege MCP servers.",
+      "url": "/tracks/prompting-and-rag"
+    },
+    {
+      "date": "2026-12-14",
+      "tag": "AI Security",
+      "title": "OWASP LLM Top 10 highlights indirect prompt injection and excessive agency as top 2026 risks",
+      "summary": "Every production AI app needs input sandboxing, output validation, secret isolation, and explicit human approval gates for destructive actions.",
+      "url": "/tracks/owasp-llm-security"
+    }
+  ]
+}

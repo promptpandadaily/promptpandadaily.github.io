@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import LocalAiLabApp from '@/components/LocalAiLabApp.tsx';
+---
+
+<BaseLayout
+  title="Local & Offline AI Lab — Prompt Panda"
+  description="Interactive RAM/VRAM model recommender, KV-cache visualizer, all 9 local LLM runtimes, 6 open-weight families, and the offline flight coding checklist."
+>
+  <section class="pp-container py-12 sm:py-16 space-y-8">
+    <div class="max-w-3xl space-y-3">
+      <div class="pp-eyebrow">Track 05 · Offline &amp; Private AI</div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold">
+        Local AI <span class="font-editorial font-normal" style="color: var(--accent);">Lab.</span>
+      </h1>
+      <p class="text-base sm:text-lg leading-relaxed" style="color: var(--ink-secondary);">
+        Run private AI models straight on your computer with zero internet or API bills. Test your exact hardware, explore every major runtime and model family, and verify KV-cache headroom visually.
+      </p>
+    </div>
+
+    <LocalAiLabApp client:load />
+  </section>
+</BaseLayout>

@@ -1,0 +1,45 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TracksExplorer from '@/components/TracksExplorer.tsx';
+import news from '@/data/news.json';
+import { withBase } from '@/lib/url';
+---
+
+<BaseLayout title="All 9 Tracks — Prompt Panda" description="Complete self-paced curriculum from Class 2–3 basics to Harvard CS50, MIT Math, Stanford ML, Cybersecurity & FDE.">
+  <section class="pp-container py-12 sm:py-16 space-y-10">
+    <div class="max-w-3xl space-y-3">
+      <div class="pp-eyebrow">Complete Self-Paced Blueprint · Zero Forced Deadlines</div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold">
+        All 9 learning <span class="font-editorial font-normal" style="color: var(--accent);">tracks.</span>
+      </h1>
+      <p class="text-base sm:text-lg leading-relaxed" style="color: var(--ink-secondary);">
+        One unified curriculum from basic digital logic to real production engineering and certification readiness. Start with our flagship <strong>12-lesson Python Mastery course</strong>, or filter by your goal below.
+      </p>
+    </div>
+
+    <TracksExplorer client:load baseUrl={import.meta.env.BASE_URL || '/'} />
+
+    <!-- Automated-ready AI News Section -->
+    <section id="news" class="pt-8 border-t space-y-5" style="border-color: var(--border);">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="pp-eyebrow">Signal Over Hype</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-0.5">Curated AI Updates</h2>
+        </div>
+        <span class="text-xs font-code" style="color: var(--ink-muted);">Last updated: {news.lastUpdated}</span>
+      </div>
+      <div class="grid md:grid-cols-3 gap-4">
+        {news.items.map((item) => (
+          <a href={withBase(item.url)} class="pp-card pp-card-hover p-5 space-y-2">
+            <div class="flex items-center justify-between text-[0.68rem] font-code">
+              <span class="pp-badge">{item.tag}</span>
+              <span style="color: var(--ink-muted);">{item.date}</span>
+            </div>
+            <h3 class="font-extrabold text-base leading-snug">{item.title}</h3>
+            <p class="text-xs leading-relaxed" style="color: var(--ink-secondary);">{item.summary}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </section>
+</BaseLayout>

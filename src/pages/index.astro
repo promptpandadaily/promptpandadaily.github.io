@@ -1,0 +1,205 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { withBase } from '@/lib/url';
+import HeroSearch from '@/components/HeroSearch.tsx';
+import AnimatedTerminal from '@/components/AnimatedTerminal.tsx';
+import StartingLineSlider from '@/components/StartingLineSlider.tsx';
+import SqlJoinVisualizer from '@/components/SqlJoinVisualizer.tsx';
+import { TRACKS } from '@/data/curriculum';
+import { PYTHON_LESSONS } from '@/data/python-course';
+import { GLOSSARY } from '@/data/glossary';
+import { CERTIFICATIONS } from '@/data/certifications';
+
+const baseUrl = import.meta.env.BASE_URL || '/';
+const previewCards = [
+  {
+    eyebrow: 'Track 00 · Zero Start',
+    title: 'Computers, Kids Logic & Day 0 Setup',
+    desc: 'From Class 2–3 basics and Scratch loops to installing VS Code, understanding shell & PATH, and debugging calmly.',
+    href: '/tracks/day-0-setup-path-debugging',
+    badge: '3 full lessons',
+  },
+  {
+    eyebrow: 'Track 01 · Flagship Full Course',
+    title: 'Python Mastery (12 Sequential Lessons)',
+    desc: 'Real step-by-step teaching from print() and variables to loops, lists, dicts, functions, files, OOP, pytest & APIs.',
+    href: '/courses/python-mastery',
+    badge: 'Full Course Live',
+  },
+  {
+    eyebrow: 'Track 07 · Computer Doctor',
+    title: 'Cybersecurity & OWASP LLM Top 10',
+    desc: 'Defend real apps against SQL injection, XSS, IDOR, prompt injection, and excessive agent agency.',
+    href: '/tracks/owasp-llm-security',
+    badge: 'Security+ Aligned',
+  },
+  {
+    eyebrow: 'Track 08 · Career Capstone',
+    title: 'Forward Deployed Engineer (FDE)',
+    desc: 'Turn messy data into evaluated, secure, production AI deployments with scoping docs, ROI summaries & cert paths.',
+    href: '/tracks/fde-delivery-and-certifications',
+    badge: 'AWS AI · CS50',
+  },
+];
+---
+
+<BaseLayout title="Prompt Panda — Self-Paced AI, Coding, Cyber & FDE School">
+  <!-- SECTION 1: HERO (Aligned container width, zero overlap!) -->
+  <section class="pp-paper-grid pt-14 pb-16 sm:pt-20 sm:pb-24 border-b" style="border-color: var(--border);">
+    <div class="pp-container space-y-8 pp-reveal">
+      <div class="space-y-5 max-w-3xl">
+        <div class="pp-eyebrow">100% English · Free &amp; Self-Paced · Ages 5 to 60+</div>
+        <h1 class="font-extrabold tracking-tight" style="font-size: clamp(2.5rem, 6.2vw, 4.75rem); line-height: 1.03;">
+          Learn coding &amp; AI from <span class="font-editorial font-normal" style="color: var(--accent);">zero</span> — every term explained.
+        </h1>
+        <p class="text-base sm:text-lg max-w-2xl leading-relaxed" style="color: var(--ink-secondary);">
+          Never get told to spell <em>“airplane”</em> without learning A-B-C first. Open one calm desk to learn real Python, SQL JOINs, terminal commands, Cybersecurity, Local AI, and Forward Deployed Engineering — at your own pace, ready for real certification exams.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href={withBase('/courses/python-mastery')} class="pp-pill-primary">
+            Start Python Mastery (12 Lessons) <span aria-hidden="true">→</span>
+          </a>
+          <a href={withBase('/terminal-reference')} class="pp-pill-ghost">
+            Terminal Atlas
+          </a>
+          <a href={withBase('/glossary')} class="pp-pill-ghost">
+            A-Z Dictionary
+          </a>
+        </div>
+      </div>
+
+      <!-- Exact-width aligned Search + Animated Terminal + 4-Stat Strip -->
+      <div class="space-y-4">
+        <HeroSearch client:load baseUrl={baseUrl} />
+        <AnimatedTerminal client:load baseUrl={baseUrl} />
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-1">
+          {[
+            [`${TRACKS.length}`, 'structured tracks'],
+            [`${PYTHON_LESSONS.length}`, 'Python lessons live'],
+            [`${GLOSSARY.length}+`, 'clickable A-B-C terms'],
+            [`${CERTIFICATIONS.length}`, 'cert exam paths'],
+          ].map(([num, label]) => (
+            <div class="pp-card px-4 py-3.5 text-center sm:text-left" style="background: var(--bg-elevated);">
+              <div class="text-2xl font-extrabold tabular-nums" style="color: var(--ink);">{num}</div>
+              <div class="text-xs font-code" style="color: var(--ink-muted);">{label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: STARTING LINE SLIDER -->
+  <section class="pp-container py-16 sm:py-20 space-y-6">
+    <div class="max-w-2xl space-y-2">
+      <div class="pp-eyebrow">Personalized Entry Point</div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold">
+        Where is your <span class="font-editorial font-normal" style="color: var(--accent);">starting line?</span>
+      </h2>
+      <p class="text-sm sm:text-base" style="color: var(--ink-secondary);">
+        Whether you are 6 years old, switching careers at 30 with a science degree, or exploring AI safely at 60+ — slide to your lane.
+      </p>
+    </div>
+    <StartingLineSlider client:visible baseUrl={baseUrl} />
+  </section>
+
+  <!-- SECTION 3: LIVE INTERACTIVE TEACHING SHOWCASE -->
+  <section class="pp-container py-8 sm:py-12 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="max-w-2xl space-y-2">
+        <div class="pp-eyebrow">See How It Actually Works</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold">
+          Don’t just read code. <span class="font-editorial font-normal" style="color: var(--accent);">Watch it run.</span>
+        </h2>
+        <p class="text-sm sm:text-base" style="color: var(--ink-secondary);">
+          Click any JOIN button below to watch real rows match, disappear, or fill with NULL right before your eyes.
+        </p>
+      </div>
+      <a href={withBase('/tracks/sql-joins-deep-dive')} class="pp-pill-ghost !text-xs shrink-0 self-start">
+        Open full SQL lesson →
+      </a>
+    </div>
+    <SqlJoinVisualizer client:visible />
+  </section>
+
+  <!-- SECTION 4: CURRICULUM PREVIEW (4 curated cards, zero clutter!) -->
+  <section class="pp-container py-16 sm:py-20 space-y-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="space-y-2 max-w-2xl">
+        <div class="pp-eyebrow">Zero Fake Templates</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold">
+          Real depth, <span class="font-editorial font-normal" style="color: var(--accent);">one track</span> at a time.
+        </h2>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href={withBase('/languages')} class="pp-pill-ghost !text-xs">Which coding language?</a>
+        <a href={withBase('/tracks')} class="pp-pill-primary !text-xs">Explore all 9 tracks →</a>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5">
+      {previewCards.map((c) => (
+        <a href={withBase(c.href)} class="group pp-card pp-card-hover p-6 sm:p-7 flex flex-col justify-between gap-5">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-[0.7rem] font-code font-bold uppercase tracking-wider" style="color: var(--teal);">{c.eyebrow}</span>
+              <span class="pp-badge">{c.badge}</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold group-hover:underline">{c.title}</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">{c.desc}</p>
+          </div>
+          <span class="text-xs font-code font-bold" style="color: var(--accent-ink);">Start learning →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- SECTION 5: LOCAL AI LAB FEATURE -->
+  <section class="pp-container py-6">
+    <div class="pp-surface-dark p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-8">
+      <div class="space-y-3 max-w-xl">
+        <div class="text-xs font-code uppercase tracking-widest text-teal-300">Offline AI Lab · 9 Runtimes · 6 Model Families</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+          Private AI on your laptop, even on <span class="font-editorial font-normal text-violet-300">Airplane Mode.</span>
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          Check your exact RAM &amp; GPU VRAM, understand KV-cache limits visually, copy 1-click install commands for LM Studio or Ollama, and follow the 6-hour offline coding checklist.
+        </p>
+      </div>
+      <a href={withBase('/local-ai-lab')} class="pp-pill-light shrink-0 self-start md:self-center">
+        Open VRAM Checker →
+      </a>
+    </div>
+  </section>
+
+  <!-- SECTION 6: CERTIFICATIONS, PROJECTS & PROGRESS -->
+  <section class="pp-container pt-16 pb-6">
+    <div class="grid md:grid-cols-3 gap-5">
+      <a href={withBase('/dashboard#certs')} class="pp-card pp-card-hover p-6 space-y-2.5">
+        <div class="pp-eyebrow">Verified Exams</div>
+        <h3 class="text-xl font-extrabold">Certification Readiness</h3>
+        <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+          Mapped cleanly to Harvard CS50x/P/SQL/AI/Cyber, freeCodeCamp, AWS AI Practitioner, Google ACE, AI-900 &amp; Security+.
+        </p>
+        <div class="text-xs font-code font-bold pt-2" style="color: var(--teal);">View exam checklist →</div>
+      </a>
+      <a href={withBase('/projects')} class="pp-card pp-card-hover p-6 space-y-2.5">
+        <div class="pp-eyebrow">Build &amp; Verify</div>
+        <h3 class="text-xl font-extrabold">Projects &amp; Auto-Checker</h3>
+        <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+          Six portfolio-grade builds from URL Shortener to Mini-Facebook Capstone — with live browser unit tests.
+        </p>
+        <div class="text-xs font-code font-bold pt-2" style="color: var(--teal);">Open project lab →</div>
+      </a>
+      <a href={withBase('/dashboard')} class="pp-card pp-card-hover p-6 space-y-2.5">
+        <div class="pp-eyebrow">Stay Consistent</div>
+        <h3 class="text-xl font-extrabold">Mission Control Tracker</h3>
+        <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+          Track mastered lessons, self-paced streaks, 18-week heatmap, personal notes &amp; your Computer Doctor Bug Log — free in browser.
+        </p>
+        <div class="text-xs font-code font-bold pt-2" style="color: var(--teal);">Open My Progress →</div>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

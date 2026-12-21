@@ -1,0 +1,51 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { LANGUAGES } from '@/data/languages';
+import { withBase } from '@/lib/url';
+---
+
+<BaseLayout
+  title="Which Coding Language Should I Learn? — Prompt Panda"
+  description="Clear roadmap comparing Scratch, Python, SQL, JavaScript/TypeScript, Linux/Bash, C, C++, Java, Go, and Rust — with free university links."
+>
+  <section class="pp-container py-12 sm:py-16 space-y-10">
+    <div class="max-w-3xl space-y-3">
+      <div class="pp-eyebrow">Complete Language Decision Guide</div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold">
+        Which coding should <span class="font-editorial font-normal" style="color: var(--accent);">I learn?</span>
+      </h1>
+      <p class="text-base sm:text-lg leading-relaxed" style="color: var(--ink-secondary);">
+        Stop guessing across 40 languages. Master the <strong>Core Trio (Python + SQL + JS/TS)</strong> plus <strong>Linux/Bash</strong> for AI, Web, Cyber, and Forward Deployed Engineering — and explore electives whenever curiosity sparks.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5">
+      {LANGUAGES.map((lang) => (
+        <article id={lang.id} class="pp-card p-6 space-y-4 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="pp-badge">{lang.tier}</span>
+              <span class="text-xs font-code" style="color: var(--teal);">{lang.difficulty}</span>
+            </div>
+            <h2 class="text-2xl font-extrabold">{lang.name}</h2>
+            <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">{lang.whyLearn}</p>
+            <div class="flex flex-wrap gap-1.5">
+              {lang.bestFor.map((b) => <span key={b} class="pp-badge pp-badge-neutral">{b}</span>)}
+            </div>
+            <pre class="pp-surface-dark !rounded-xl p-3.5 text-xs font-code overflow-x-auto leading-relaxed">{lang.helloCode}</pre>
+            <div class="text-xs space-y-1" style="color: var(--ink-muted);">
+              <div><strong>First Project:</strong> {lang.firstProject}</div>
+              <div><strong>Cert Alignment:</strong> {lang.certAlignment}</div>
+            </div>
+          </div>
+          <div class="pt-3 border-t flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border);">
+            <a href={withBase(lang.trackLink)} class="pp-pill-primary !py-2 !px-4 !text-xs">Start learning →</a>
+            <a href={lang.freeResourceUrl} target="_blank" rel="noopener noreferrer" class="text-xs font-semibold hover:underline" style="color: var(--teal);">
+              {lang.freeResourceName} ↗
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

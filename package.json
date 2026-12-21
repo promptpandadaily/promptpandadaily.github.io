@@ -1,0 +1,29 @@
+{
+  "name": "prompt-panda",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prompt Panda — 100% free, self-paced, English-first AI, CS, Cybersecurity & FDE learning OS for ages 5 to 60+.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.2.7",
+    "@tailwindcss/vite": "^4.1.4",
+    "astro": "^5.7.10",
+    "lucide-react": "^0.511.0",
+    "minisearch": "^7.1.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwindcss": "^4.1.4"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "typescript": "^5.8.3"
+  }
+}

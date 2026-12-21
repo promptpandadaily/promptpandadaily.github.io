@@ -1,0 +1,261 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { withBase } from '@/lib/url';
+import '@/styles/global.css';
+import CommandSearch from '@/components/CommandSearch.tsx';
+import GlossaryDrawer from '@/components/GlossaryDrawer.tsx';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Prompt Panda — 100% free, self-paced, English-first AI, Computer Science, Cybersecurity & Forward Deployed Engineering learning OS for ages 5 to 60+.',
+} = Astro.props;
+
+const path = Astro.url.pathname;
+const nav = [
+  { label: 'Tracks', href: '/tracks' },
+  { label: 'Local AI Lab', href: '/local-ai-lab' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'My Progress', href: '/dashboard' },
+];
+const baseClean = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const currentRel = path.startsWith(baseClean) ? path.slice(baseClean.length) || '/' : path;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#FBF7EF" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+    <ClientRouter />
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('pp_theme');
+          if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+          else document.documentElement.removeAttribute('data-theme');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <!-- Sticky frosted header (Max 5 links) -->
+    <header
+      class="sticky top-0 z-40 border-b no-print"
+      style="background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(16px); border-color: var(--border);"
+    >
+      <div class="pp-container flex items-center justify-between gap-3 py-3">
+        <!-- Brand mark (geometric monochrome SVG + editorial wordmark) -->
+        <a href={withBase('/')} class="group flex items-center gap-2.5 shrink-0" aria-label="Prompt Panda Home">
+          <svg
+            width="32"
+            height="32"
+            viewBox="0 0 64 64"
+            fill="none"
+            class="shrink-0"
+            aria-hidden="true"
+          >
+            <rect width="64" height="64" rx="16" fill="var(--ink)" />
+            <circle cx="19" cy="21" r="7" fill="var(--bg)" />
+            <circle cx="45" cy="21" r="7" fill="var(--bg)" />
+            <circle cx="19" cy="21" r="3.4" fill="var(--ink)" />
+            <circle cx="45" cy="21" r="3.4" fill="var(--ink)" />
+            <rect x="14" y="20" width="36" height="30" rx="15" fill="var(--bg)" />
+            <rect x="19.5" y="29.5" rx="5.5" width="11" height="9" transform="rotate(-8 25 34)" fill="var(--ink)" />
+            <rect x="33.5" y="29.5" rx="5.5" width="11" height="9" transform="rotate(8 39 34)" fill="var(--ink)" />
+            <circle cx="25.5" cy="34" r="2.1" fill="var(--bg)" />
+            <path
+              class="pp-logo-spark"
+              d="M37 32.5l3 1.8-3 1.8"
+              stroke="var(--accent)"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path d="M29.8 40.2c0-.9 1-1.4 2.2-1.4s2.2.5 2.2 1.4-1.2 2-2.2 2-2.2-1.1-2.2-2z" fill="var(--ink)" />
+          </svg>
+          <span class="text-[1.02rem] font-extrabold tracking-tight" style="color: var(--ink);">
+            Prompt <span class="font-editorial font-normal text-[1.2rem]">Panda</span><sup class="text-[0.55rem] font-bold opacity-60 ml-0.5">®</sup>
+          </span>
+        </a>
+
+        <!-- Desktop Nav (4 links + 1 primary CTA = 5) -->
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-6 text-[0.9rem] font-semibold">
+          {nav.map((item) => {
+            const active = currentRel === item.href || currentRel.startsWith(item.href + '/');
+            return (
+              <a
+                href={withBase(item.href)}
+                class="transition-opacity hover:opacity-100"
+                style={`color: ${active ? 'var(--accent-ink)' : 'var(--ink-secondary)'}; opacity: ${active ? 1 : 0.9};`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        <!-- Actions: Spotlight + Theme + Primary CTA -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            id="pp-cmdk-trigger"
+            class="hidden sm:inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-code transition-colors hover:opacity-90 cursor-pointer"
+            style="border-color: var(--border-strong); color: var(--ink-muted); background: var(--bg-elevated);"
+            aria-label="Open instant search (Command K)"
+          >
+            <span>Search</span>
+            <kbd class="opacity-75">⌘K</kbd>
+          </button>
+          <button
+            type="button"
+            id="pp-theme-toggle"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors cursor-pointer"
+            style="border-color: var(--border-strong); color: var(--ink); background: var(--bg-elevated);"
+            aria-label="Toggle dark or light study mode"
+            title="Toggle Midnight Study Mode"
+          >
+            <svg class="block dark-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </button>
+          <a href={withBase('/tracks')} class="pp-pill-primary !py-2 !px-4 !text-[0.84rem]">
+            Start Free <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Compact mobile secondary nav row -->
+      <nav aria-label="Mobile" class="md:hidden border-t" style="border-color: var(--border);">
+        <div class="pp-container flex items-center justify-between py-2 text-[0.78rem] font-semibold">
+          {nav.map((item) => {
+            const active = currentRel === item.href || currentRel.startsWith(item.href + '/');
+            return (
+              <a
+                href={withBase(item.href)}
+                style={`color: ${active ? 'var(--accent-ink)' : 'var(--ink-secondary)'};`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <!-- Editorial Footer (No Netlify badge!) -->
+    <footer class="pp-surface-dark !rounded-none !border-x-0 !border-b-0 mt-20 pt-14 pb-8 no-print">
+      <div class="pp-container">
+        <div class="grid gap-10 md:grid-cols-3 pb-10 border-b border-white/10">
+          <div class="space-y-3">
+            <div class="text-xs font-code uppercase tracking-widest text-teal-300">Prompt Panda®</div>
+            <p class="text-sm text-slate-300 max-w-xs leading-relaxed">
+              A 100% free, self-paced learning desk for ages 5 to 60+. From basic computer logic to university-grade CS, Cybersecurity, Local AI, and Forward Deployed Engineering.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-6 text-sm">
+            <div class="space-y-2.5">
+              <div class="text-xs font-code uppercase tracking-widest text-slate-400">Learn</div>
+              <div class="flex flex-col gap-2 text-slate-200">
+                <a href={withBase('/tracks')} class="hover:text-white transition-colors">All 9 Tracks</a>
+                <a href={withBase('/glossary')} class="hover:text-white transition-colors">A-Z Dictionary</a>
+                <a href={withBase('/terminal-reference')} class="hover:text-white transition-colors">Terminal Atlas</a>
+                <a href={withBase('/languages')} class="hover:text-white transition-colors">Which Coding?</a>
+                <a href={withBase('/local-ai-lab')} class="hover:text-white transition-colors">Local AI Lab</a>
+              </div>
+            </div>
+            <div class="space-y-2.5">
+              <div class="text-xs font-code uppercase tracking-widest text-slate-400">Build</div>
+              <div class="flex flex-col gap-2 text-slate-200">
+                <a href={withBase('/projects')} class="hover:text-white transition-colors">Projects & Checks</a>
+                <a href={withBase('/dashboard')} class="hover:text-white transition-colors">My Progress</a>
+                <a href={withBase('/dashboard#certs')} class="hover:text-white transition-colors">Certification Paths</a>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-2.5 text-sm">
+            <div class="text-xs font-code uppercase tracking-widest text-slate-400">Follow & Source</div>
+            <div class="flex flex-col gap-2 text-slate-200">
+              <a href="https://www.instagram.com/promptpandadaily/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Instagram @promptpandadaily ↗</a>
+              <a href="https://www.youtube.com/@promptpandadaily" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">YouTube @promptpandadaily ↗</a>
+              <a href="https://github.com/gyanprakash950-del" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub gyanprakash950-del ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="pt-6 text-xs text-slate-400 leading-relaxed">
+          AI presenter Amaya disclosed. Future affiliate links will always be clearly disclosed. · Built free &amp; open for self-paced learners worldwide.
+        </p>
+
+        <!-- Display wordmark -->
+        <div
+          class="pt-8 select-none overflow-hidden font-extrabold tracking-tight leading-[0.88] text-white/95"
+          style="font-size: clamp(3rem, 11vw, 8.75rem);"
+          aria-hidden="true"
+        >
+          Prompt <span class="font-editorial font-normal text-violet-300">Panda</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Global Instant Search Spotlight (Cmd+K) & Clickable Term Dictionary Drawer -->
+    <CommandSearch client:load baseUrl={import.meta.env.BASE_URL || '/'} />
+    <GlossaryDrawer client:load baseUrl={import.meta.env.BASE_URL || '/'} />
+
+    <script is:inline>
+      function setupShellControls() {
+        var btn = document.getElementById('pp-theme-toggle');
+        if (btn && !btn.dataset.bound) {
+          btn.dataset.bound = '1';
+          btn.addEventListener('click', function () {
+            var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+              document.documentElement.removeAttribute('data-theme');
+              try { localStorage.setItem('pp_theme', 'light'); } catch (e) {}
+            } else {
+              document.documentElement.setAttribute('data-theme', 'dark');
+              try { localStorage.setItem('pp_theme', 'dark'); } catch (e) {}
+            }
+          });
+        }
+        var cmdk = document.getElementById('pp-cmdk-trigger');
+        if (cmdk && !cmdk.dataset.bound) {
+          cmdk.dataset.bound = '1';
+          cmdk.addEventListener('click', function () {
+            window.dispatchEvent(new CustomEvent('pp-open-search'));
+          });
+        }
+      }
+      setupShellControls();
+      document.addEventListener('astro:after-swap', function () {
+        try {
+          var t = localStorage.getItem('pp_theme');
+          if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+          else document.documentElement.removeAttribute('data-theme');
+        } catch (e) {}
+        setupShellControls();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DashboardApp from '@/components/DashboardApp.tsx';
+---
+
+<BaseLayout
+  title="My Progress & Certifications — Prompt Panda"
+  description="Self-paced Mission Control: track mastered lessons, streaks, heatmap, certification readiness exams, and your Computer Doctor Bug Log."
+>
+  <section class="pp-container py-12 sm:py-16 space-y-8">
+    <div class="max-w-3xl space-y-3">
+      <div class="pp-eyebrow">100% Free · Works Immediately With Zero Login</div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold">
+        Mission <span class="font-editorial font-normal" style="color: var(--accent);">Control.</span>
+      </h1>
+      <p class="text-base sm:text-lg leading-relaxed" style="color: var(--ink-secondary);">
+        Track your self-paced mastery, study streak, target certifications, and every bug you solved — saved safely in your browser with 1-click JSON backup &amp; restore.
+      </p>
+    </div>
+
+    <DashboardApp client:load baseUrl={import.meta.env.BASE_URL || '/'} />
+  </section>
+</BaseLayout>

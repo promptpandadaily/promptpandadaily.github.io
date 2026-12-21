@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectsApp from '@/components/ProjectsApp.tsx';
+---
+
+<BaseLayout
+  title="Projects & Auto-Checker — Prompt Panda"
+  description="Six real-world builds from URL Shortener to Mini-Facebook Capstone with an instant browser unit-test checker."
+>
+  <section class="pp-container py-12 sm:py-16 space-y-8">
+    <div class="max-w-3xl space-y-3">
+      <div class="pp-eyebrow">Proof Over Certificates Alone</div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold">
+        Real projects &amp; <span class="font-editorial font-normal" style="color: var(--accent);">auto-checker.</span>
+      </h1>
+      <p class="text-base sm:text-lg leading-relaxed" style="color: var(--ink-secondary);">
+        Click any project below to inspect deliverables, security/FDE requirements, and practice with instant client-side unit tests right in your browser.
+      </p>
+    </div>
+
+    <ProjectsApp client:load />
+  </section>
+</BaseLayout>

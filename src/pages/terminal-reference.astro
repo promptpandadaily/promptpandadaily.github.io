@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TerminalAtlasApp from '@/components/TerminalAtlasApp.tsx';
+---
+
+<BaseLayout
+  title="Terminal Command Atlas — Prompt Panda"
+  description="Searchable Windows PowerShell, macOS Zsh, and Linux Bash command reference — including how to tell which shell you are using."
+>
+  <section class="pp-container py-12 sm:py-16 space-y-8">
+    <div class="max-w-3xl space-y-3">
+      <div class="pp-eyebrow">Computer Doctor Reference · Windows · macOS · Linux</div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold">
+        Terminal Command <span class="font-editorial font-normal" style="color: var(--accent);">Atlas.</span>
+      </h1>
+      <p class="text-base sm:text-lg leading-relaxed" style="color: var(--ink-secondary);">
+        Every everyday command explained in plain English — starting with <strong>how to check which shell you are actually running</strong>, inspecting <code>PATH</code>, navigating folders, running Git/Python, and debugging networks.
+      </p>
+    </div>
+
+    <TerminalAtlasApp client:load />
+  </section>
+</BaseLayout>

@@ -1,0 +1,205 @@
+import MiniSearch from 'minisearch';
+import { TRACKS, LESSONS } from '../data/curriculum';
+import { PYTHON_LESSONS } from '../data/python-course';
+import { GLOSSARY } from '../data/glossary';
+import { TERMINAL_COMMANDS } from '../data/terminal-commands';
+import { LANGUAGES } from '../data/languages';
+import { LOCAL_RUNTIMES, MODEL_FAMILIES } from '../data/local-ai';
+import { PROJECTS } from '../data/projects';
+import { CERTIFICATIONS } from '../data/certifications';
+
+export interface SearchDoc {
+  id: string;
+  title: string;
+  category:
+    | 'Python Course'
+    | 'Lesson'
+    | 'Track'
+    | 'Term'
+    | 'Terminal'
+    | 'Language'
+    | 'Local AI'
+    | 'Project'
+    | 'Certification'
+    | 'Bug Fix';
+  summary: string;
+  keywords: string;
+  href: string;
+  badge: string;
+  termId?: string;
+}
+
+export function buildSearchDocs(): SearchDoc[] {
+  const docs: SearchDoc[] = [];
+
+  for (const t of TRACKS) {
+    docs.push({
+      id: `track-${t.id}`,
+      title: `Track ${t.number}: ${t.title}`,
+      category: 'Track',
+      summary: t.subtitle,
+      keywords: `${t.badge} ${t.certTags.join(' ')} ${t.lenses.join(' ')}`,
+      href: `/tracks#${t.id}`,
+      badge: t.badge,
+    });
+  }
+
+  for (const py of PYTHON_LESSONS) {
+    docs.push({
+      id: `py-${py.slug}`,
+      title: `Python ${py.lessonNum}. ${py.title}`,
+      category: 'Python Course',
+      summary: py.summary,
+      keywords: `python course mastery ${py.module} ${py.cs50pTag} ${py.glossaryIds.join(' ')}`,
+      href: `/courses/python-mastery#${py.slug}`,
+      badge: `Lesson ${py.lessonNum}`,
+    });
+  }
+
+  for (const l of LESSONS) {
+    docs.push({
+      id: `lesson-${l.slug}`,
+      title: l.title,
+      category: 'Lesson',
+      summary: l.summary,
+      keywords: `${l.module} ${l.certTag} ${l.level} ${l.visualizer} ${l.lenses.join(' ')} fda fde`,
+      href: `/tracks/${l.slug}`,
+      badge: l.certTag,
+    });
+
+    for (const b of l.bugs) {
+      docs.push({
+        id: `bug-${l.slug}-${b.error.slice(0, 18)}`,
+        title: b.error,
+        category: 'Bug Fix',
+        summary: `${b.cause} Fix: ${b.fix}`,
+        keywords: `bug error fix troubleshoot doctor ${l.title}`,
+        href: `/tracks/${l.slug}#bugs`,
+        badge: 'Bug Fix',
+      });
+    }
+  }
+
+  for (const g of GLOSSARY) {
+    docs.push({
+      id: `term-${g.id}`,
+      title: g.term,
+      category: 'Term',
+      summary: g.short,
+      keywords: `${(g.aliases || []).join(' ')} ${g.category} definition meaning background explain`,
+      href: g.learnMoreHref || `/tracks`,
+      badge: g.category,
+      termId: g.id,
+    });
+  }
+
+  for (const cmd of TERMINAL_COMMANDS) {
+    docs.push({
+      id: `cmd-${cmd.id}`,
+      title: cmd.name,
+      category: 'Terminal',
+      summary: cmd.meaning,
+      keywords: `terminal shell bash zsh powershell command ${cmd.group} ${cmd.windows} ${cmd.unix}`,
+      href: `/terminal-reference#${cmd.id}`,
+      badge: 'Command',
+    });
+  }
+
+  for (const lang of LANGUAGES) {
+    docs.push({
+      id: `lang-${lang.id}`,
+      title: lang.name,
+      category: 'Language',
+      summary: lang.whyLearn,
+      keywords: `${lang.tier} ${lang.bestFor.join(' ')} ${lang.certAlignment}`,
+      href: `/languages#${lang.id}`,
+      badge: lang.tier,
+    });
+  }
+
+  for (const rt of LOCAL_RUNTIMES) {
+    docs.push({
+      id: `rt-${rt.id}`,
+      title: rt.name,
+      category: 'Local AI',
+      summary: rt.summary,
+      keywords: `offline local runtime ${rt.category} ${rt.bestFor} ${rt.port}`,
+      href: `/local-ai-lab#rt-${rt.id}`,
+      badge: rt.category,
+    });
+  }
+
+  for (const m of MODEL_FAMILIES) {
+    docs.push({
+      id: `model-${m.id}`,
+      title: m.name,
+      category: 'Local AI',
+      summary: m.summary,
+      keywords: `model open weight ${m.creator} ${m.strengths} ${m.ollamaTag} offline`,
+      href: `/local-ai-lab#model-${m.id}`,
+      badge: m.typicalSizes.split('·')[0].trim(),
+    });
+  }
+
+  for (const p of PROJECTS) {
+    docs.push({
+      id: `proj-${p.slug}`,
+      title: p.title,
+      category: 'Project',
+      summary: p.summary,
+      keywords: `${p.difficulty} ${p.stack.join(' ')} ${p.certTag} capstone`,
+      href: `/projects#${p.slug}`,
+      badge: p.difficulty,
+    });
+  }
+
+  for (const c of CERTIFICATIONS) {
+    docs.push({
+      id: `cert-${c.id}`,
+      title: c.name,
+      category: 'Certification',
+      summary: c.focus,
+      keywords: `certificate exam ${c.issuer} ${c.cost} ${c.tracksCovered}`,
+      href: `/dashboard#certs`,
+      badge: c.issuer,
+    });
+  }
+
+  return docs;
+}
+
+let cachedIndex: MiniSearch<SearchDoc> | null = null;
+
+export function getSearchIndex(): MiniSearch<SearchDoc> {
+  if (cachedIndex) return cachedIndex;
+  const docs = buildSearchDocs();
+  const ms = new MiniSearch<SearchDoc>({
+    fields: ['title', 'summary', 'keywords', 'category'],
+    storeFields: ['title', 'category', 'summary', 'href', 'badge', 'termId'],
+    searchOptions: {
+      boost: { title: 4, category: 1.5, keywords: 2, summary: 1 },
+      fuzzy: 0.2,
+      prefix: true,
+    },
+  });
+  ms.addAll(docs);
+  cachedIndex = ms;
+  return ms;
+}
+
+export function runInstantSearch(query: string, limit = 12): SearchDoc[] {
+  const clean = query.trim().toLowerCase().replace(/\bfda\b/g, 'fde');
+  if (!clean) return [];
+  const ms = getSearchIndex();
+  const results = ms.search(clean);
+  return results.slice(0, limit).map((r) => ({
+    id: String(r.id),
+    title: String(r.title),
+    category: r.category as SearchDoc['category'],
+    summary: String(r.summary),
+    keywords: '',
+    href: String(r.href),
+    badge: String(r.badge),
+    termId: r.termId ? String(r.termId) : undefined,
+  }));
+}

@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GlossaryIndexApp from '@/components/GlossaryIndexApp.tsx';
+---
+
+<BaseLayout
+  title="A-to-Z Plain-English Tech Dictionary — Prompt Panda"
+  description="Every basic tech word explained from zero with everyday analogies: Node.js, API, shell, terminal, PATH, localhost, JSON, SQL, RAG, and more."
+>
+  <section class="pp-container py-12 sm:py-16 space-y-8">
+    <div class="max-w-3xl space-y-3">
+      <div class="pp-eyebrow">Zero Assumed Knowledge · Learn the A-B-C First</div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold">
+        Plain-English <span class="font-editorial font-normal" style="color: var(--accent);">dictionary.</span>
+      </h1>
+      <p class="text-base sm:text-lg leading-relaxed" style="color: var(--ink-secondary);">
+        Ever read words like <strong>Node.js</strong>, <strong>API</strong>, <strong>shell</strong>, or <strong>localhost</strong> and wished someone just explained them normally? Click any card below for the everyday analogy, full background, and commands to inspect it on your own computer.
+      </p>
+    </div>
+
+    <GlossaryIndexApp client:load />
+  </section>
+</BaseLayout>
