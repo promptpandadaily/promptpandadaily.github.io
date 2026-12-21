@@ -66,8 +66,11 @@ Whether you are a curious kid, a 20-year-old student figuring out your path, a n
 ```bash
 git clone https://github.com/promptpandadaily/promptpandadaily.github.io.git
 cd promptpandadaily.github.io
-npm install && npm run dev
+npm install
+npm run dev
 ```
+
+*(Separate lines work identically on Windows PowerShell, Command Prompt, macOS, and Linux!)*
 
 Build for production:
 
