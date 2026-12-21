@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import OutputDecoderApp from '@/components/OutputDecoderApp.tsx';
+---
+
+<BaseLayout
+  title="Terminal Output & Error Decoder — Prompt Panda"
+  description="Paste any output or error from PowerShell ($PSVersionTable Major/Minor/Build/Revision), Bash, Python, Java, C++, Node.js, Git, SQL, or CUDA and understand every field in plain English."
+>
+  <section class="pp-container py-12 sm:py-16 space-y-8">
+    <div class="max-w-3xl space-y-3">
+      <div class="pp-eyebrow">Computer Doctor Tool · Paste Anything, Understand Every Word</div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold">
+        Output &amp; Error <span class="font-editorial font-normal" style="color: var(--accent);">Decoder.</span>
+      </h1>
+      <p class="text-base sm:text-lg leading-relaxed" style="color: var(--ink-secondary);">
+        Copied a command and got a confusing reply like <code>Major / Minor / Build / Revision</code>, a Python traceback, a Java <code>NullPointerException</code>, or a Git rejection? Paste it below — we decode every piece in plain English instantly.
+      </p>
+    </div>
+
+    <OutputDecoderApp client:load baseUrl={import.meta.env.BASE_URL || '/'} />
+  </section>
+</BaseLayout>

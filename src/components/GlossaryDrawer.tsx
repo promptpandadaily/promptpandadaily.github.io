@@ -182,6 +182,13 @@ export default function GlossaryDrawer({ baseUrl }: { baseUrl: string }) {
             </a>
           )}
           <a
+            href={joinBase(baseUrl, '/output-decoder')}
+            className="pp-pill-ghost !text-xs !py-2.5 !px-4"
+            onClick={() => setTerm(null)}
+          >
+            Output Decoder
+          </a>
+          <a
             href={joinBase(baseUrl, '/terminal-reference')}
             className="pp-pill-ghost !text-xs !py-2.5 !px-4"
             onClick={() => setTerm(null)}

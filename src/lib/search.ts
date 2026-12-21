@@ -109,6 +109,16 @@ export function buildSearchDocs(): SearchDoc[] {
     });
   }
 
+  docs.push({
+    id: 'tool-output-decoder',
+    title: 'Terminal Output & Error Decoder',
+    category: 'Terminal',
+    summary: 'Paste any output or error from PowerShell (Major/Minor/Build/Revision), Bash, Python, Java, C++, Git, SQL, or CUDA for instant plain-English decoding.',
+    keywords: 'decode output major minor build revision error traceback java cpp python powershell version explain paste',
+    href: '/output-decoder',
+    badge: 'Live Tool',
+  });
+
   for (const cmd of TERMINAL_COMMANDS) {
     docs.push({
       id: `cmd-${cmd.id}`,

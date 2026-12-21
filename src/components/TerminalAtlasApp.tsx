@@ -27,6 +27,18 @@ export default function TerminalAtlasApp() {
   return (
     <div className="space-y-6">
       <div className="pp-card p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="space-y-0.5">
+          <div className="text-xs font-code uppercase tracking-wider font-bold" style={{ color: 'var(--teal)' }}>Got a confusing reply?</div>
+          <p className="text-sm" style={{ color: 'var(--ink-secondary)' }}>
+            Paste any output like <code>Major / Minor / Build / Revision</code>, Python tracebacks, Java/C++ errors, or Git messages to decode every word.
+          </p>
+        </div>
+        <a href="/output-decoder" className="pp-pill-primary !py-2 !px-4 !text-xs shrink-0 self-start md:self-center">
+          Open Output Decoder →
+        </a>
+      </div>
+
+      <div className="pp-card p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-2.5 flex-1 rounded-xl border px-3.5 py-2" style={{ background: 'var(--bg-soft)', borderColor: 'var(--border-strong)' }}>
           <Search size={16} style={{ color: 'var(--accent)' }} />
           <input

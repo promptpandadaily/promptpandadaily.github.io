@@ -1,19 +1,99 @@
 import { useState } from 'react';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Sparkles, Compass, CheckCircle2 } from 'lucide-react';
 import { TRACKS, LESSONS, LENSES, type LensTag } from '@/data/curriculum';
 import { PYTHON_LESSONS } from '@/data/python-course';
 import { SQL_LESSONS } from '@/data/sql-course';
+
+const RECOMMENDED_SEQUENCES: Record<LensTag, { headline: string; steps: { title: string; note: string; href: string }[] }> = {
+  all: {
+    headline: 'Complete Systematic Order — Zero Guesswork (1 Best Resource Per Step)',
+    steps: [
+      { title: '1. Computers, Shell & PATH', note: 'Setup + Terminal Atlas + Output Decoder', href: '/tracks/day-0-setup-path-debugging' },
+      { title: '2. Python Mastery (12 Lessons)', note: 'Full sequential course (CS50P aligned)', href: '/courses/python-mastery' },
+      { title: '3. SQL Mastery (12 Lessons)', note: 'Queries → Live JOINs → Indexes (CS50SQL)', href: '/courses/sql-mastery' },
+      { title: '4. Web, AI, Cyber & FDE', note: 'APIs → RAG/MCP → Local AI → OWASP → FDE', href: '/tracks/http-apis-and-system-design' },
+    ],
+  },
+  fde: {
+    headline: 'Recommended FDE Career-Switch Sequence (Skip Random Tutorials)',
+    steps: [
+      { title: '1. Day 0 Setup & Debugging', note: 'Shell, PATH & Output Decoder', href: '/tracks/day-0-setup-path-debugging' },
+      { title: '2. Python Mastery (12 Lessons)', note: 'Backend, data & automation core', href: '/courses/python-mastery' },
+      { title: '3. SQL Mastery (12 Lessons)', note: 'JOINs, CTEs, clean dirty data', href: '/courses/sql-mastery' },
+      { title: '4. APIs, RAG, Security & FDE', note: 'Ship evaluated client-ready apps', href: '/careers' },
+    ],
+  },
+  cyber: {
+    headline: 'Cybersecurity & "Computer Doctor" Sequence',
+    steps: [
+      { title: '1. Terminal, Shell & PATH', note: 'Know your OS inside out', href: '/terminal-reference' },
+      { title: '2. Web & SQLi / XSS Defense', note: 'Prepared SQL, RBAC & auth safety', href: '/tracks/cyber-olympiad-to-security' },
+      { title: '3. OWASP Top 10 for LLMs (2026)', note: 'Prompt injection & least agency', href: '/tracks/owasp-llm-security' },
+      { title: '4. Output & Error Decoder', note: 'Diagnose tracebacks & crashes fast', href: '/output-decoder' },
+    ],
+  },
+  kids: {
+    headline: 'Kids Visual Coding Sequence (Ages 5–12, Gentle & Playful)',
+    steps: [
+      { title: '1. Loops, Events & Games', note: 'ScratchJr & Scratch logic (zero typing)', href: '/tracks/kids-visual-coding' },
+      { title: '2. How Computers Work', note: 'Kitchen analogy for CPU, RAM & SSD', href: '/tracks/computers-and-safe-ai' },
+      { title: '3. A-Z Plain-English Dictionary', note: 'Friendly pictures & analogies', href: '/glossary' },
+      { title: '4. First Python Steps', note: 'Only when ready: print() & fun math', href: '/courses/python-mastery' },
+    ],
+  },
+  everyday: {
+    headline: 'Safe Everyday Tech & AI Sequence (Ages 40–60+)',
+    steps: [
+      { title: '1. Safe Computers & Scams', note: 'Passwords, 2FA, deepfake safety', href: '/tracks/computers-and-safe-ai' },
+      { title: '2. Practical 5-Part Prompts', note: 'Get accurate answers without jargon', href: '/tracks/prompting-and-rag' },
+      { title: '3. Private Offline AI', note: 'Keep family files off the cloud', href: '/local-ai-lab' },
+      { title: '4. Plain-English Dictionary', note: 'Look up any unfamiliar word anytime', href: '/glossary' },
+    ],
+  },
+  'bio-ai': {
+    headline: 'Science / Bio / Botany → Applied AI Bridge',
+    steps: [
+      { title: '1. Python Mastery (12 Lessons)', note: 'Turn lab CSVs into clean code', href: '/courses/python-mastery' },
+      { title: '2. SQL Mastery (12 Lessons)', note: 'Structure experiments cleanly', href: '/courses/sql-mastery' },
+      { title: '3. Visual Math + Classical ML', note: 'Vectors, Iris dataset & honest F1', href: '/tracks/ml-and-transformers-intro' },
+      { title: '4. Domain AI Career Guide', note: 'BioTech / AgriTech / Health AI edge', href: '/careers#domain-ai' },
+    ],
+  },
+};
 
 export default function TracksExplorer({ baseUrl }: { baseUrl: string }) {
   const [lens, setLens] = useState<LensTag>('all');
   const baseClean = (baseUrl || '/').replace(/\/+$/, '');
   const visible = TRACKS.filter((t) => lens === 'all' || t.lenses.includes(lens));
   const activeLens = LENSES.find((l) => l.id === lens)!;
+  const seq = RECOMMENDED_SEQUENCES[lens];
 
   return (
     <div className="space-y-8">
+      {/* Quick Reference Strip (Never lose Dictionary, Terminal Atlas, Decoder, or Careers!) */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        {[
+          ['A-Z Dictionary', 'Plain-English meanings', '/glossary'],
+          ['Terminal Atlas', 'Shell, PATH & commands', '/terminal-reference'],
+          ['Output Decoder', 'Paste & explain any output', '/output-decoder'],
+          ['Careers & FDE', '10 roles + transition advice', '/careers'],
+        ].map(([title, sub, href]) => (
+          <a
+            key={href}
+            href={`${baseClean}${href}`}
+            className="pp-card pp-card-hover px-4 py-3.5 space-y-0.5 block"
+          >
+            <div className="font-extrabold text-sm" style={{ color: 'var(--accent-ink)' }}>{title} →</div>
+            <div className="text-[0.72rem]" style={{ color: 'var(--ink-muted)' }}>{sub}</div>
+          </a>
+        ))}
+      </div>
+
       {/* Lens Filter Pills */}
-      <div className="space-y-2.5">
+      <div className="space-y-3">
+        <div className="text-xs font-code uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
+          Choose Your Goal — Roadmap Below Updates Immediately
+        </div>
         <div className="flex flex-wrap gap-2">
           {LENSES.map((l) => (
             <button
@@ -31,9 +111,37 @@ export default function TracksExplorer({ baseUrl }: { baseUrl: string }) {
             </button>
           ))}
         </div>
-        <p className="text-sm" style={{ color: 'var(--ink-muted)' }}>
-          Showing <strong>{visible.length}</strong> tracks · {activeLens.desc}
-        </p>
+      </div>
+
+      {/* Instant Visible Curated Roadmap Panel (Changes dramatically on EVERY click!) */}
+      <div className="pp-surface-dark p-6 sm:p-7 !rounded-3xl space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="space-y-1">
+            <div className="text-[0.7rem] font-code uppercase tracking-widest text-teal-300 flex items-center gap-1.5">
+              <Compass size={13} /> Active View: {activeLens.label} · {visible.length} Tracks Matched
+            </div>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-white">{seq.headline}</h2>
+            <p className="text-xs sm:text-sm text-slate-300">{activeLens.desc}</p>
+          </div>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {seq.steps.map((st) => (
+            <a
+              key={st.title}
+              href={`${baseClean}${st.href}`}
+              className="rounded-2xl p-4 bg-white/10 hover:bg-white/15 border border-white/15 transition-all flex flex-col justify-between gap-2"
+            >
+              <div className="space-y-1">
+                <div className="font-bold text-sm text-white flex items-center gap-1.5">
+                  <CheckCircle2 size={13} className="text-teal-300 shrink-0" />
+                  <span>{st.title}</span>
+                </div>
+                <p className="text-xs text-slate-300">{st.note}</p>
+              </div>
+              <span className="text-[0.7rem] font-code text-teal-300 font-bold">Open →</span>
+            </a>
+          ))}
+        </div>
       </div>
 
       {/* Track Cards */}
@@ -59,7 +167,6 @@ export default function TracksExplorer({ baseUrl }: { baseUrl: string }) {
                 </p>
               </div>
 
-              {/* Flagship 12-lesson Python & SQL Hubs inside Track 1 */}
               {t.id === 'track-1' && (
                 <div className="grid md:grid-cols-2 gap-4">
                   <a
