@@ -76,7 +76,10 @@ export const FDE_COURSE: CourseHubConfig = {
       module: 'Module 2 · Dirty Data, Scoping & ROI', moduleNum: 2, lessonNum: 4,
       title: 'Taming Dirty Legacy CSVs, PDFs & Undocumented SQL', duration: '15 min',
       summary: 'Real clients never have Kaggle-clean tables — handle encodings, mixed dates, dupes & NULLs systematically.',
-      concepts: [{ heading: 'The 5-point data audit checklist', body: '1) Row counts & primary key uniqueness. 2) `% NULL` per column. 3) Mixed date formats (`03/04/26` — US or India?). 4) Encoding glitches (`UTF-8` vs `latin-1`). 5) Outlier sanity checks with domain experts!' }],
+      concepts: [
+        { heading: 'The 5-point data audit checklist', body: '1) Row counts & primary key uniqueness. 2) `% NULL` per column. 3) Mixed date formats (`03/04/26` — US or India?). 4) Encoding glitches (`UTF-8` vs `latin-1`). 5) Outlier sanity checks with domain experts!' },
+        { heading: 'Worked Lab: Cleaning 4 Real Dirty CSV Rows', body: 'Raw input: `101, " Asha ", 500, 03/04/26` · `101, "Asha", 500, 2026-04-03` (duplicate ID + mixed date!) · `102, "Rohan", -50, 2026-04-04` (refund/negative!) · `103, "Maya", , 2026-04-05` (missing amount!). **Step 1:** Strip spaces & normalize dates to ISO `YYYY-MM-DD`. **Step 2:** Deduplicate by `id` (log `1 duplicate removed`). **Step 3:** Move `-50` into a separate `refunds` bucket — never silently delete money! **Step 4:** Keep `103` with `NULL` (not `0`, which biases averages!) and attach a 4-line `audit_log.md`!' },
+      ],
       glossaryIds: ['sql', 'null', 'database', 'python'],
       codeTitle: 'audit_sql.sql', codeLang: 'sql',
       codeXRay: [

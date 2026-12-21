@@ -23,7 +23,7 @@ A transparent, community-first plan focused on **clarity, accuracy, and zero clu
 - [x] Complete GitHub repository metadata (description, topics, Discussions, social preview `og-card.png`, org pin)
 - [ ] Submit `sitemap.xml` to Google Search Console & Bing Webmaster Tools
 - [ ] Open 3–5 labeled `good first issue` beginner contributions
-- [ ] Add deeper worked multi-step problem sets (`print()` vs `return`, JOIN fan-out lab, real CSV cleaning walkthrough)
+- [x] Add deeper worked multi-step problem sets (`print()` vs `return`, JOIN fan-out lab, real CSV cleaning walkthrough)
 - [ ] Add Playwright end-to-end smoke test suite (desktop + `375px` mobile + axe-core a11y audit) in CI
 
 ## Future Exploration (Community-Driven)

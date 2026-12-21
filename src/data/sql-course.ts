@@ -288,6 +288,10 @@ export const SQL_LESSONS: SqlLesson[] = [
         heading: 'What is a SELF JOIN?',
         body: 'Joining a table to **itself** using two different aliases — e.g., `employees e LEFT JOIN employees m ON e.manager_id = m.id` to display every employee alongside their manager’s name!',
       },
+      {
+        heading: 'Worked Lab: The Silent JOIN Fan-Out Trap ($100 → $200!)',
+        body: 'Suppose `orders` has 1 row `(order_id=1, total=100)` and `payments` has 2 partial rows `(order_id=1, amt=60)` and `(order_id=1, amt=40)`. Joining directly **duplicates** order #1 into 2 rows — so `SUM(o.total)` silently reports **`200`** instead of **`100`**! **Exact Fix:** Pre-aggregate the child table inside a CTE *first* (`WITH pay AS (SELECT order_id, SUM(amt) AS paid FROM payments GROUP BY order_id)`), **then** `LEFT JOIN` to `orders`. Always compare `SUM(total)` before and after every JOIN!',
+      },
     ],
     glossaryIds: ['join', 'null', 'sql'],
     codeTitle: 'self_join.sql — employee & manager names',

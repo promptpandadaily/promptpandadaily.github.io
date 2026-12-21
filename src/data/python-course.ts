@@ -495,6 +495,10 @@ export const PYTHON_LESSONS: PythonLesson[] = [
         heading: 'Default parameters & type hints',
         body: 'Writing `def count_passed(scores: list[int], cutoff: int = 50) -> int:` documents exact expectations for humans, editors, and automated checkers.',
       },
+      {
+        heading: 'Worked Lab: print() vs. return (Why Your Variable Became None!)',
+        body: 'Think of **`print()`** as writing a number on a **shop window** (humans see it, nobody can grab it). Think of **`return`** as handing the **receipt into your pocket** so the next line can use it! Broken: `def add(a, b): print(a + b)` → `x = add(2, 3)` sets `x` to **`None`**, so `x * 10` crashes! Fixed: `def add(a, b): return a + b` → `x = add(2, 3)` sets `x = 5`, so `x * 10` gives **`50`**! Rule: **compute with `return`, display with `print()` at the edge.**',
+      },
     ],
     glossaryIds: ['function', 'return', 'scope', 'list', 'boolean'],
     codeTitle: 'pass_counter.py — trace every step below!',
