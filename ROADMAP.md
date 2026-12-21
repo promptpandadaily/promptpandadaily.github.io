@@ -21,7 +21,7 @@ A transparent, community-first plan focused on **clarity, accuracy, and zero clu
 
 ## Next Up (14-Day Discoverability & Quality Sprint)
 - [x] Complete GitHub repository metadata (description, topics, Discussions, social preview `og-card.png`, org pin)
-- [ ] Submit `sitemap.xml` to Google Search Console & Bing Webmaster Tools
+- [x] Verify ownership & submit `sitemap.xml` to Google Search Console (pending Bing Webmaster Tools 1-click import)
 - [x] Open 3–5 labeled `good first issue` beginner contributions
 - [x] Add deeper worked multi-step problem sets (`print()` vs `return`, JOIN fan-out lab, real CSV cleaning walkthrough)
 - [ ] Add Playwright end-to-end smoke test suite (desktop + `375px` mobile + axe-core a11y audit) in CI
