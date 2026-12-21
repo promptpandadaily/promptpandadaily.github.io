@@ -4,6 +4,9 @@ import { PYTHON_LESSONS } from '../data/python-course';
 import { SQL_LESSONS } from '../data/sql-course';
 import { JS_COURSE } from '../data/js-course';
 import { AI_COURSE } from '../data/ai-course';
+import { PROMPT_COURSE } from '../data/prompt-course';
+import { FREE_VIDEO_COURSE } from '../data/free-video-course';
+import { CURATED_REPOS } from '../data/repos';
 import { CYBER_COURSE } from '../data/cyber-course';
 import { FOUNDATIONS_COURSE } from '../data/foundations-course';
 import { MATH_COURSE } from '../data/math-course';
@@ -30,6 +33,7 @@ export interface SearchDoc {
     | 'Terminal'
     | 'Language'
     | 'Local AI'
+    | 'Repo'
     | 'Project'
     | 'Certification'
     | 'Career'
@@ -80,7 +84,7 @@ export function buildSearchDocs(): SearchDoc[] {
     });
   }
 
-  for (const cfg of [FOUNDATIONS_COURSE, JS_COURSE, MATH_COURSE, FULLSTACK_COURSE, AI_COURSE, ML_COURSE, CYBER_COURSE, FDE_COURSE]) {
+  for (const cfg of [FOUNDATIONS_COURSE, JS_COURSE, MATH_COURSE, FULLSTACK_COURSE, PROMPT_COURSE, AI_COURSE, ML_COURSE, CYBER_COURSE, FDE_COURSE, FREE_VIDEO_COURSE]) {
     for (const ln of cfg.lessons) {
       docs.push({
         id: `${cfg.prefix}${ln.slug}`,
@@ -204,6 +208,28 @@ export function buildSearchDocs(): SearchDoc[] {
       keywords: `model open weight ${m.creator} ${m.strengths} ${m.ollamaTag} offline`,
       href: `/local-ai-lab#model-${m.id}`,
       badge: m.typicalSizes.split('·')[0].trim(),
+    });
+  }
+
+  docs.push({
+    id: 'tool-best-repos',
+    title: 'Best Open-Source Repos Directory',
+    category: 'Repo',
+    summary: 'Curated trending 2026 & all-time GitHub repositories with OS install guides and copyable AI agent prompts (ECC, Graphify, REA, FFmpeg, Remotion, ComfyUI, Whisper, Ollama & more).',
+    keywords: 'github trending best repos open source ecc graphify rea ffmpeg remotion comfyui whisper obs openshorts free video',
+    href: '/repos',
+    badge: `${CURATED_REPOS.length} Repos`,
+  });
+
+  for (const r of CURATED_REPOS) {
+    docs.push({
+      id: `repo-${r.id}`,
+      title: `${r.name} (${r.fullName})`,
+      category: 'Repo',
+      summary: r.tagline,
+      keywords: `github repo open source ${r.category} ${r.timeframe} ${r.bestFor.join(' ')} ${r.fullName}`,
+      href: `/repos#${r.id}`,
+      badge: r.timeframe,
     });
   }
 

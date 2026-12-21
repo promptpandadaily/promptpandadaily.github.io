@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CourseHubPlayer from '@/components/CourseHubPlayer.tsx';
+import { PROMPT_COURSE } from '@/data/prompt-course';
+import { withBase } from '@/lib/url';
+---
+
+<BaseLayout title="Prompt Engineering Zero to Hero (12 Lessons) — Prompt Panda" description="Complete self-paced Prompt Engineering course: 5-part formula, few-shot, delimiters, structured formats, anti-hallucination, Socratic tutoring, multimodal & safety.">
+  <section class="pp-container py-10 sm:py-14 space-y-6">
+    <nav class="text-xs font-code flex flex-wrap items-center gap-2 no-print" style="color: var(--ink-muted);">
+      <a href={withBase('/tracks')} class="hover:underline">Tracks</a><span>/</span>
+      <a href={withBase('/tracks#track-4')} class="hover:underline">Track 04</a><span>/</span>
+      <span style="color: var(--ink);">Prompt Engineering Zero to Hero (12 Lessons)</span>
+    </nav>
+    <CourseHubPlayer client:load config={PROMPT_COURSE} baseUrl={import.meta.env.BASE_URL || '/'} />
+  </section>
+</BaseLayout>

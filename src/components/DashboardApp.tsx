@@ -5,6 +5,8 @@ import { PYTHON_LESSONS } from '@/data/python-course';
 import { SQL_LESSONS } from '@/data/sql-course';
 import { JS_COURSE } from '@/data/js-course';
 import { AI_COURSE } from '@/data/ai-course';
+import { PROMPT_COURSE } from '@/data/prompt-course';
+import { FREE_VIDEO_COURSE } from '@/data/free-video-course';
 import { CYBER_COURSE } from '@/data/cyber-course';
 import { FOUNDATIONS_COURSE } from '@/data/foundations-course';
 import { MATH_COURSE } from '@/data/math-course';
@@ -32,10 +34,12 @@ const HUB_LIST = [
   { label: '1.3 · SQL Mastery', slug: 'sql-mastery', items: SQL_LESSONS },
   { label: '2.0 · Visual CS & AI Math', slug: 'math-mastery', items: MATH_COURSE.lessons },
   { label: '3.0 · Full-Stack & Cloud', slug: 'fullstack-system-design', items: FULLSTACK_COURSE.lessons },
-  { label: '4.0 · AI, RAG & MCP', slug: 'ai-engineering-mastery', items: AI_COURSE.lessons },
+  { label: '4.1 · Prompt Engineering', slug: 'prompt-engineering-mastery', items: PROMPT_COURSE.lessons },
+  { label: '4.2 · AI, RAG & MCP', slug: 'ai-engineering-mastery', items: AI_COURSE.lessons },
   { label: '6.0 · ML, DL & MLOps', slug: 'ml-mlops-mastery', items: ML_COURSE.lessons },
   { label: '7.0 · Cyber & OWASP', slug: 'cybersecurity-mastery', items: CYBER_COURSE.lessons },
   { label: '8.0 · FDE & Certs', slug: 'fde-mastery', items: FDE_COURSE.lessons },
+  { label: 'Creator · Free Video Studio', slug: 'free-video-mastery', items: FREE_VIDEO_COURSE.lessons },
 ];
 
 const TOTAL_UNITS = HUB_LIST.reduce((a, h) => a + h.items.length, 0) + LESSONS.length;
@@ -82,10 +86,12 @@ export default function DashboardApp({ baseUrl }: { baseUrl: string }) {
     ['sql-', 'sql-mastery'],
     ['mth-', 'math-mastery'],
     ['fsd-', 'fullstack-system-design'],
+    ['prm-', 'prompt-engineering-mastery'],
     ['ai-', 'ai-engineering-mastery'],
     ['ml-', 'ml-mlops-mastery'],
     ['cyb-', 'cybersecurity-mastery'],
     ['fde-', 'fde-mastery'],
+    ['vid-', 'free-video-mastery'],
   ];
   const lastMatch = state.lastLesson ? prefixMap.find(([p]) => state.lastLesson!.startsWith(p) && !state.lastLesson!.includes('joins-deep-dive')) : undefined;
   const continueHref = state.lastLesson

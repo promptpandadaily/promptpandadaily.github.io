@@ -5,6 +5,9 @@ import { PYTHON_LESSONS } from '@/data/python-course';
 import { SQL_LESSONS } from '@/data/sql-course';
 import { JS_COURSE } from '@/data/js-course';
 import { AI_COURSE } from '@/data/ai-course';
+import { PROMPT_COURSE } from '@/data/prompt-course';
+import { FREE_VIDEO_COURSE } from '@/data/free-video-course';
+import { CURATED_REPOS } from '@/data/repos';
 import { CYBER_COURSE } from '@/data/cyber-course';
 import { FOUNDATIONS_COURSE } from '@/data/foundations-course';
 import { MATH_COURSE } from '@/data/math-course';
@@ -78,14 +81,15 @@ export default function TracksExplorer({ baseUrl }: { baseUrl: string }) {
 
   return (
     <div className="space-y-8">
-      {/* Quick Reference Strip (Never lose IDE, Dictionary, Terminal Atlas, Decoder, or Languages!) */}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+      {/* Quick Reference Strip (Never lose IDE, Dictionary, Terminal Atlas, Decoder, Languages, or Best Repos!) */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {[
           ['Code Studio (IDE)', 'Run Py / JS / HTML / SQL', '/playground'],
           ['C, C++, Java, Go, Rust', 'Side-by-side primer', '/courses/systems-languages'],
           ['A-Z Dictionary', 'Plain-English meanings', '/glossary'],
           ['Terminal Atlas', 'Shell, PATH & commands', '/terminal-reference'],
           ['Output Decoder', 'Paste & explain any output', '/output-decoder'],
+          ['Best Repos', `${CURATED_REPOS.length} verified open-source`, '/repos'],
         ].map(([title, sub, href]) => (
           <a
             key={href}
@@ -299,23 +303,42 @@ export default function TracksExplorer({ baseUrl }: { baseUrl: string }) {
               )}
 
               {t.id === 'track-4' && (
-                <a
-                  href={`${baseClean}/courses/ai-engineering-mastery`}
-                  className="pp-surface-dark p-5 sm:p-6 !rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-transform hover:-translate-y-0.5 block"
-                >
-                  <div className="space-y-1.5">
-                    <div className="inline-flex items-center gap-1.5 text-[0.68rem] font-code uppercase tracking-wider text-teal-300">
-                      <Sparkles size={12} /> Full Course Live · {AI_COURSE.lessons.length} Real Lessons
+                <div className="grid md:grid-cols-2 gap-4">
+                  <a
+                    href={`${baseClean}/courses/prompt-engineering-mastery`}
+                    className="pp-surface-dark p-5 !rounded-2xl flex flex-col justify-between gap-4 transition-transform hover:-translate-y-0.5 block"
+                  >
+                    <div className="space-y-1.5">
+                      <div className="inline-flex items-center gap-1.5 text-[0.68rem] font-code uppercase tracking-wider text-teal-300">
+                        <Sparkles size={12} /> Full Course Live · {PROMPT_COURSE.lessons.length} Real Lessons
+                      </div>
+                      <h3 className="text-lg sm:text-xl font-extrabold text-white">4.1: Prompt Engineering Zero to Hero</h3>
+                      <p className="text-xs sm:text-sm text-slate-300">
+                        Role/Task/Context/Constraints, few-shot, JSON schemas, reasoning, coding specs, debugging &amp; prompt safety.
+                      </p>
                     </div>
-                    <h3 className="text-xl font-extrabold text-white">Prompting, RAG, MCP &amp; AI Agents Mastery</h3>
-                    <p className="text-xs sm:text-sm text-slate-300">
-                      Tokens, 5-part specs, JSON schemas, hybrid RAG, MCP tools, bounded agents, golden evals &amp; vibe coding.
-                    </p>
-                  </div>
-                  <span className="pp-pill-light !text-xs shrink-0 self-start sm:self-center">
-                    Open AI Course <ArrowRight size={14} />
-                  </span>
-                </a>
+                    <span className="pp-pill-light !text-xs self-start">
+                      Open Prompting <ArrowRight size={13} />
+                    </span>
+                  </a>
+                  <a
+                    href={`${baseClean}/courses/ai-engineering-mastery`}
+                    className="pp-surface-dark p-5 !rounded-2xl flex flex-col justify-between gap-4 transition-transform hover:-translate-y-0.5 block"
+                  >
+                    <div className="space-y-1.5">
+                      <div className="inline-flex items-center gap-1.5 text-[0.68rem] font-code uppercase tracking-wider text-teal-300">
+                        <Sparkles size={12} /> Full Course Live · {AI_COURSE.lessons.length} Real Lessons
+                      </div>
+                      <h3 className="text-lg sm:text-xl font-extrabold text-white">4.2: RAG, MCP &amp; AI Agents Mastery</h3>
+                      <p className="text-xs sm:text-sm text-slate-300">
+                        Tokens, hybrid RAG, MCP tools, bounded agents, golden evals &amp; disciplined vibe coding.
+                      </p>
+                    </div>
+                    <span className="pp-pill-light !text-xs self-start">
+                      Open RAG &amp; Agents <ArrowRight size={13} />
+                    </span>
+                  </a>
+                </div>
               )}
 
               {t.id === 'track-7' && (
@@ -364,6 +387,44 @@ export default function TracksExplorer({ baseUrl }: { baseUrl: string }) {
             </section>
           );
         })}
+      </div>
+
+      {/* Bonus Free Creator & Open-Source Hubs */}
+      <div className="grid md:grid-cols-2 gap-4 pt-2">
+        <a
+          href={`${baseClean}/courses/free-video-mastery`}
+          className="pp-surface-dark p-6 !rounded-3xl flex flex-col justify-between gap-4 transition-transform hover:-translate-y-0.5 block"
+        >
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center gap-1.5 text-[0.68rem] font-code uppercase tracking-wider text-teal-300">
+              <Sparkles size={12} /> 100% Free &amp; Open-Source · {FREE_VIDEO_COURSE.lessons.length} Lessons
+            </div>
+            <h3 className="text-xl font-extrabold text-white">Make Long Free Videos (Open-Source Stack)</h3>
+            <p className="text-xs sm:text-sm text-slate-300">
+              OBS Studio, Whisper offline captions, FFmpeg, Kdenlive/DaVinci Free, Remotion, HyperFrames &amp; ComfyUI — zero paid subscriptions.
+            </p>
+          </div>
+          <span className="pp-pill-light !text-xs self-start">
+            Open Free Video Course <ArrowRight size={13} />
+          </span>
+        </a>
+        <a
+          href={`${baseClean}/repos`}
+          className="pp-card pp-card-hover p-6 !rounded-3xl flex flex-col justify-between gap-4 block"
+        >
+          <div className="space-y-1.5">
+            <div className="text-[0.68rem] font-code font-bold uppercase tracking-wider" style={{ color: 'var(--teal)' }}>
+              Trending 2026 &amp; All-Time · {CURATED_REPOS.length} Verified Repos
+            </div>
+            <h3 className="text-xl font-extrabold">Best Open-Source Repos Directory</h3>
+            <p className="text-xs sm:text-sm" style={{ color: 'var(--ink-secondary)' }}>
+              Install guides &amp; copyable AI agent prompts for ECC, Graphify, REA, FFmpeg, Remotion, ComfyUI, Whisper, Ollama, build-your-own-x &amp; more.
+            </p>
+          </div>
+          <span className="text-xs font-code font-bold" style={{ color: 'var(--accent-ink)' }}>
+            Browse Best Repos →
+          </span>
+        </a>
       </div>
     </div>
   );

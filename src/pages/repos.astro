@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ReposApp from '@/components/ReposApp.tsx';
+---
+
+<BaseLayout
+  title="Best Open-Source Repos (Trending & All-Time) — Prompt Panda"
+  description="Curated directory of top open-source GitHub repos including ECC, Graphify, REA, FFmpeg, Remotion, HyperFrames, ComfyUI, Whisper, OBS, OpenShorts, Ollama, llama.cpp, freeCodeCamp & build-your-own-x — with exact install commands and AI-agent prompts."
+>
+  <section class="pp-container py-12 sm:py-16 space-y-8">
+    <div class="max-w-3xl space-y-3">
+      <div class="pp-eyebrow">Curated Signal · Open-Source &amp; Free First</div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold">
+        Best GitHub <span class="font-editorial font-normal" style="color: var(--accent);">repos.</span>
+      </h1>
+      <p class="text-base sm:text-lg leading-relaxed" style="color: var(--ink-secondary);">
+        Don’t waste hours guessing across thousands of links. Click any curated repo below — from trending AI harnesses (<strong>ECC</strong>, <strong>Graphify</strong>, <strong>REA</strong>) to free video engines (<strong>FFmpeg</strong>, <strong>Remotion</strong>, <strong>ComfyUI</strong>, <strong>Whisper</strong>, <strong>OBS</strong>) and all-time legends — to open step-by-step install commands and ready-to-paste prompts for <strong>Claude Code, Codex, Cursor &amp; Antigravity</strong>.
+      </p>
+    </div>
+
+    <ReposApp client:load />
+  </section>
+</BaseLayout>
