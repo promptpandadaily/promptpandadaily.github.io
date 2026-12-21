@@ -220,7 +220,7 @@ export const TRANSITION_PLAYBOOK = [
   {
     phase: '01 · Honest Grounding',
     title: 'Stop comparing Day 1 to someone else’s Year 5',
-    body: 'Career switchers in their late 20s, 30s, and 40s routinely land tech roles because they bring reliability, reading comprehension, scientific thinking, and domain intuition. Focus on shipping small real software every week — not rushing to finish in 10 days.',
+    body: 'Whether you are a 20-year-old student picking your first direction or switching careers in your late 20s, 30s, or 40s, strong reading habits, reliability, and domain curiosity open real doors. Focus on shipping small real software every week — not rushing to finish in 10 days.',
   },
   {
     phase: '02 · Escape Tutorial Hell',
