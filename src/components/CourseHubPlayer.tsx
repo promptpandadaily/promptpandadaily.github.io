@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Check, ChevronLeft, ChevronRight, Bug, BookOpen, Eye, EyeOff, NotebookPen, Printer, ExternalLink } from 'lucide-react';
 import type { CourseHubConfig } from '@/data/course-types';
 import { COURSE_COMPANIONS } from '@/data/course-companions';
+import { FREE_LIBRARY } from '@/data/library';
 import { findGlossaryTerm } from '@/data/glossary';
 import CodeXRay from './CodeXRay';
 import SqlJoinVisualizer from './SqlJoinVisualizer';
@@ -27,6 +28,7 @@ export default function CourseHubPlayer({ config, baseUrl }: { config: CourseHub
   const pct = Math.round((doneCount / config.lessons.length) * 100);
   const baseClean = (baseUrl || '/').replace(/\/+$/, '');
   const companion = COURSE_COMPANIONS[config.id];
+  const courseBooks = FREE_LIBRARY.filter((b) => b.courseIds.includes(config.id));
 
   useEffect(() => {
     const p = loadProgress();
@@ -313,6 +315,43 @@ export default function CourseHubPlayer({ config, baseUrl }: { config: CourseHub
                   >
                     {companion.booksLabel} {companion.booksUrl.startsWith('/') ? '→' : <ExternalLink size={11} />}
                   </a>
+                </div>
+              </div>
+            )}
+            {courseBooks.length > 0 && (
+              <div className="rounded-2xl p-4 border space-y-3 text-xs" style={{ background: 'var(--bg-elevated)', borderColor: 'var(--border)' }}>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="font-code uppercase tracking-wider font-bold flex items-center gap-1.5" style={{ color: 'var(--accent-ink)' }}>
+                    <BookOpen size={13} /> To Read &amp; Verify Sources (100% Free &amp; Legal)
+                  </div>
+                  <a href={`${baseClean}/library`} className="font-code font-bold hover:underline" style={{ color: 'var(--teal)' }}>
+                    Full Library (32) →
+                  </a>
+                </div>
+                <div className="grid sm:grid-cols-2 gap-2.5">
+                  {courseBooks.map((bk) => (
+                    <a
+                      key={bk.id}
+                      href={bk.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-xl p-3 border flex flex-col justify-between gap-1.5 transition-colors hover:opacity-90"
+                      style={{ background: 'var(--bg-soft)', borderColor: 'var(--border)' }}
+                    >
+                      <div className="space-y-0.5">
+                        <div className="font-bold flex items-center justify-between gap-1.5" style={{ color: 'var(--ink)' }}>
+                          <span>{bk.title}</span>
+                          <ExternalLink size={11} className="shrink-0 opacity-70" />
+                        </div>
+                        <div className="text-[0.68rem] font-code" style={{ color: 'var(--ink-muted)' }}>
+                          {bk.author} · {bk.license}
+                        </div>
+                        <p className="text-[0.72rem] leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                          <strong>Verifies:</strong> {bk.verifies}
+                        </p>
+                      </div>
+                    </a>
+                  ))}
                 </div>
               </div>
             )}

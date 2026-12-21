@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import LibraryApp from '@/components/LibraryApp.tsx';
+---
+
+<BaseLayout
+  title="Free Legal Books & To-Read Library — Prompt Panda"
+  description="32 verified, 100% legal, free and open-source programming books, university textbooks, and official standards mapped directly to Prompt Panda's 12 courses so anyone can read deeper and verify every concept."
+>
+  <section class="pp-container py-12 sm:py-16 space-y-8">
+    <div class="max-w-3xl space-y-3">
+      <div class="pp-eyebrow">To Read &amp; Verify Sources · Open-Source Library</div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold">
+        Free legal <span class="font-editorial font-normal" style="color: var(--accent);">to-read</span> library.
+      </h1>
+      <p class="text-base sm:text-lg leading-relaxed" style="color: var(--ink-secondary);">
+        Don’t just take our word for it. Every book, handbook, and official standard below is <strong>100% free and legal</strong> — mapped straight to Prompt Panda courses so you can verify facts, read deeper, and cite trusted authors.
+      </p>
+    </div>
+
+    <LibraryApp client:load />
+  </section>
+</BaseLayout>

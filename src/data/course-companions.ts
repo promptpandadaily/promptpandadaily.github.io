@@ -44,14 +44,14 @@ export const COURSE_COMPANIONS: Record<string, CourseCompanion> = {
     fccUrl: 'https://www.freecodecamp.org/learn/data-analysis-with-python/',
     booksLabel: 'Free Programming Books · Math & CS Theory',
     booksUrl: FPB_SUBJECTS,
-    auditNote: 'Visual intuition (vectors, cosine similarity, gradients, Bayes) mapped directly to Python code + free legal university textbooks.',
+    auditNote: 'Visual intuition (vectors, cosine similarity, gradients, Bayes) mapped directly to Python code + free legal university textbooks. For D3.js web charts, also check freeCodeCamp’s Data Visualization cert.',
   },
   'fullstack-system-design': {
     fccLabel: 'freeCodeCamp · Responsive Web + Front End + Back End APIs',
     fccUrl: 'https://www.freecodecamp.org/learn/',
     booksLabel: 'Free Programming Books · Web & Architecture',
     booksUrl: FPB_SUBJECTS,
-    auditNote: 'Prompt Panda adds "How Facebook Scales" architecture, Redis, Docker & CI/CD — then cross-check with System Design Primer on /repos.',
+    auditNote: 'Prompt Panda adds "How Facebook Scales" architecture, Redis, Docker & CI/CD — pair with freeCodeCamp’s Quality Assurance & Data Visualization (D3.js) certs if you want extra browser testing/chart drills.',
   },
   'prompt-engineering-mastery': {
     booksLabel: 'Search Free AI & LLM Books',

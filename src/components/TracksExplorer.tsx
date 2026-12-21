@@ -85,11 +85,11 @@ export default function TracksExplorer({ baseUrl }: { baseUrl: string }) {
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {[
           ['Code Studio (IDE)', 'Run Py / JS / HTML / SQL', '/playground'],
-          ['C, C++, Java, Go, Rust', 'Side-by-side primer', '/courses/systems-languages'],
+          ['C, C++, Java, C#, Go, Rust', 'Side-by-side primer', '/courses/systems-languages'],
           ['A-Z Dictionary', 'Plain-English meanings', '/glossary'],
           ['Terminal Atlas', 'Shell, PATH & commands', '/terminal-reference'],
           ['Output Decoder', 'Paste & explain any output', '/output-decoder'],
-          ['Best Repos', `${CURATED_REPOS.length} verified open-source`, '/repos'],
+          ['To-Read Library', '32 free legal books', '/library'],
         ].map(([title, sub, href]) => (
           <a
             key={href}

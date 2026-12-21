@@ -1,7 +1,7 @@
 import type { CodeXRayLine, BugEntry } from './curriculum';
 
 export interface ExtraLangGuide {
-  id: 'c' | 'cpp' | 'java' | 'go' | 'rust';
+  id: 'c' | 'cpp' | 'java' | 'csharp' | 'go' | 'rust';
   name: string;
   tagline: string;
   compileCmd: string;
@@ -94,6 +94,30 @@ export const EXTRA_LANG_GUIDES: ExtraLangGuide[] = [
       { error: 'class Main is public, should be declared in a file named Main.java', cause: 'Filename does not match the `public class` name.', fix: 'Rename file to match exact spelling and capitalization.' },
     ],
     bestFreeCourse: { label: 'University of Helsinki MOOC.fi Java (Free)', url: 'https://java-programming.mooc.fi/' },
+  },
+  {
+    id: 'csharp',
+    name: 'C# (.NET)',
+    tagline: 'Enterprise web apps, Windows desktop tools, Unity games & Microsoft’s free certified track.',
+    compileCmd: 'dotnet new console -o App && cd App && dotnet run',
+    sandboxUrl: 'https://dotnetfiddle.net/',
+    whyLearn: 'C# blends clean modern syntax with huge enterprise demand, Unity game development, and a completely free official Microsoft + freeCodeCamp certification.',
+    basics: [
+      { heading: 'Strongly Typed & Clean', text: '`string name = "Panda";`, `int count = 3;`, and modern top-level statements skip boilerplate class wrappers.' },
+      { heading: 'LINQ Queries Built In', text: 'Query lists and databases right inside C# syntax — feels wonderfully close to SQL.' },
+      { heading: 'Free Official Certificate', text: 'Complete freeCodeCamp’s Foundational C# with Microsoft track to earn a verifiable co-branded certificate.' },
+    ],
+    codeXRay: [
+      { code: 'string name = "Panda";', explain: 'Declares a strongly typed text string.', state: 'name = "Panda"' },
+      { code: 'int[] scores = { 80, 95, 100 };', explain: 'Fixed array of 3 integers.', state: '3 scores' },
+      { code: 'foreach (int s in scores) {', explain: 'Loops safely through every item — just like Python `for s in scores`!', state: 'iterates' },
+      { code: '    Console.WriteLine($"Score: {s}");', explain: '`$"..."` interpolates variables cleanly (like Python f-strings!).', state: 'prints scores' },
+      { code: '}', explain: 'Closes loop.', state: 'done' },
+    ],
+    bugs: [
+      { error: 'CS0103: The name does not exist in the current context', cause: 'Typo in variable/method name or missing `using System;` import.', fix: 'Check exact capitalization (`Console.WriteLine`, not `console.writeline`).' },
+    ],
+    bestFreeCourse: { label: 'freeCodeCamp Foundational C# (Free Cert)', url: 'https://www.freecodecamp.org/learn/foundational-c-sharp-with-microsoft/' },
   },
   {
     id: 'go',

@@ -7,6 +7,7 @@ import { AI_COURSE } from '../data/ai-course';
 import { PROMPT_COURSE } from '../data/prompt-course';
 import { FREE_VIDEO_COURSE } from '../data/free-video-course';
 import { CURATED_REPOS } from '../data/repos';
+import { FREE_LIBRARY } from '../data/library';
 import { CYBER_COURSE } from '../data/cyber-course';
 import { FOUNDATIONS_COURSE } from '../data/foundations-course';
 import { MATH_COURSE } from '../data/math-course';
@@ -34,6 +35,7 @@ export interface SearchDoc {
     | 'Language'
     | 'Local AI'
     | 'Repo'
+    | 'Book'
     | 'Project'
     | 'Certification'
     | 'Career'
@@ -146,12 +148,12 @@ export function buildSearchDocs(): SearchDoc[] {
   });
   docs.push({
     id: 'course-systems-languages',
-    title: 'C, C++, Java, Go & Rust Foundations Hub',
+    title: 'C, C++, Java, C#, Go & Rust Foundations Hub',
     category: 'Language',
-    summary: 'Side-by-side starter lessons teaching C, C++, Java, Go, and Rust with Code X-Ray, compile commands, bugs & free courses.',
-    keywords: 'c c++ cpp java go golang rust compiled systems language course',
+    summary: 'Side-by-side starter lessons teaching C, C++, Java, C#, Go, and Rust with Code X-Ray, compile commands, bugs & free courses.',
+    keywords: 'c c++ cpp java c# csharp dotnet go golang rust compiled systems language course',
     href: '/courses/systems-languages',
-    badge: '5 Languages',
+    badge: '6 Languages',
   });
   docs.push({
     id: 'tool-output-decoder',
@@ -230,6 +232,28 @@ export function buildSearchDocs(): SearchDoc[] {
       keywords: `github repo open source ${r.category} ${r.timeframe} ${r.bestFor.join(' ')} ${r.fullName}`,
       href: `/repos#${r.id}`,
       badge: r.timeframe,
+    });
+  }
+
+  docs.push({
+    id: 'tool-free-library',
+    title: 'Free Legal Books & To-Read Library',
+    category: 'Book',
+    summary: '32 verified, 100% legal, free and open-source books & official references mapped to every Prompt Panda course.',
+    keywords: 'books library read verify free open source pdf textbook think python eloquent js ostep pro git islp owasp',
+    href: '/library',
+    badge: `${FREE_LIBRARY.length} Books`,
+  });
+
+  for (const b of FREE_LIBRARY) {
+    docs.push({
+      id: `book-${b.id}`,
+      title: b.title,
+      category: 'Book',
+      summary: `${b.author} — ${b.whyRead}`,
+      keywords: `book read pdf textbook free legal ${b.author} ${b.category} ${b.license} ${b.verifies}`,
+      href: `/library#${b.id}`,
+      badge: 'Free Book',
     });
   }
 
