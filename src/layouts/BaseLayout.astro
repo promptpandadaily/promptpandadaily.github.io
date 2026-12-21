@@ -101,7 +101,7 @@ const currentRel = path.startsWith(baseClean) ? path.slice(baseClean.length) || 
         </a>
 
         <!-- Desktop Nav (4 links + 1 primary CTA = 5) -->
-        <nav aria-label="Primary" class="hidden md:flex items-center gap-6 text-[0.9rem] font-semibold">
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-4 lg:gap-6 text-[0.9rem] font-semibold">
           {nav.map((item) => {
             const active = currentRel === item.href || currentRel.startsWith(item.href + '/');
             return (
@@ -131,7 +131,7 @@ const currentRel = path.startsWith(baseClean) ? path.slice(baseClean.length) || 
               <path d="m21 21-4.3-4.3"/>
             </svg>
             <span class="hidden sm:inline">Search</span>
-            <kbd id="pp-cmdk-kbd" class="hidden sm:inline opacity-80">Ctrl K</kbd>
+            <kbd id="pp-cmdk-kbd" class="hidden sm:inline opacity-80">Ctrl+K · ⌘K</kbd>
           </button>
           <button
             type="button"
@@ -246,7 +246,7 @@ const currentRel = path.startsWith(baseClean) ? path.slice(baseClean.length) || 
         if (!kbd) return;
         var p = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '').toLowerCase();
         var isApple = /mac|iphone|ipad|ipod/.test(p);
-        kbd.textContent = isApple ? '⌘K' : 'Ctrl K';
+        kbd.textContent = isApple ? '⌘K · Ctrl+K' : 'Ctrl+K · ⌘K';
       }
 
       function requestOpenSearch(toggle) {

@@ -143,7 +143,7 @@ export default function CommandSearch({ baseUrl }: { baseUrl: string }) {
             <div className="p-2.5 sm:p-3 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 text-[0.7rem] font-code uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
                 <span>Instant Search · Zero Lag</span>
-                <span className="hidden sm:inline">{isApple ? '⌘K' : 'Ctrl+K'} or / anytime · Esc closes</span>
+                <span className="hidden sm:inline">{isApple ? '⌘K · Ctrl+K' : 'Ctrl+K · ⌘K'} or / anytime · Esc closes</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 {STARTERS.map((s) => (
