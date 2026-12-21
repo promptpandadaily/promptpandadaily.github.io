@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { TRACKS, LESSONS, LENSES, type LensTag } from '@/data/curriculum';
 import { PYTHON_LESSONS } from '@/data/python-course';
+import { SQL_LESSONS } from '@/data/sql-course';
 
 export default function TracksExplorer({ baseUrl }: { baseUrl: string }) {
   const [lens, setLens] = useState<LensTag>('all');
@@ -58,25 +59,44 @@ export default function TracksExplorer({ baseUrl }: { baseUrl: string }) {
                 </p>
               </div>
 
-              {/* Flagship 12-lesson Python Mastery Hub card inside Track 1 */}
+              {/* Flagship 12-lesson Python & SQL Hubs inside Track 1 */}
               {t.id === 'track-1' && (
-                <a
-                  href={`${baseClean}/courses/python-mastery`}
-                  className="pp-surface-dark p-5 sm:p-6 !rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-transform hover:-translate-y-0.5 block"
-                >
-                  <div className="space-y-1.5">
-                    <div className="inline-flex items-center gap-1.5 text-[0.68rem] font-code uppercase tracking-wider text-teal-300">
-                      <Sparkles size={12} /> Full Course Live · 4 Modules · {PYTHON_LESSONS.length} Real Lessons
+                <div className="grid md:grid-cols-2 gap-4">
+                  <a
+                    href={`${baseClean}/courses/python-mastery`}
+                    className="pp-surface-dark p-5 sm:p-6 !rounded-2xl flex flex-col justify-between gap-4 transition-transform hover:-translate-y-0.5 block"
+                  >
+                    <div className="space-y-1.5">
+                      <div className="inline-flex items-center gap-1.5 text-[0.68rem] font-code uppercase tracking-wider text-teal-300">
+                        <Sparkles size={12} /> Full Course Live · {PYTHON_LESSONS.length} Real Lessons
+                      </div>
+                      <h3 className="text-xl font-extrabold text-white">Course 1.1: Python Mastery</h3>
+                      <p className="text-xs sm:text-sm text-slate-300">
+                        From print() to OOP, files, pytest &amp; APIs — Code X-Ray, quizzes &amp; Harvard CS50P aligned.
+                      </p>
                     </div>
-                    <h3 className="text-xl font-extrabold text-white">Course 1.1: Python Mastery (From print() to OOP, pytest &amp; APIs)</h3>
-                    <p className="text-sm text-slate-300">
-                      Every line explained with Code X-Ray, clickable A-B-C glossary terms, practice solutions, quizzes &amp; Harvard CS50P alignment.
-                    </p>
-                  </div>
-                  <span className="pp-pill-light !text-xs shrink-0 self-start sm:self-center">
-                    Open Full Course <ArrowRight size={14} />
-                  </span>
-                </a>
+                    <span className="pp-pill-light !text-xs self-start">
+                      Open Python Course <ArrowRight size={14} />
+                    </span>
+                  </a>
+                  <a
+                    href={`${baseClean}/courses/sql-mastery`}
+                    className="pp-surface-dark p-5 sm:p-6 !rounded-2xl flex flex-col justify-between gap-4 transition-transform hover:-translate-y-0.5 block"
+                  >
+                    <div className="space-y-1.5">
+                      <div className="inline-flex items-center gap-1.5 text-[0.68rem] font-code uppercase tracking-wider text-teal-300">
+                        <Sparkles size={12} /> Full Course Live · {SQL_LESSONS.length} Real Lessons
+                      </div>
+                      <h3 className="text-xl font-extrabold text-white">Course 1.3: SQL &amp; Databases</h3>
+                      <p className="text-xs sm:text-sm text-slate-300">
+                        SELECT to Live JOINs, CTEs, Window Functions, Indexes &amp; SQLi defense — CS50SQL aligned.
+                      </p>
+                    </div>
+                    <span className="pp-pill-light !text-xs self-start">
+                      Open SQL Course <ArrowRight size={14} />
+                    </span>
+                  </a>
+                </div>
               )}
 
               <div className="grid gap-3">

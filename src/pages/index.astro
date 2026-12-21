@@ -7,6 +7,7 @@ import StartingLineSlider from '@/components/StartingLineSlider.tsx';
 import SqlJoinVisualizer from '@/components/SqlJoinVisualizer.tsx';
 import { TRACKS } from '@/data/curriculum';
 import { PYTHON_LESSONS } from '@/data/python-course';
+import { SQL_LESSONS } from '@/data/sql-course';
 import { GLOSSARY } from '@/data/glossary';
 import { CERTIFICATIONS } from '@/data/certifications';
 
@@ -76,7 +77,7 @@ const previewCards = [
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-1">
           {[
             [`${TRACKS.length}`, 'structured tracks'],
-            [`${PYTHON_LESSONS.length}`, 'Python lessons live'],
+            [`${PYTHON_LESSONS.length + SQL_LESSONS.length}`, 'Python + SQL lessons'],
             [`${GLOSSARY.length}+`, 'clickable A-B-C terms'],
             [`${CERTIFICATIONS.length}`, 'cert exam paths'],
           ].map(([num, label]) => (
@@ -116,8 +117,8 @@ const previewCards = [
           Click any JOIN button below to watch real rows match, disappear, or fill with NULL right before your eyes.
         </p>
       </div>
-      <a href={withBase('/tracks/sql-joins-deep-dive')} class="pp-pill-ghost !text-xs shrink-0 self-start">
-        Open full SQL lesson →
+      <a href={withBase('/courses/sql-mastery')} class="pp-pill-ghost !text-xs shrink-0 self-start">
+        Open full 12-lesson SQL course →
       </a>
     </div>
     <SqlJoinVisualizer client:visible />

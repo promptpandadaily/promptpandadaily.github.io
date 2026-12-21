@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Flame, CheckCircle2, Bug, Download, Upload, Trash2, ArrowRight, Award, ExternalLink } from 'lucide-react';
 import { TRACKS, LESSONS } from '@/data/curriculum';
 import { PYTHON_LESSONS } from '@/data/python-course';
+import { SQL_LESSONS } from '@/data/sql-course';
 import { CERTIFICATIONS } from '@/data/certifications';
 import {
   loadProgress,
@@ -16,7 +17,7 @@ import {
   defaultProgress,
 } from '@/lib/progress';
 
-const TOTAL_UNITS = PYTHON_LESSONS.length + LESSONS.length;
+const TOTAL_UNITS = PYTHON_LESSONS.length + SQL_LESSONS.length + LESSONS.length;
 
 function lastNDates(n: number): string[] {
   const out: string[] = [];
@@ -52,12 +53,16 @@ export default function DashboardApp({ baseUrl }: { baseUrl: string }) {
   const pct = Math.round((doneTotal / TOTAL_UNITS) * 100);
   const pyDone = PYTHON_LESSONS.filter((l) => state.mastered.includes(l.slug)).length;
   const pyPct = Math.round((pyDone / PYTHON_LESSONS.length) * 100);
+  const sqlDone = SQL_LESSONS.filter((l) => state.mastered.includes(l.slug)).length;
+  const sqlPct = Math.round((sqlDone / SQL_LESSONS.length) * 100);
   const dates = lastNDates(126); // 18 weeks crisp heatmap
   const baseClean = (baseUrl || '/').replace(/\/+$/, '');
 
   const continueHref = state.lastLesson
     ? state.lastLesson.startsWith('py-')
       ? `${baseClean}/courses/python-mastery#${state.lastLesson}`
+      : state.lastLesson.startsWith('sql-') && !state.lastLesson.includes('joins-deep-dive')
+      ? `${baseClean}/courses/sql-mastery#${state.lastLesson}`
       : `${baseClean}/tracks/${state.lastLesson}`
     : `${baseClean}/courses/python-mastery`;
 
@@ -203,11 +208,20 @@ export default function DashboardApp({ baseUrl }: { baseUrl: string }) {
         <div className="grid sm:grid-cols-2 gap-4">
           <div className="space-y-1.5 p-3.5 rounded-xl border" style={{ background: 'var(--bg-soft)', borderColor: 'var(--border)' }}>
             <div className="flex justify-between text-xs font-bold">
-              <span>Track 1.1 · Python Mastery (Full 12 Lessons)</span>
+              <span>Track 1.1 · Python Mastery (12 Lessons)</span>
               <span style={{ color: 'var(--teal)' }}>{pyDone}/12 ({pyPct}%)</span>
             </div>
             <div className="h-2 rounded-full overflow-hidden" style={{ background: 'var(--bg-elevated)' }}>
               <div className="h-full" style={{ width: `${pyPct}%`, background: 'var(--teal)' }} />
+            </div>
+          </div>
+          <div className="space-y-1.5 p-3.5 rounded-xl border" style={{ background: 'var(--bg-soft)', borderColor: 'var(--border)' }}>
+            <div className="flex justify-between text-xs font-bold">
+              <span>Track 1.3 · SQL Mastery (12 Lessons)</span>
+              <span style={{ color: 'var(--teal)' }}>{sqlDone}/12 ({sqlPct}%)</span>
+            </div>
+            <div className="h-2 rounded-full overflow-hidden" style={{ background: 'var(--bg-elevated)' }}>
+              <div className="h-full" style={{ width: `${sqlPct}%`, background: 'var(--teal)' }} />
             </div>
           </div>
           {TRACKS.filter((t) => t.id !== 'track-1').slice(0, 5).map((t) => {

@@ -347,10 +347,10 @@ export default function PythonCoursePlayer({ baseUrl }: { baseUrl: string }) {
               </button>
             ) : (
               <a
-                href={`${(baseUrl || '/').replace(/\/+$/, '')}/tracks/sql-joins-deep-dive`}
+                href={`${(baseUrl || '/').replace(/\/+$/, '')}/courses/sql-mastery`}
                 className="pp-pill-primary !text-xs"
               >
-                Python Complete! Next: SQL JOINs <ChevronRight size={14} />
+                Python Complete! Next: SQL Mastery (12 Lessons) <ChevronRight size={14} />
               </a>
             )}
           </div>

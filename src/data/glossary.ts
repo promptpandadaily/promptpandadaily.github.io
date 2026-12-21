@@ -282,7 +282,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     background: 'Almost every serious app stores users, orders, and logs in relational SQL databases like **PostgreSQL** or **SQLite**. Notice SQL reads like English: `SELECT ... FROM ... WHERE ...`.',
     example: 'SELECT name FROM students WHERE score >= 80;',
     related: ['join', 'primary-key', 'null'],
-    learnMoreHref: '/tracks/sql-joins-deep-dive',
+    learnMoreHref: '/courses/sql-mastery',
   },
   {
     id: 'primary-key',
@@ -304,7 +304,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     background: 'Pick wisely: `INNER` keeps only matches; `LEFT` keeps every left row (putting `NULL` where no right match exists); `RIGHT` keeps every right row; `FULL OUTER` keeps everything from both sides.',
     example: 'SELECT s.name, c.title\nFROM students s\nLEFT JOIN courses c ON s.course_id = c.id;',
     related: ['sql', 'primary-key', 'null'],
-    learnMoreHref: '/tracks/sql-joins-deep-dive',
+    learnMoreHref: '/courses/sql-mastery',
   },
   {
     id: 'null',

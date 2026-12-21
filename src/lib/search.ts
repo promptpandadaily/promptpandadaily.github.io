@@ -1,6 +1,7 @@
 import MiniSearch from 'minisearch';
 import { TRACKS, LESSONS } from '../data/curriculum';
 import { PYTHON_LESSONS } from '../data/python-course';
+import { SQL_LESSONS } from '../data/sql-course';
 import { GLOSSARY } from '../data/glossary';
 import { TERMINAL_COMMANDS } from '../data/terminal-commands';
 import { LANGUAGES } from '../data/languages';
@@ -14,6 +15,7 @@ export interface SearchDoc {
   title: string;
   category:
     | 'Python Course'
+    | 'SQL Course'
     | 'Lesson'
     | 'Track'
     | 'Term'
@@ -55,6 +57,18 @@ export function buildSearchDocs(): SearchDoc[] {
       keywords: `python course mastery ${py.module} ${py.cs50pTag} ${py.glossaryIds.join(' ')}`,
       href: `/courses/python-mastery#${py.slug}`,
       badge: `Lesson ${py.lessonNum}`,
+    });
+  }
+
+  for (const sq of SQL_LESSONS) {
+    docs.push({
+      id: `sql-${sq.slug}`,
+      title: `SQL ${sq.lessonNum}. ${sq.title}`,
+      category: 'SQL Course',
+      summary: sq.summary,
+      keywords: `sql database postgres sqlite join cte window ${sq.module} ${sq.cs50sqlTag} ${sq.glossaryIds.join(' ')}`,
+      href: `/courses/sql-mastery#${sq.slug}`,
+      badge: `Lesson ${sq.lessonNum}`,
     });
   }
 

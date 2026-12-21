@@ -54,7 +54,7 @@ export const LANGUAGES: LanguageEntry[] = [
     certAlignment: 'Harvard CS50SQL · Google Cloud Data Skills',
     freeResourceName: 'Harvard CS50SQL (Free Audit)',
     freeResourceUrl: 'https://cs50.harvard.edu/sql/',
-    trackLink: '/tracks/sql-joins-deep-dive',
+    trackLink: '/courses/sql-mastery',
   },
   {
     id: 'js-ts',
