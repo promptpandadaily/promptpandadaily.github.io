@@ -10,7 +10,10 @@ export interface ProjectSpec {
   stack: string[];
   deliverables: string[];
   fdeEdge: string;
-  checker?: {
+  steps: string[];
+  verifyCmd: string;
+  troubleshooting: { problem: string; fix: string }[];
+  checker: {
     prompt: string;
     starterCode: string;
     hint: string;
@@ -35,6 +38,23 @@ export const PROJECTS: ProjectSpec[] = [
       'Graceful 404 for unknown codes + unit tests',
     ],
     fdeEdge: 'Add rate limiting and write a 1-page API contract doc a client engineer could integrate in 5 minutes.',
+    steps: [
+      'Create a folder `url-shortener/`, open a Python virtual env (`python -m venv .venv`), and install `fastapi uvicorn pytest`.',
+      'Create a SQLite table `links(code TEXT PRIMARY KEY, target_url TEXT NOT NULL, clicks INTEGER DEFAULT 0)`.',
+      'Build `POST /shorten` using `normalizeUrl()` logic and return a short 6-character code.',
+      'Build `GET /{code}` that increments `clicks` atomically and returns HTTP `302` (or `404` if missing).',
+    ],
+    verifyCmd: 'uvicorn main:app --reload\n# Test in another terminal:\ncurl -i http://127.0.0.1:8000/abc123\npytest',
+    troubleshooting: [
+      {
+        problem: '422 Unprocessable Entity on POST /shorten',
+        fix: 'Send JSON with the exact header `Content-Type: application/json` and matching Pydantic field name (e.g. `{"url": "example.com"}`).',
+      },
+      {
+        problem: 'sqlite3.IntegrityError: UNIQUE constraint failed',
+        fix: 'Two URLs generated the same short code. Catch `IntegrityError` and retry generating a fresh code (up to 5 tries) or return the existing code.',
+      },
+    ],
     checker: {
       prompt: 'Write `normalizeUrl(raw)` that trims whitespace, ensures the URL starts with `https://` or `http://` (otherwise prepends `https://`), and lowercases the hostname only — returning empty string for invalid/empty input.',
       starterCode: `function normalizeUrl(raw) {
@@ -73,6 +93,23 @@ export const PROJECTS: ProjectSpec[] = [
       'Data quality audit report listing every anomaly fixed',
     ],
     fdeEdge: 'Document the assumptions made on missing values so leadership can trust the dashboard numbers.',
+    steps: [
+      'Inspect raw CSV headers, duplicate IDs, negative refunds, and mixed date formats (`DD/MM/YY` vs `YYYY-MM-DD`).',
+      'Write a repeatable Python cleaning script that logs every dropped/fixed row count into `audit.txt`.',
+      'Load clean rows into normalized SQLite tables (`customers`, `orders`, `products`) with foreign keys enabled.',
+      'Write 5 `.sql` queries using `JOIN`, `GROUP BY`, `CTE`, and `ROW_NUMBER()` and verify totals match the clean CSV.',
+    ],
+    verifyCmd: 'python clean_csv.py\nsqlite3 sales.db ".read queries.sql"',
+    troubleshooting: [
+      {
+        problem: 'UnicodeDecodeError when reading client CSV',
+        fix: 'Retry with `encoding="utf-8-sig"` (handles Excel BOM) or `encoding="latin-1"` when reading legacy Windows exports.',
+      },
+      {
+        problem: 'Revenue doubled after adding a LEFT JOIN',
+        fix: 'One order matched multiple child rows (1-to-many fan-out). Aggregate the child table inside a CTE first before joining!',
+      },
+    ],
     checker: {
       prompt: 'Write `summarizeSales(rows)` taking `{ region, amount }[]` and returning an object mapping each region to its rounded numeric total (skipping negative or non-numeric amounts).',
       starterCode: `function summarizeSales(rows) {
@@ -106,6 +143,23 @@ export const PROJECTS: ProjectSpec[] = [
       'Clean loading, empty, and error UI states',
     ],
     fdeEdge: 'Run an OWASP mini-audit checking IDOR, XSS escaping, `.env` secrets, and cookie flags.',
+    steps: [
+      'Store secrets (`DATABASE_URL`, `SESSION_SECRET`) inside `.env` and add `.env` to `.gitignore` before your first commit.',
+      'Hash passwords using Argon2 or bcrypt — never plain text, never MD5/SHA-256 alone.',
+      'Require authentication middleware on every `/notes` route and check `note.owner_id === user.id || user.role === "admin"`.',
+      'Add explicit automated tests proving User B gets `403`/`404` when requesting User A’s note ID.',
+    ],
+    verifyCmd: 'pytest tests/test_auth_idor.py\n# Verify .env is NOT tracked by Git:\ngit ls-files .env',
+    troubleshooting: [
+      {
+        problem: 'Browser drops auth cookie across localhost ports',
+        fix: 'Set `credentials: "include"` on fetch, configure explicit CORS `allow_origins` (never `*`), and use `SameSite=Lax` for local HTTP testing.',
+      },
+      {
+        problem: 'User B can read User A’s note by changing /notes/1 to /notes/2',
+        fix: 'Classic **IDOR** bug! Filter SQL directly with `WHERE id = ? AND owner_id = ?` so ownership is enforced at the query layer.',
+      },
+    ],
     checker: {
       prompt: 'Write `canAccessNote(user, note)` returning `true` only if the user is authenticated AND either owns the note (`note.ownerId === user.id`) OR has `user.role === "admin"`.',
       starterCode: `function canAccessNote(user, note) {
@@ -137,6 +191,39 @@ export const PROJECTS: ProjectSpec[] = [
       '20-question golden eval suite measuring citation accuracy',
     ],
     fdeEdge: 'Compare cloud cost vs. local GPU cost on a 1-page Executive ROI sheet.',
+    steps: [
+      'Start Ollama locally (`ollama pull qwen3:8b` and `ollama pull nomic-embed-text`) — check VRAM on `/local-ai-lab` first.',
+      'Extract PDF text with page numbers (`pypdf` or `pymupdf`) and split into ~500-token chunks with 80-token overlap.',
+      'Store embeddings + `{ source, page }` metadata inside local Chroma or SQLite/pgvector.',
+      'Wrap retrieved text inside `<context>...</context>` boundary tags and instruct the LLM to return `INSUFFICIENT_EVIDENCE` when no chunk answers the question.',
+    ],
+    verifyCmd: 'ollama list\npython ingest_pdfs.py ./docs\npython eval_golden.py',
+    troubleshooting: [
+      {
+        problem: 'Model hallucinates facts not inside the uploaded PDF',
+        fix: 'Lower temperature to `0`–`0.2`, require citations for every claim, and test 5 unanswerable questions in your golden eval suite.',
+      },
+      {
+        problem: 'Scanned image PDFs extract empty text',
+        fix: '`pypdf` only reads embedded text layers. Detect empty pages and route them through OCR (Tesseract) before chunking.',
+      },
+    ],
+    checker: {
+      prompt: 'Write `formatCitedAnswer(answer, sources)` returning `"INSUFFICIENT_EVIDENCE"` if `answer` is blank or `sources` has no non-empty strings — otherwise returning the trimmed answer followed by unique sources in brackets (`"Text [p.4, p.9]"`).',
+      starterCode: `function formatCitedAnswer(answer, sources) {
+  if (!answer || !answer.trim()) return 'INSUFFICIENT_EVIDENCE';
+  if (!Array.isArray(sources) || sources.length === 0) return 'INSUFFICIENT_EVIDENCE';
+  const unique = [...new Set(sources.map((s) => String(s).trim()).filter(Boolean))];
+  if (unique.length === 0) return 'INSUFFICIENT_EVIDENCE';
+  return answer.trim() + ' [' + unique.join(', ') + ']';
+}`,
+      hint: 'Always refuse to output uncited answers! Deduplicate repeated page tags using `new Set(...)`.',
+      tests: [
+        { label: 'Appends unique citations', expr: 'formatCitedAnswer("Leaves absorb light.", ["p.4", "p.4", "p.9"])', expected: '"Leaves absorb light. [p.4, p.9]"' },
+        { label: 'Refuses answer with zero sources', expr: 'formatCitedAnswer("Guessing without docs", [])', expected: '"INSUFFICIENT_EVIDENCE"' },
+        { label: 'Refuses blank answer', expr: 'formatCitedAnswer("   ", ["p.1"])', expected: '"INSUFFICIENT_EVIDENCE"' },
+      ],
+    },
   },
   {
     slug: 'realtime-chat-websockets',
@@ -154,6 +241,36 @@ export const PROJECTS: ProjectSpec[] = [
       'Sanitized message rendering (XSS-proof)',
     ],
     fdeEdge: 'Write a quick architecture diagram showing how Redis Pub/Sub scales chat beyond 1 server.',
+    steps: [
+      'Create a minimal WebSocket server tracking `rooms: Map<string, Set<Socket>>` so messages stay strictly inside each room.',
+      'Persist messages in SQLite/PostgreSQL BEFORE broadcasting so refreshing the browser keeps chat history.',
+      'Add client-side exponential backoff reconnection (`getReconnectDelay`) so flaky Wi-Fi never hammers your server.',
+      'Render messages as plain text nodes (never `innerHTML` / `dangerouslySetInnerHTML`) to block XSS scripts.',
+    ],
+    verifyCmd: 'npm run dev\n# Open two browser tabs to the same room and disconnect Wi-Fi briefly to verify reconnect.',
+    troubleshooting: [
+      {
+        problem: 'WebSocket fails in production HTTPS with Mixed Content error',
+        fix: 'Upgrade `ws://` to `wss://` when the page loads over `https://` — browsers block unencrypted WebSockets on secure origins.',
+      },
+      {
+        problem: 'Server crashes with flood of reconnects after brief outage',
+        fix: 'Always use capped exponential backoff (plus random jitter) instead of reconnecting every 100ms in a tight loop!',
+      },
+    ],
+    checker: {
+      prompt: 'Write `getReconnectDelay(attempt, baseMs = 500, capMs = 8000)` computing exponential backoff `baseMs * 2^attempt`, capped at `capMs` (returning `baseMs` if `attempt < 0` or invalid).',
+      starterCode: `function getReconnectDelay(attempt, baseMs = 500, capMs = 8000) {
+  if (typeof attempt !== 'number' || attempt < 0) return baseMs;
+  return Math.min(baseMs * Math.pow(2, attempt), capMs);
+}`,
+      hint: 'Double the wait on each retry (500 → 1000 → 2000 → 4000 → 8000) and never exceed `capMs`.',
+      tests: [
+        { label: 'First retry waits baseMs', expr: 'getReconnectDelay(0)', expected: '500' },
+        { label: 'Third retry quadruples delay', expr: 'getReconnectDelay(2)', expected: '2000' },
+        { label: 'Caps runaway retries safely', expr: 'getReconnectDelay(10)', expected: '8000' },
+      ],
+    },
   },
   {
     slug: 'mini-facebook-capstone',
@@ -171,5 +288,36 @@ export const PROJECTS: ProjectSpec[] = [
       'Executive scoping doc, cost estimate, and "What Broke & Fixes" post-mortem',
     ],
     fdeEdge: 'Record a crisp 5-minute walkthrough pitching architecture tradeoffs like a real Forward Deployed Engineer.',
+    steps: [
+      'Sketch your ER diagram (`users`, `follows`, `posts`, `likes`, `comments`, `notifications`) and add indexes on foreign keys + `created_at`.',
+      'Build auth + post CRUD first, then add follows and the ranked home feed backed by a Redis cache.',
+      'Validate uploaded images strictly by MIME/magic bytes and size limits — never serve raw user HTML/SVG.',
+      'Containerize with `Dockerfile` + `docker-compose.yml`, wire GitHub Actions CI tests, and record a 5-min demo walkthrough.',
+    ],
+    verifyCmd: 'docker compose up --build\n# Run CI test suite locally:\npytest && npm run build',
+    troubleshooting: [
+      {
+        problem: 'N+1 query makes home feed take 4+ seconds',
+        fix: 'Fetching author/like counts inside a loop hits the DB once per post. Replace with a single `JOIN` + `GROUP BY` or pre-aggregated cache!',
+      },
+      {
+        problem: 'Docker container cannot reach local Postgres at localhost:5432',
+        fix: 'Inside Docker Compose, `localhost` means the container itself. Use the Compose service name (e.g. `postgres://user:pass@db:5432/app`).',
+      },
+    ],
+    checker: {
+      prompt: 'Write `rankFeed(posts)` accepting `{ id, likes, comments }[]`, scoring each post `likes + comments * 2`, and returning an array of post `id`s sorted highest score first (tie-breaking alphabetically by `id`).',
+      starterCode: `function rankFeed(posts) {
+  return [...posts]
+    .map((p) => ({ id: p.id, score: (p.likes || 0) + (p.comments || 0) * 2 }))
+    .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id))
+    .map((p) => p.id);
+}`,
+      hint: 'Copy the array with `[...posts]` so you never mutate the caller’s input, and handle ties cleanly with `localeCompare`.',
+      tests: [
+        { label: 'Ranks comments higher than single likes', expr: 'rankFeed([{id:"a",likes:5,comments:0},{id:"b",likes:2,comments:3},{id:"c",likes:1,comments:1}])', expected: '["b","a","c"]' },
+        { label: 'Breaks score ties alphabetically by id', expr: 'rankFeed([{id:"p2",likes:4,comments:0},{id:"p1",likes:2,comments:1}])', expected: '["p1","p2"]' },
+      ],
+    },
   },
 ];
