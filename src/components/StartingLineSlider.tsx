@@ -74,7 +74,7 @@ export default function StartingLineSlider({ baseUrl }: { baseUrl: string }) {
           aria-label="Choose your learning starting point"
           className="pp-slider"
         />
-        <div className="flex justify-between gap-1 text-[0.68rem] font-code overflow-x-auto pt-1" style={{ color: 'var(--ink-muted)' }}>
+        <div className="flex flex-wrap justify-between gap-x-3 gap-y-1.5 text-[0.7rem] font-code pt-1" style={{ color: 'var(--ink-muted)' }}>
           {TIERS.map((t, i) => (
             <button
               key={t.label}

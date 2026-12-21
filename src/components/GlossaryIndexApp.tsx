@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { GLOSSARY, type GlossaryTerm } from '@/data/glossary';
+import { FormattedText } from './FormattedText';
 
 const CATEGORIES = ['All', ...Array.from(new Set(GLOSSARY.map((t) => t.category)))];
 
@@ -59,7 +60,7 @@ export default function GlossaryIndexApp() {
             <div className="space-y-1.5">
               <span className="pp-badge !text-[0.62rem]">{t.category}</span>
               <h2 className="text-lg font-extrabold">{t.term}</h2>
-              <p className="text-xs leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>{t.short}</p>
+              <p className="text-xs leading-relaxed" style={{ color: 'var(--ink-secondary)' }}><FormattedText text={t.short} /></p>
             </div>
             <div className="text-[0.72rem] font-code font-bold pt-2" style={{ color: 'var(--teal)' }}>
               Open full explanation →

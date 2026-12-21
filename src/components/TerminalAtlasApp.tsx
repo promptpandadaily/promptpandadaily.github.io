@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Search, Copy, Check, AlertTriangle } from 'lucide-react';
 import { TERMINAL_COMMANDS, TERMINAL_GROUPS } from '@/data/terminal-commands';
+import { FormattedText } from './FormattedText';
 
 export default function TerminalAtlasApp() {
   const [os, setOs] = useState<'windows' | 'unix'>('windows');
@@ -92,14 +93,14 @@ export default function TerminalAtlasApp() {
                   {copiedId === cmd.id ? <><Check size={12} /> Copied</> : <><Copy size={12} /> Copy</>}
                 </button>
               </div>
-              <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>{cmd.meaning}</p>
+              <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}><FormattedText text={cmd.meaning} /></p>
               <pre className="pp-surface-dark !rounded-xl p-3.5 text-xs font-code overflow-x-auto whitespace-pre-wrap leading-relaxed">
                 {text}
               </pre>
               {cmd.watchOut && (
                 <div className="flex items-start gap-2 text-xs rounded-xl px-3.5 py-2.5 border" style={{ background: 'rgba(245, 158, 11, 0.1)', borderColor: 'rgba(245, 158, 11, 0.35)', color: 'var(--ink-secondary)' }}>
                   <AlertTriangle size={14} className="shrink-0 mt-0.5 text-amber-600" />
-                  <span><strong>Watch out:</strong> {cmd.watchOut}</span>
+                  <span><strong>Watch out:</strong> <FormattedText text={cmd.watchOut} /></span>
                 </div>
               )}
             </div>

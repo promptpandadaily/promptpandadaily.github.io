@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Play, CheckCircle2, XCircle, Sparkles } from 'lucide-react';
 import { PROJECTS, type ProjectSpec } from '@/data/projects';
+import { FormattedText } from './FormattedText';
 
 export default function ProjectsApp() {
   const [selected, setSelected] = useState<ProjectSpec>(PROJECTS[0]);
@@ -101,7 +102,7 @@ export default function ProjectsApp() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <div className="text-xs font-code uppercase tracking-wider text-teal-300">Instant Browser Auto-Checker (Unit Tests)</div>
-                <p className="text-sm text-slate-200 mt-1">{selected.checker.prompt}</p>
+                <p className="text-sm text-slate-200 mt-1"><FormattedText text={selected.checker.prompt} /></p>
               </div>
               <button type="button" onClick={runChecks} className="pp-pill-light !py-2 !px-4 !text-xs shrink-0">
                 <Play size={13} /> Run Tests

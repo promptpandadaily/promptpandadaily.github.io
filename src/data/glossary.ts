@@ -642,7 +642,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     analogy: 'Instead of only building cars inside a factory, an FDE flies out to the customer’s rough terrain, custom-fits the engine, proves it works, and hands over the keys.',
     background: 'Pioneered by Palantir and rapidly scaled by OpenAI, Anthropic, and enterprise AI teams. Strong coding fundamentals + messy data skills + security + communication make career switchers with domain knowledge stand out!',
     related: ['eval', 'rag', 'mcp', 'sql'],
-    learnMoreHref: '/tracks/fde-delivery-and-certifications',
+    learnMoreHref: '/careers',
   },
   {
     id: 'overfitting',

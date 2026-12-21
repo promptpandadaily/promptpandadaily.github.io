@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CareersApp from '@/components/CareersApp.tsx';
+---
+
+<BaseLayout
+  title="Careers Atlas, FDE Guide & Transition Advice — Prompt Panda"
+  description="Explore 10 tech & AI career paths (FDE, Applied AI, Data Analyst, Full-Stack, Backend, ML/MLOps, Cybersecurity, Cloud, Solutions Engineer, Domain AI), non-CS transition advice, and how to approach CS/AI/ML today."
+>
+  <section class="pp-container py-12 sm:py-16 space-y-8">
+    <div class="max-w-3xl space-y-3">
+      <div class="pp-eyebrow">Complete Career Encyclopedia · Beyond Just One Role</div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold">
+        Where can these courses <span class="font-editorial font-normal" style="color: var(--accent);">take you?</span>
+      </h1>
+      <p class="text-base sm:text-lg leading-relaxed" style="color: var(--ink-secondary);">
+        Don’t study blindly wondering what job comes next. Explore <strong>10 clear career paths</strong> (including a complete deep-dive on <strong>Forward Deployed Engineering</strong>), honest <strong>career-switch advice</strong> for non-CS degrees, and how to approach <strong>CS, AI &amp; ML</strong> in 2026.
+      </p>
+    </div>
+
+    <CareersApp client:load baseUrl={import.meta.env.BASE_URL || '/'} />
+  </section>
+</BaseLayout>

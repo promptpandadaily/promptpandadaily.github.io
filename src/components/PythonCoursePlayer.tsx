@@ -54,9 +54,9 @@ export default function PythonCoursePlayer({ baseUrl }: { baseUrl: string }) {
   };
 
   return (
-    <div className="grid lg:grid-cols-12 gap-6 items-start">
+    <div className="grid lg:grid-cols-12 gap-6 items-start min-w-0">
       {/* Left Collapsible Course Syllabus */}
-      <aside className="lg:col-span-4 pp-card p-4 sm:p-5 space-y-4 lg:sticky lg:top-24 no-print">
+      <aside className="lg:col-span-4 min-w-0 w-full pp-card p-4 sm:p-5 space-y-4 lg:sticky lg:top-24 no-print">
         <div>
           <div className="pp-eyebrow">Track 1.1 · Real Full Course</div>
           <h2 className="text-xl font-extrabold mt-0.5">Python Mastery</h2>
@@ -119,8 +119,8 @@ export default function PythonCoursePlayer({ baseUrl }: { baseUrl: string }) {
       </aside>
 
       {/* Main Active Lesson Content */}
-      <article className="lg:col-span-8 space-y-6">
-        <div className="pp-card p-6 sm:p-8 space-y-6">
+      <article className="lg:col-span-8 min-w-0 w-full space-y-6">
+        <div className="pp-card p-5 sm:p-8 space-y-6 min-w-0 overflow-hidden">
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b" style={{ borderColor: 'var(--border)' }}>
             <div className="space-y-2">
@@ -149,7 +149,7 @@ export default function PythonCoursePlayer({ baseUrl }: { baseUrl: string }) {
                 borderColor: isDone ? 'var(--teal)' : 'var(--border-strong)',
               }}
             >
-              <Check size={14} /> {isDone ? 'Mastered ✓' : 'Mark as Mastered'}
+              <Check size={14} /> {isDone ? 'Mastered' : 'Mark as Mastered'}
             </button>
           </div>
 

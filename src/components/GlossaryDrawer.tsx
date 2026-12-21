@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { X, Copy, Check, ArrowRight, Terminal, BookOpen, Sparkles } from 'lucide-react';
 import { findGlossaryTerm, GLOSSARY, type GlossaryTerm } from '@/data/glossary';
+import { FormattedText } from './FormattedText';
 
 function joinBase(baseUrl: string, path: string): string {
   const cleanBase = (baseUrl || '/').replace(/\/+$/, '');
@@ -75,7 +76,7 @@ export default function GlossaryDrawer({ baseUrl }: { baseUrl: string }) {
         </div>
 
         <p className="text-[1.02rem] font-semibold leading-relaxed" style={{ color: 'var(--ink)' }}>
-          {term.short}
+          <FormattedText text={term.short} />
         </p>
 
         <div className="rounded-2xl p-4 border" style={{ background: 'var(--bg-soft)', borderColor: 'var(--border)' }}>
@@ -83,7 +84,7 @@ export default function GlossaryDrawer({ baseUrl }: { baseUrl: string }) {
             <Sparkles size={13} /> Everyday Analogy
           </div>
           <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-            {term.analogy}
+            <FormattedText text={term.analogy} />
           </p>
         </div>
 
@@ -92,7 +93,7 @@ export default function GlossaryDrawer({ baseUrl }: { baseUrl: string }) {
             <BookOpen size={13} /> Full Background (From Zero)
           </div>
           <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-            {term.background}
+            <FormattedText text={term.background} />
           </p>
         </div>
 

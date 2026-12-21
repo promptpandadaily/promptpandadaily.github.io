@@ -7,6 +7,7 @@ import { LANGUAGES } from '../data/languages';
 import { LOCAL_RUNTIMES, MODEL_FAMILIES } from '../data/local-ai';
 import { PROJECTS } from '../data/projects';
 import { CERTIFICATIONS } from '../data/certifications';
+import { CAREER_ROLES } from '../data/careers';
 
 export interface SearchDoc {
   id: string;
@@ -21,6 +22,7 @@ export interface SearchDoc {
     | 'Local AI'
     | 'Project'
     | 'Certification'
+    | 'Career'
     | 'Bug Fix';
   summary: string;
   keywords: string;
@@ -162,6 +164,18 @@ export function buildSearchDocs(): SearchDoc[] {
       keywords: `certificate exam ${c.issuer} ${c.cost} ${c.tracksCovered}`,
       href: `/dashboard#certs`,
       badge: c.issuer,
+    });
+  }
+
+  for (const r of CAREER_ROLES) {
+    docs.push({
+      id: `career-${r.id}`,
+      title: r.title,
+      category: 'Career',
+      summary: r.summary,
+      keywords: `career job role transition salary ${r.group} ${r.coreSkills.join(' ')} ${r.tags.join(' ')}`,
+      href: `/careers#${r.id}`,
+      badge: r.group,
     });
   }
 

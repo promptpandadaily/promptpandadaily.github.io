@@ -65,7 +65,7 @@ export default function LessonPlayer({
               borderColor: mastered ? 'var(--teal)' : 'var(--border-strong)',
             }}
           >
-            <Check size={14} /> {mastered ? 'Mastered ✓' : 'Mark as Mastered'}
+            <Check size={14} /> {mastered ? 'Mastered' : 'Mark as Mastered'}
           </button>
         </div>
 
