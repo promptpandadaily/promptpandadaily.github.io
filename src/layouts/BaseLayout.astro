@@ -15,7 +15,71 @@ const {
   description = 'Prompt Panda — 100% free, self-paced, English-first AI, Computer Science, Cybersecurity & Forward Deployed Engineering learning OS for ages 5 to 60+.',
 } = Astro.props;
 
+const SITE_ORIGIN = 'https://promptpandadaily.github.io';
 const path = Astro.url.pathname;
+const canonicalUrl = new URL(path.endsWith('/') ? path : `${path}/`, Astro.site || SITE_ORIGIN).href;
+const ogImageUrl = `${SITE_ORIGIN}/og-card.png`;
+const isHome = path === '/' || path === '';
+const isCourse = path.startsWith('/courses/');
+const jsonLd = isHome
+  ? {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'EducationalOrganization',
+          name: 'Prompt Panda',
+          url: SITE_ORIGIN,
+          logo: `${SITE_ORIGIN}/logo-512.png`,
+          description,
+          sameAs: [
+            'https://github.com/promptpandadaily/promptpandadaily.github.io',
+            'https://www.youtube.com/@promptpandadaily',
+            'https://www.instagram.com/promptpandadaily/',
+          ],
+        },
+        {
+          '@type': 'WebSite',
+          name: 'Prompt Panda',
+          url: SITE_ORIGIN,
+          inLanguage: 'en',
+          description,
+          potentialAction: {
+            '@type': 'SearchAction',
+            target: `${SITE_ORIGIN}/tracks/?q={search_term_string}`,
+            'query-input': 'required name=search_term_string',
+          },
+        },
+      ],
+    }
+  : isCourse
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Course',
+      name: title.replace(/\s*[—|-]\s*Prompt Panda$/, ''),
+      description,
+      url: canonicalUrl,
+      inLanguage: 'en',
+      isAccessibleForFree: true,
+      educationalLevel: 'Beginner to Advanced',
+      provider: {
+        '@type': 'EducationalOrganization',
+        name: 'Prompt Panda',
+        url: SITE_ORIGIN,
+      },
+    }
+  : {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: title,
+      description,
+      url: canonicalUrl,
+      inLanguage: 'en',
+      isPartOf: {
+        '@type': 'WebSite',
+        name: 'Prompt Panda',
+        url: SITE_ORIGIN,
+      },
+    };
 const nav = [
   { label: 'Tracks', href: '/tracks' },
   { label: 'Local AI Lab', href: '/local-ai-lab' },
@@ -32,13 +96,25 @@ const currentRel = path.startsWith(baseClean) ? path.slice(baseClean.length) || 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <meta name="keywords" content="free coding course, learn Python, SQL tutorial, JavaScript, TypeScript, Cybersecurity, OWASP LLM Top 10, Local LLM, AI engineering, Prompt Engineering, Forward Deployed Engineer, FDE, beginner friendly programming" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" type="application/xml" href={withBase('/sitemap.xml')} />
+    <meta property="og:site_name" content="Prompt Panda" />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://promptpandadaily.github.io/og-card.png" />
+    <meta property="og:type" content={isCourse ? 'article' : 'website'} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://promptpandadaily.github.io/og-card.png" />
+    <meta name="twitter:url" content={canonicalUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <meta name="theme-color" content="#FBF7EF" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="apple-touch-icon" href={withBase('/logo-512.png')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -121,17 +197,17 @@ const currentRel = path.startsWith(baseClean) ? path.slice(baseClean.length) || 
           <button
             type="button"
             id="pp-cmdk-trigger"
-            class="inline-flex items-center justify-center gap-1.5 rounded-full border h-9 px-2.5 sm:px-3 text-xs font-code transition-colors hover:opacity-90 cursor-pointer"
+            class="inline-flex items-center justify-center gap-1.5 rounded-full border h-9 px-2.5 sm:px-3.5 text-xs font-code transition-colors hover:opacity-90 cursor-pointer whitespace-nowrap shrink-0"
             style="border-color: var(--border-strong); color: var(--ink-muted); background: var(--bg-elevated);"
             aria-label="Open instant search"
             title="Search (Ctrl+K on Windows/Linux, ⌘K on Mac, or /)"
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="shrink-0" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8"/>
               <path d="m21 21-4.3-4.3"/>
             </svg>
-            <span class="hidden sm:inline">Search</span>
-            <kbd id="pp-cmdk-kbd" class="hidden sm:inline opacity-80">Ctrl+K · ⌘K</kbd>
+            <span class="hidden sm:inline whitespace-nowrap">Search</span>
+            <kbd id="pp-cmdk-kbd" class="hidden md:inline whitespace-nowrap opacity-80">Ctrl+K · ⌘K</kbd>
           </button>
           <button
             type="button"

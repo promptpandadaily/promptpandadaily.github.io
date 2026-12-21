@@ -224,7 +224,7 @@ else:
                   : `${t.label} starter loaded — compile command: ${t.compileCmd}`,
               );
             }}
-            className="rounded-full px-3.5 py-1.5 text-xs font-bold border cursor-pointer transition-all inline-flex items-center gap-1.5"
+            className="rounded-full px-3.5 py-1.5 text-xs font-bold border cursor-pointer transition-all inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
             style={{
               background: lang === t.id ? 'var(--ink)' : 'var(--bg-elevated)',
               color: lang === t.id ? 'var(--bg)' : 'var(--ink-secondary)',
@@ -232,7 +232,7 @@ else:
             }}
           >
             <span>{t.label}</span>
-            <span className="text-[0.6rem] font-code opacity-75">
+            <span className="text-[0.6rem] font-code opacity-75 whitespace-nowrap">
               {t.runMode === 'browser' ? '● LIVE' : '○ GUIDE'}
             </span>
           </button>
@@ -265,14 +265,14 @@ else:
                   setCopied(true);
                   setTimeout(() => setCopied(false), 1200);
                 }}
-                className="text-[0.7rem] font-code px-2.5 py-1 rounded-full bg-white/10 text-slate-100 hover:bg-white/20 cursor-pointer inline-flex items-center gap-1"
+                className="text-[0.7rem] font-code px-2.5 py-1 rounded-full bg-white/10 text-slate-100 hover:bg-white/20 cursor-pointer inline-flex items-center gap-1 whitespace-nowrap shrink-0"
               >
                 {copied ? <><Check size={11} /> Copied</> : <><Copy size={11} /> Copy</>}
               </button>
               <button
                 type="button"
                 onClick={() => setBuffers((b) => ({ ...b, [lang]: tpl.starter }))}
-                className="text-[0.7rem] font-code px-2.5 py-1 rounded-full bg-white/10 text-slate-100 hover:bg-white/20 cursor-pointer inline-flex items-center gap-1"
+                className="text-[0.7rem] font-code px-2.5 py-1 rounded-full bg-white/10 text-slate-100 hover:bg-white/20 cursor-pointer inline-flex items-center gap-1 whitespace-nowrap shrink-0"
               >
                 <RotateCcw size={11} /> Reset
               </button>
@@ -280,7 +280,7 @@ else:
                 type="button"
                 onClick={runCode}
                 disabled={loading}
-                className="pp-pill-light !py-1.5 !px-4 !text-xs disabled:opacity-60"
+                className="pp-pill-light !py-1.5 !px-4 !text-xs disabled:opacity-60 whitespace-nowrap shrink-0"
               >
                 {loading ? <><Loader2 size={13} className="animate-spin" /> Loading...</> : <><Play size={13} /> Run Code</>}
               </button>
