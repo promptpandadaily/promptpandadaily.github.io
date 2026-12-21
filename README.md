@@ -12,7 +12,7 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-22c55e?style=flat-square)](CONTRIBUTING.md)
 [![Free & Open Source](https://img.shields.io/badge/Cost-100%25%20Free-0f766e?style=flat-square)](https://promptpandadaily.github.io/tracks/)
 
-[Explore Tracks](https://promptpandadaily.github.io/tracks/) · [Code Studio (IDE)](https://promptpandadaily.github.io/playground/) · [Projects & Auto-Checker](https://promptpandadaily.github.io/projects/) · [Local AI Lab](https://promptpandadaily.github.io/local-ai-lab/) · [My Progress](https://promptpandadaily.github.io/dashboard/) · [Contribute](CONTRIBUTING.md)
+[Explore Tracks](https://promptpandadaily.github.io/tracks/) · [Code Studio (IDE)](https://promptpandadaily.github.io/playground/) · [Projects](https://promptpandadaily.github.io/projects/) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Contribute](CONTRIBUTING.md)
 
 </div>
 

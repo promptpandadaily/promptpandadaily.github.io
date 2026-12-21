@@ -1,0 +1,23 @@
+name: Improve a lesson or explanation
+description: Flag a confusing sentence, jargon word, typo, or suggest a clearer everyday analogy.
+labels: ["documentation", "good first issue"]
+body:
+  - type: input
+    id: lesson
+    attributes:
+      label: Course or lesson name
+      placeholder: Python Mastery Lesson 5 — for loops
+    validations:
+      required: true
+  - type: textarea
+    id: confusion
+    attributes:
+      label: What felt confusing or inaccurate?
+      placeholder: Tell us which line or term made you stop — no question is too basic!
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Optional clearer wording or analogy
+      placeholder: Share a simpler explanation if you have one.

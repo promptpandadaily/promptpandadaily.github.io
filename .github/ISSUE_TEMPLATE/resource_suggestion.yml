@@ -1,0 +1,25 @@
+name: Suggest a free legal book or repo
+description: Recommend an open-source repo, free university course, or legally free book.
+labels: ["enhancement"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Official URL (author, university, or GitHub repo)
+      placeholder: https://...
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License / free access confirmation
+      placeholder: MIT, Apache-2.0, CC BY-SA 4.0, Official Free Docs, arXiv
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does this belong in the cream?
+      placeholder: Explain what specific skill or Prompt Panda course it strengthens.
+    validations:
+      required: true

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a Learning Question (Discussions)
+    url: https://github.com/promptpandadaily/promptpandadaily.github.io/discussions
+    about: Ask beginner questions, share study progress, or discuss career transitions openly.
+  - name: Open the Live Platform
+    url: https://promptpandadaily.github.io/
+    about: Study free across all 12 courses, Code Studio, Local AI Lab, Library, and Research Wing.

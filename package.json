@@ -9,7 +9,10 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "audit": "node scripts/audit-site.mjs",
+    "test": "node scripts/test-checkers.mjs",
+    "verify": "npm run build && npm run audit && npm run test"
   },
   "dependencies": {
     "@astrojs/react": "^4.2.7",
