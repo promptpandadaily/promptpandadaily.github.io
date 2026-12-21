@@ -22,16 +22,17 @@ npm run dev
 GITHUB_PAGES=true npm run build
 ```
 
-## Publish to `github.io`
-1. Create a new **public** GitHub repository named `prompt-panda` under `github.com/gyanprakash950-del`.
-2. In Settings → Pages → Source, select **GitHub Actions**.
-3. Push this folder to `main`:
+## Publish Free to `github.io`
+1. Create a free GitHub Organization (recommended: `promptpandadaily`).
+2. Create a **public** repository inside it named `<org-name>.github.io`.
+3. In **Settings → Pages → Source**, select **GitHub Actions**.
+4. Push this folder to `main`:
    ```bash
-   git remote add origin https://github.com/gyanprakash950-del/prompt-panda.git
+   git remote add origin https://github.com/<org-name>/<org-name>.github.io.git
    git branch -M main
    git push -u origin main
    ```
-   GitHub Actions (`.github/workflows/deploy.yml`) builds and publishes live to `https://gyanprakash950-del.github.io/prompt-panda/`.
+   GitHub Actions (`.github/workflows/deploy.yml`) builds and publishes live to `https://<org-name>.github.io/` — 100% free, no badges.
 
 ---
 *AI presenter Amaya disclosed. Future affiliate links will always be clearly disclosed.*
