@@ -348,6 +348,10 @@ export const PYTHON_LESSONS: PythonLesson[] = [
         heading: 'Everyday list methods',
         body: '`.append(x)` adds to the end · `.pop()` removes & returns the last item · `len(items)` counts items · `sorted(items)` returns a new sorted copy without scrambling the original!',
       },
+      {
+        heading: 'Cream from Think Python 3: the aliasing trap (`b = a`)',
+        body: 'Writing `b = a` on a list does **NOT** make a copy — both names point to the exact same box in memory! Changing `b.append(99)` secretly changes `a` too. Whenever you want an independent copy, write `b = a.copy()` (or `b = a[:]`).',
+      },
     ],
     glossaryIds: ['list', 'loop', 'variable'],
     codeTitle: 'tasks.py — adding, slicing & indexing',

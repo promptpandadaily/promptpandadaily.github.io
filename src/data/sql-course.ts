@@ -432,6 +432,10 @@ export const SQL_LESSONS: SqlLesson[] = [
         heading: 'Top-1 per group (classic interview question)',
         body: 'Combine `ROW_NUMBER() OVER (PARTITION BY dept ORDER BY salary DESC) AS rn` inside a CTE, then filter `WHERE rn = 1`!',
       },
+      {
+        heading: 'Cream from SQLBolt & PostgreSQL Docs: actual execution order',
+        body: 'SQL does **NOT** run from top to bottom! The engine actually runs: **1. `FROM / JOIN`** → **2. `WHERE`** → **3. `GROUP BY`** → **4. `HAVING`** → **5. Window Functions (`OVER`)** → **6. `SELECT` (aliases!)** → **7. `DISTINCT`** → **8. `ORDER BY`** → **9. `LIMIT`**. That single mental model instantly explains why `WHERE` can never see a `SELECT` alias or a window function!',
+      },
     ],
     glossaryIds: ['sql'],
     codeTitle: 'rankings.sql — rank scores inside each track',

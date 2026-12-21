@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ResearchApp from '@/components/ResearchApp.tsx';
+---
+
+<BaseLayout
+  title="Post-Grad & Research Papers (Plain English) — Prompt Panda"
+  description="The cream of computer science, AI, ML, and distributed systems: 12 seminal research papers (Transformer, RAG, LoRA, QLoRA, DPO, FlashAttention, ResNet, AlphaFold 2, MapReduce, Raft) explained in plain English — plus a 3-stage Practitioner → MTech → PhD map."
+>
+  <section class="pp-container py-12 sm:py-16 space-y-8">
+    <div class="max-w-3xl space-y-3">
+      <div class="pp-eyebrow">Post-Grad, Specialization &amp; PhD Bridge · Cream Only</div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold">
+        Seminal <span class="font-editorial font-normal" style="color: var(--accent);">research</span>, minus the scary jargon.
+      </h1>
+      <p class="text-base sm:text-lg leading-relaxed" style="color: var(--ink-secondary);">
+        Don’t drown in 500 papers. Master the <strong>12 ideas</strong> that actually built modern AI, deep learning, biology-AI (<strong>AlphaFold 2</strong>), and distributed systems — each distilled into plain English with direct links to verify the original paper.
+      </p>
+    </div>
+
+    <ResearchApp client:load />
+  </section>
+</BaseLayout>

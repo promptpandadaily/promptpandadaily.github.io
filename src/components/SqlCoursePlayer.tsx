@@ -3,6 +3,7 @@ import { Check, ChevronLeft, ChevronRight, Bug, BookOpen, Eye, EyeOff, NotebookP
 import { SQL_LESSONS, SQL_MODULES } from '@/data/sql-course';
 import { findGlossaryTerm } from '@/data/glossary';
 import CodeXRay from './CodeXRay';
+import CourseToReadBox from './CourseToReadBox';
 import SqlJoinVisualizer from './SqlJoinVisualizer';
 import { RichLessonParagraph, TermButton } from './InlineConceptText';
 import { FormattedText } from './FormattedText';
@@ -280,6 +281,7 @@ export default function SqlCoursePlayer({ baseUrl }: { baseUrl: string }) {
           </div>
 
           <div className="space-y-3 no-print">
+            <CourseToReadBox courseId="sql-mastery" baseUrl={baseUrl} />
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={() => setShowNotes((v) => !v)} className="pp-pill-ghost !py-1.5 !px-3.5 !text-xs">
                 <NotebookPen size={13} /> {showNotes ? 'Hide Notes' : 'Personal Notes'}

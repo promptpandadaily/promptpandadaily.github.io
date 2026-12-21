@@ -8,6 +8,7 @@ import { PROMPT_COURSE } from '../data/prompt-course';
 import { FREE_VIDEO_COURSE } from '../data/free-video-course';
 import { CURATED_REPOS } from '../data/repos';
 import { FREE_LIBRARY } from '../data/library';
+import { SEMINAL_PAPERS } from '../data/research-papers';
 import { CYBER_COURSE } from '../data/cyber-course';
 import { FOUNDATIONS_COURSE } from '../data/foundations-course';
 import { MATH_COURSE } from '../data/math-course';
@@ -36,6 +37,7 @@ export interface SearchDoc {
     | 'Local AI'
     | 'Repo'
     | 'Book'
+    | 'Research'
     | 'Project'
     | 'Certification'
     | 'Career'
@@ -254,6 +256,28 @@ export function buildSearchDocs(): SearchDoc[] {
       keywords: `book read pdf textbook free legal ${b.author} ${b.category} ${b.license} ${b.verifies}`,
       href: `/library#${b.id}`,
       badge: 'Free Book',
+    });
+  }
+
+  docs.push({
+    id: 'tool-research-wing',
+    title: 'Post-Grad & PhD Seminal Research Papers',
+    category: 'Research',
+    summary: '12 foundational papers (Transformer, RAG, LoRA, QLoRA, DPO, FlashAttention, ResNet, AlphaFold 2, MapReduce, Raft) explained in plain English.',
+    keywords: 'phd postgrad research papers arxiv attention transformer rag lora qlora dpo flashattention resnet alphafold mapreduce raft',
+    href: '/research',
+    badge: `${SEMINAL_PAPERS.length} Papers`,
+  });
+
+  for (const rp of SEMINAL_PAPERS) {
+    docs.push({
+      id: `paper-${rp.id}`,
+      title: rp.title,
+      category: 'Research',
+      summary: rp.geniusIdea,
+      keywords: `research paper phd mtech ${rp.authors} ${rp.year} ${rp.category} ${rp.problemBefore}`,
+      href: `/research#${rp.id}`,
+      badge: rp.year,
     });
   }
 

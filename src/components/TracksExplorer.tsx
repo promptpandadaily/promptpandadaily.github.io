@@ -425,6 +425,23 @@ export default function TracksExplorer({ baseUrl }: { baseUrl: string }) {
             Browse Best Repos →
           </span>
         </a>
+        <a
+          href={`${baseClean}/research`}
+          className="pp-card pp-card-hover p-6 !rounded-3xl flex flex-col justify-between gap-4 block md:col-span-2"
+        >
+          <div className="space-y-1.5">
+            <div className="text-[0.68rem] font-code font-bold uppercase tracking-wider" style={{ color: 'var(--teal)' }}>
+              Post-Grad, Specialization &amp; PhD Bridge · 12 Seminal Papers
+            </div>
+            <h3 className="text-xl font-extrabold">Research Papers Explained in Plain English (Cream Only)</h3>
+            <p className="text-xs sm:text-sm max-w-3xl" style={{ color: 'var(--ink-secondary)' }}>
+              Zero 500-paper overwhelm: master the 12 ideas that shaped modern AI &amp; CS — Transformer, RAG, Chain-of-Thought, ReAct, LoRA, QLoRA, DPO, FlashAttention, ResNet, AlphaFold 2, MapReduce &amp; Raft — with direct official arXiv/PDF links.
+            </p>
+          </div>
+          <span className="text-xs font-code font-bold" style={{ color: 'var(--accent-ink)' }}>
+            Open Research Wing →
+          </span>
+        </a>
       </div>
     </div>
   );

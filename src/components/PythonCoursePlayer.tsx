@@ -3,6 +3,7 @@ import { Check, ChevronLeft, ChevronRight, Bug, BookOpen, Eye, EyeOff, NotebookP
 import { PYTHON_LESSONS, PYTHON_MODULES } from '@/data/python-course';
 import { findGlossaryTerm } from '@/data/glossary';
 import CodeXRay from './CodeXRay';
+import CourseToReadBox from './CourseToReadBox';
 import PythonTracer from './PythonTracer';
 import LoopVisualizer from './LoopVisualizer';
 import { RichLessonParagraph, TermButton } from './InlineConceptText';
@@ -308,6 +309,7 @@ export default function PythonCoursePlayer({ baseUrl }: { baseUrl: string }) {
 
           {/* Notes + Print */}
           <div className="space-y-3 no-print">
+            <CourseToReadBox courseId="python-mastery" baseUrl={baseUrl} />
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={() => setShowNotes((v) => !v)} className="pp-pill-ghost !py-1.5 !px-3.5 !text-xs">
                 <NotebookPen size={13} /> {showNotes ? 'Hide Notes' : 'Personal Notes'}
