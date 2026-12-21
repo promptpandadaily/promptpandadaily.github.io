@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { FormattedText } from './FormattedText';
 
 type JoinType = 'INNER' | 'LEFT' | 'RIGHT' | 'FULL OUTER' | 'CROSS';
 
@@ -139,7 +140,7 @@ export default function SqlJoinVisualizer() {
         </div>
         <div className="sm:col-span-8 space-y-2">
           <p className="text-sm font-medium leading-relaxed" style={{ color: 'var(--ink)' }}>
-            {DESCRIPTIONS[joinType]}
+            <FormattedText text={DESCRIPTIONS[joinType]} />
           </p>
           <pre className="text-xs font-code p-3 rounded-xl bg-[#172033] text-teal-200 overflow-x-auto leading-relaxed">
             {sql}

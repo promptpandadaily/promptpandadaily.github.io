@@ -4,7 +4,7 @@ import { withBase } from '@/lib/url';
 import HeroSearch from '@/components/HeroSearch.tsx';
 import AnimatedTerminal from '@/components/AnimatedTerminal.tsx';
 import StartingLineSlider from '@/components/StartingLineSlider.tsx';
-import SqlJoinVisualizer from '@/components/SqlJoinVisualizer.tsx';
+import HowItWorksShowcase from '@/components/HowItWorksShowcase.tsx';
 import { TRACKS } from '@/data/curriculum';
 import { PYTHON_LESSONS } from '@/data/python-course';
 import { SQL_LESSONS } from '@/data/sql-course';
@@ -108,23 +108,18 @@ const previewCards = [
     <StartingLineSlider client:visible baseUrl={baseUrl} />
   </section>
 
-  <!-- SECTION 3: LIVE INTERACTIVE TEACHING SHOWCASE -->
+  <!-- SECTION 3: HOW PROMPT PANDA WORKS (+ optional interactive lesson preview) -->
   <section class="pp-container py-8 sm:py-12 space-y-6">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-      <div class="max-w-2xl space-y-2">
-        <div class="pp-eyebrow">See How It Actually Works</div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold">
-          Don’t just read code. <span class="font-editorial font-normal" style="color: var(--accent);">Watch it run.</span>
-        </h2>
-        <p class="text-sm sm:text-base" style="color: var(--ink-secondary);">
-          Click any JOIN button below to watch real rows match, disappear, or fill with NULL right before your eyes.
-        </p>
-      </div>
-      <a href={withBase('/courses/sql-mastery')} class="pp-pill-ghost !text-xs shrink-0 self-start">
-        Open full 12-lesson SQL course →
-      </a>
+    <div class="max-w-2xl space-y-2">
+      <div class="pp-eyebrow">New Here? Start Simply</div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold">
+        How this <span class="font-editorial font-normal" style="color: var(--accent);">actually works.</span>
+      </h2>
+      <p class="text-sm sm:text-base" style="color: var(--ink-secondary);">
+        One calm desk instead of 50 open browser tabs. Learn in order, click any unfamiliar word, practice in your browser, and save everything automatically — or tap the second tab to preview an interactive lesson.
+      </p>
     </div>
-    <SqlJoinVisualizer client:visible />
+    <HowItWorksShowcase client:visible baseUrl={baseUrl} />
   </section>
 
   <!-- SECTION 4: CURRICULUM PREVIEW (4 curated cards, zero clutter!) -->
