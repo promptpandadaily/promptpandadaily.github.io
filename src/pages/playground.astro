@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BrowserIdeApp from '@/components/BrowserIdeApp.tsx';
+---
+
+<BaseLayout
+  title="Built-In Code Studio (Browser IDE) — Prompt Panda"
+  description="Run real Python 3, JavaScript, HTML/CSS, and SQLite SQL directly in your browser with zero install — plus starter templates & free online compilers for Java, C, C++, Go, and Rust."
+>
+  <section class="pp-container py-12 sm:py-16 space-y-8">
+    <div class="max-w-3xl space-y-3">
+      <div class="pp-eyebrow">Zero Install Needed · Code &amp; See Output Right Here</div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold">
+        Prompt Panda <span class="font-editorial font-normal" style="color: var(--accent);">Code Studio.</span>
+      </h1>
+      <p class="text-base sm:text-lg leading-relaxed" style="color: var(--ink-secondary);">
+        Don’t have an IDE installed yet? Practice <strong>real Python 3, JavaScript, HTML/CSS, and SQL</strong> right in your browser — and grab tested starter code + 1-click free compilers for <strong>Java, C, C++, Go, and Rust</strong>.
+      </p>
+    </div>
+
+    <BrowserIdeApp client:load />
+  </section>
+</BaseLayout>

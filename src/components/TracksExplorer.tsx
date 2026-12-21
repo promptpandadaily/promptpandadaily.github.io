@@ -70,13 +70,14 @@ export default function TracksExplorer({ baseUrl }: { baseUrl: string }) {
 
   return (
     <div className="space-y-8">
-      {/* Quick Reference Strip (Never lose Dictionary, Terminal Atlas, Decoder, or Careers!) */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+      {/* Quick Reference Strip (Never lose IDE, Dictionary, Terminal Atlas, Decoder, or Languages!) */}
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
         {[
+          ['Code Studio (IDE)', 'Run Py / JS / HTML / SQL', '/playground'],
+          ['C, C++, Java, Go, Rust', 'Side-by-side primer', '/courses/systems-languages'],
           ['A-Z Dictionary', 'Plain-English meanings', '/glossary'],
           ['Terminal Atlas', 'Shell, PATH & commands', '/terminal-reference'],
           ['Output Decoder', 'Paste & explain any output', '/output-decoder'],
-          ['Careers & FDE', '10 roles + transition advice', '/careers'],
         ].map(([title, sub, href]) => (
           <a
             key={href}

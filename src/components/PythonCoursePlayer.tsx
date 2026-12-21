@@ -4,6 +4,7 @@ import { PYTHON_LESSONS, PYTHON_MODULES } from '@/data/python-course';
 import { findGlossaryTerm } from '@/data/glossary';
 import CodeXRay from './CodeXRay';
 import PythonTracer from './PythonTracer';
+import LoopVisualizer from './LoopVisualizer';
 import { RichLessonParagraph, TermButton } from './InlineConceptText';
 import { loadProgress, toggleMastered, addBug, saveLessonNote } from '@/lib/progress';
 
@@ -198,8 +199,19 @@ export default function PythonCoursePlayer({ baseUrl }: { baseUrl: string }) {
             <pre className="whitespace-pre-wrap" style={{ color: 'var(--ink)' }}>{lesson.expectedOutput}</pre>
           </div>
 
+          {/* Slow-motion Loop Visualizer on Lessons 5 & 6 */}
+          {(lesson.lessonNum === 5 || lesson.lessonNum === 6) && <LoopVisualizer baseUrl={baseUrl} />}
+
           {/* Live Python Execution Tracer on Lesson 10 (Functions) */}
           {lesson.lessonNum === 10 && <PythonTracer />}
+
+          {/* Run Right in Website IDE */}
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl px-4 py-3 border text-xs" style={{ background: 'var(--accent-soft)', borderColor: 'rgba(109,93,246,0.25)' }}>
+            <span style={{ color: 'var(--ink)' }}><strong>No IDE installed yet?</strong> Paste &amp; run this exact code live right inside the site.</span>
+            <a href={`${(baseUrl || '/').replace(/\/+$/, '')}/playground`} className="pp-pill-primary !py-1.5 !px-3.5 !text-xs shrink-0">
+              Open Code Studio →
+            </a>
+          </div>
 
           {/* Hands-on Challenge with Revealable Solution */}
           <div className="rounded-2xl p-5 border space-y-3" style={{ borderColor: 'var(--border-strong)', background: 'var(--bg-elevated)' }}>

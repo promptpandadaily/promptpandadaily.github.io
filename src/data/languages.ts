@@ -82,7 +82,7 @@ export const LANGUAGES: LanguageEntry[] = [
     certAlignment: 'freeCodeCamp Responsive Web Design',
     freeResourceName: 'MDN HTML & CSS Guides',
     freeResourceUrl: 'https://developer.mozilla.org/en-US/docs/Learn_web_development',
-    trackLink: '/tracks/http-apis-and-system-design',
+    trackLink: '/courses/systems-languages#go',
   },
   {
     id: 'bash-linux',
@@ -110,7 +110,7 @@ export const LANGUAGES: LanguageEntry[] = [
     certAlignment: 'Harvard CS50x Core Foundation',
     freeResourceName: 'Harvard CS50x (Free Audit)',
     freeResourceUrl: 'https://cs50.harvard.edu/x/',
-    trackLink: '/tracks/cs-foundations-and-dsa',
+    trackLink: '/courses/systems-languages#c',
   },
   {
     id: 'cpp',
@@ -124,7 +124,7 @@ export const LANGUAGES: LanguageEntry[] = [
     certAlignment: 'Systems & Algorithms Depth',
     freeResourceName: 'LearnCpp.com (Free)',
     freeResourceUrl: 'https://www.learncpp.com/',
-    trackLink: '/tracks/cs-foundations-and-dsa',
+    trackLink: '/courses/systems-languages#cpp',
   },
   {
     id: 'java',
@@ -138,7 +138,7 @@ export const LANGUAGES: LanguageEntry[] = [
     certAlignment: 'Oracle Foundations / Enterprise CS',
     freeResourceName: 'University of Helsinki MOOC.fi Java',
     freeResourceUrl: 'https://java-programming.mooc.fi/',
-    trackLink: '/tracks/fde-delivery-and-certifications',
+    trackLink: '/courses/systems-languages#java',
   },
   {
     id: 'go',
@@ -152,7 +152,7 @@ export const LANGUAGES: LanguageEntry[] = [
     certAlignment: 'Cloud-Native Engineering Bridge',
     freeResourceName: 'A Tour of Go (Free)',
     freeResourceUrl: 'https://go.dev/tour/',
-    trackLink: '/tracks/http-apis-and-system-design',
+    trackLink: '/courses/systems-languages#go',
   },
   {
     id: 'rust',
@@ -166,6 +166,6 @@ export const LANGUAGES: LanguageEntry[] = [
     certAlignment: 'Modern Systems & Security Depth',
     freeResourceName: 'The Rust Programming Language Book',
     freeResourceUrl: 'https://doc.rust-lang.org/book/',
-    trackLink: '/tracks/cyber-olympiad-to-security',
+    trackLink: '/courses/systems-languages#rust',
   },
 ];

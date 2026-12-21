@@ -1,0 +1,76 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CodeXRay from '@/components/CodeXRay.tsx';
+import { EXTRA_LANG_GUIDES } from '@/data/extra-languages';
+import { withBase } from '@/lib/url';
+const stripTicks = (s: string) => s.replaceAll(String.fromCharCode(96), '');
+---
+
+<BaseLayout
+  title="C, C++, Java, Go & Rust Foundations — Prompt Panda"
+  description="Clear side-by-side primer teaching C, C++, Java, Go, and Rust essentials with Line-by-Line Code X-Ray, compile commands, top bugs, and free official courses."
+>
+  <section class="pp-container py-12 sm:py-16 space-y-12">
+    <div class="max-w-3xl space-y-3">
+      <div class="pp-eyebrow">Elective &amp; Systems Languages · Beyond Python, SQL &amp; JS</div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold">
+        C, C++, Java, Go &amp; <span class="font-editorial font-normal" style="color: var(--accent);">Rust.</span>
+      </h1>
+      <p class="text-base sm:text-lg leading-relaxed" style="color: var(--ink-secondary);">
+        Want to explore systems, enterprise backends, game engines, or memory-safe security? Every language below has clear fundamentals, Line-by-Line Code X-Ray, exact compile commands, top errors, and 1-click free online compilers.
+      </p>
+      <div class="flex flex-wrap gap-2 pt-2">
+        {EXTRA_LANG_GUIDES.map((g) => (
+          <a href={'#' + g.id} class="pp-pill-ghost !py-1.5 !px-4 !text-xs font-bold">{g.name}</a>
+        ))}
+        <a href={withBase('/playground')} class="pp-pill-primary !py-1.5 !px-4 !text-xs">Open Code Studio →</a>
+      </div>
+    </div>
+
+    <div class="space-y-10">
+      {EXTRA_LANG_GUIDES.map((g) => (
+        <article id={g.id} class="pp-card p-6 sm:p-8 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b" style="border-color: var(--border);">
+            <div class="space-y-1.5">
+              <div class="pp-eyebrow">Systems / Elective Guide</div>
+              <h2 class="text-3xl font-extrabold">{g.name}</h2>
+              <p class="text-sm sm:text-base max-w-2xl" style="color: var(--ink-secondary);">{g.tagline}</p>
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <a href={g.sandboxUrl} target="_blank" rel="noopener noreferrer" class="pp-pill-primary !text-xs">Run Free Online ↗</a>
+              <a href={g.bestFreeCourse.url} target="_blank" rel="noopener noreferrer" class="pp-pill-ghost !text-xs">{g.bestFreeCourse.label} ↗</a>
+            </div>
+          </div>
+
+          <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);"><strong>Why learn {g.name}?</strong> {g.whyLearn}</p>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            {g.basics.map((b) => (
+              <div class="rounded-2xl p-4 border space-y-1.5 text-xs" style="background: var(--bg-soft); border-color: var(--border);">
+                <div class="font-bold text-sm" style="color: var(--ink);">{b.heading}</div>
+                <p class="leading-relaxed" style="color: var(--ink-secondary);">{stripTicks(b.text)}</p>
+              </div>
+            ))}
+          </div>
+
+          <CodeXRay client:visible title={g.name + ' starter — click any line'} lines={g.codeXRay} lang={g.id} />
+
+          <div class="grid md:grid-cols-2 gap-4 text-xs">
+            <div class="pp-surface-dark !rounded-xl p-4 font-code">
+              <div class="text-teal-300 uppercase tracking-wider text-[0.65rem] mb-1">Compile &amp; Run Locally</div>
+              <div>{g.compileCmd}</div>
+            </div>
+            <div class="rounded-xl p-4 border space-y-1" style="background: var(--bg-soft); border-color: var(--border);">
+              <div class="font-code uppercase tracking-wider text-[0.65rem]" style="color: var(--accent-ink);">Top Beginner Bug</div>
+              {g.bugs.map((bug) => (
+                <div>
+                  <strong style="color: #BE123C;">{bug.error}:</strong> <span style="color: var(--ink-secondary);">{bug.fix}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

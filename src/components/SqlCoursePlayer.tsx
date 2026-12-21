@@ -188,6 +188,13 @@ export default function SqlCoursePlayer({ baseUrl }: { baseUrl: string }) {
 
           {lesson.showJoinVisualizer && <SqlJoinVisualizer />}
 
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl px-4 py-3 border text-xs" style={{ background: 'var(--accent-soft)', borderColor: 'rgba(109,93,246,0.25)' }}>
+            <span style={{ color: 'var(--ink)' }}><strong>Want to test your own SQL queries?</strong> Run real SQLite live in your browser!</span>
+            <a href={`${(baseUrl || '/').replace(/\/+$/, '')}/playground`} className="pp-pill-primary !py-1.5 !px-3.5 !text-xs shrink-0">
+              Open Code Studio →
+            </a>
+          </div>
+
           <div className="rounded-2xl p-5 border space-y-3" style={{ borderColor: 'var(--border-strong)', background: 'var(--bg-elevated)' }}>
             <div className="pp-eyebrow">Practice Challenge · Do It Yourself</div>
             <p className="text-sm font-medium leading-relaxed" style={{ color: 'var(--ink)' }}>

@@ -110,6 +110,24 @@ export function buildSearchDocs(): SearchDoc[] {
   }
 
   docs.push({
+    id: 'tool-code-studio',
+    title: 'Prompt Panda Code Studio (Built-In Browser IDE)',
+    category: 'Terminal',
+    summary: 'Run real Python 3 (Pyodide), JavaScript, HTML/CSS live preview, and SQLite SQL directly in your browser — plus Java, C, C++, Go, and Rust starters.',
+    keywords: 'ide playground editor run python javascript html css sql java cpp c go rust compiler sandbox',
+    href: '/playground',
+    badge: 'Browser IDE',
+  });
+  docs.push({
+    id: 'course-systems-languages',
+    title: 'C, C++, Java, Go & Rust Foundations Hub',
+    category: 'Language',
+    summary: 'Side-by-side starter lessons teaching C, C++, Java, Go, and Rust with Code X-Ray, compile commands, bugs & free courses.',
+    keywords: 'c c++ cpp java go golang rust compiled systems language course',
+    href: '/courses/systems-languages',
+    badge: '5 Languages',
+  });
+  docs.push({
     id: 'tool-output-decoder',
     title: 'Terminal Output & Error Decoder',
     category: 'Terminal',
