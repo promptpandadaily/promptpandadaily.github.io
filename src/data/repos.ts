@@ -2,7 +2,14 @@ export interface RepoEntry {
   id: string;
   fullName: string;
   name: string;
-  category: 'Hot AI Agents' | 'Free Video & Media' | 'Local AI' | 'All-Time Legends';
+  category:
+    | 'Hot AI Agents'
+    | 'Free Video & Media'
+    | 'Local AI'
+    | 'Web & Full-Stack'
+    | 'Data, ML & Python'
+    | 'Cybersecurity & Systems'
+    | 'All-Time Legends';
   timeframe: 'Trending 2026' | 'All-Time';
   license: string;
   tagline: string;
@@ -15,7 +22,16 @@ export interface RepoEntry {
   safetyNote?: string;
 }
 
-export const REPO_CATEGORIES = ['All', 'Hot AI Agents', 'Free Video & Media', 'Local AI', 'All-Time Legends'] as const;
+export const REPO_CATEGORIES = [
+  'All',
+  'Hot AI Agents',
+  'Free Video & Media',
+  'Local AI',
+  'Web & Full-Stack',
+  'Data, ML & Python',
+  'Cybersecurity & Systems',
+  'All-Time Legends',
+] as const;
 
 export const CURATED_REPOS: RepoEntry[] = [
   // HOT AI & CODING AGENTS
@@ -390,5 +406,271 @@ export const CURATED_REPOS: RepoEntry[] = [
       'Pick 1 book as a desk reference — not 10 half-read PDFs!',
     ],
     url: 'https://github.com/EbookFoundation/free-programming-books',
+  },
+
+  // MORE HOT AI AGENTS
+  {
+    id: 'mcp-servers',
+    fullName: 'modelcontextprotocol/servers',
+    name: 'Official MCP Reference Servers',
+    category: 'Hot AI Agents',
+    timeframe: 'Trending 2026',
+    license: 'MIT',
+    tagline: 'Official Model Context Protocol servers connecting AI agents safely to files, Git, Postgres, SQLite & web.',
+    summary: 'Learn the exact open standard used by Claude Code, Cursor, Antigravity & modern enterprise FDE teams to plug real tools into LLMs.',
+    bestFor: ['MCP', 'Track 4.2', 'FDE Integrations'],
+    installCmd: {
+      windows: 'git clone https://github.com/modelcontextprotocol/servers.git\n# Inspect individual server README before running',
+      unix: 'git clone https://github.com/modelcontextprotocol/servers.git',
+    },
+    agentPrompt: 'Explain how the filesystem and fetch MCP servers validate inputs and prevent path traversal attacks.',
+    tips: ['Always scope filesystem MCP servers to a single safe project folder — never your whole home directory!'],
+    url: 'https://github.com/modelcontextprotocol/servers',
+  },
+  {
+    id: 'langgraph',
+    fullName: 'langchain-ai/langgraph',
+    name: 'LangGraph',
+    category: 'Hot AI Agents',
+    timeframe: 'Trending 2026',
+    license: 'MIT',
+    tagline: 'Build stateful, multi-step AI agent workflows with retries, branching, persistence & human approval gates.',
+    summary: 'Gives engineers deterministic state machines around LLM calls instead of brittle infinite prompt loops.',
+    bestFor: ['Stateful Agents', 'Human-in-the-Loop', 'Python / TS'],
+    installCmd: {
+      windows: 'pip install -U langgraph',
+      unix: 'pip install -U langgraph',
+    },
+    agentPrompt: 'Sketch a minimal 3-node LangGraph workflow (Draft → Eval Check → Human Approve) with a max-retry cap of 2.',
+    tips: ['Add an explicit max-step limit and budget cap on every agent graph before calling paid APIs.'],
+    url: 'https://github.com/langchain-ai/langgraph',
+  },
+
+  // MORE LOCAL AI
+  {
+    id: 'open-webui',
+    fullName: 'open-webui/open-webui',
+    name: 'Open WebUI',
+    category: 'Local AI',
+    timeframe: 'Trending 2026',
+    license: 'Open WebUI License',
+    tagline: 'Beautiful self-hosted ChatGPT-style interface for Ollama, LM Studio & OpenAI-compatible local models.',
+    summary: 'Add web search, offline document RAG, multi-user login, and saved prompts right on top of your local GPU models.',
+    bestFor: ['Offline Chat UI', 'Docker', 'Team Sharing'],
+    installCmd: {
+      windows: 'docker run -d -p 3000:8080 --add-host=host.docker.internal:host-gateway -v open-webui:/app/backend/data --name open-webui ghcr.io/open-webui/open-webui:main',
+      unix: 'docker run -d -p 3000:8080 --add-host=host.docker.internal:host-gateway -v open-webui:/app/backend/data --name open-webui ghcr.io/open-webui/open-webui:main',
+    },
+    agentPrompt: 'Explain what `--add-host=host.docker.internal:host-gateway` does so my Docker container can talk to Ollama on my host laptop.',
+    tips: ['Pair with Ollama (`localhost:11434`) and turn off external internet search when working with private documents.'],
+    url: 'https://github.com/open-webui/open-webui',
+  },
+  {
+    id: 'anything-llm',
+    fullName: 'Mintplex-Labs/anything-llm',
+    name: 'AnythingLLM',
+    category: 'Local AI',
+    timeframe: 'Trending 2026',
+    license: 'MIT',
+    tagline: 'All-in-one desktop & self-hosted workspace to chat privately with local PDFs, notes & codebases.',
+    summary: 'Zero-setup offline RAG with built-in vector DB, citations, workspaces, and MCP/agent support.',
+    bestFor: ['PDF RAG', 'Non-Coders', 'Private Notes'],
+    installCmd: {
+      windows: '# Download free desktop installer from https://anythingllm.com/download\n# Or clone source:\ngit clone https://github.com/Mintplex-Labs/anything-llm.git',
+      unix: 'git clone https://github.com/Mintplex-Labs/anything-llm.git',
+    },
+    agentPrompt: 'Suggest a clean chunk size & overlap strategy inside AnythingLLM for studying 200-page botany or CS PDFs.',
+    tips: ['Check `/local-ai-lab` first to match your VRAM with the right embedding & chat models.'],
+    url: 'https://github.com/Mintplex-Labs/anything-llm',
+  },
+
+  // WEB & FULL-STACK
+  {
+    id: 'fastapi',
+    fullName: 'fastapi/fastapi',
+    name: 'FastAPI',
+    category: 'Web & Full-Stack',
+    timeframe: 'All-Time',
+    license: 'MIT',
+    tagline: 'The #1 modern Python web API framework — automatic OpenAPI docs, strict Pydantic validation & async speed.',
+    summary: 'Powers production AI backends, RAG services, ML endpoints, and FDE client deployments worldwide.',
+    bestFor: ['Python APIs', 'Track 1.1 & 3', 'FDE Backends'],
+    installCmd: {
+      windows: 'pip install "fastapi[standard]"',
+      unix: 'pip install "fastapi[standard]"',
+    },
+    agentPrompt: 'Create a minimal FastAPI `/health` and `/items` route with Pydantic validation, proper 404 error handling, and 2 pytest tests.',
+    tips: ['Open `/docs` while running locally to explore interactive Swagger API testing free!'],
+    url: 'https://github.com/fastapi/fastapi',
+  },
+  {
+    id: 'supabase',
+    fullName: 'supabase/supabase',
+    name: 'Supabase',
+    category: 'Web & Full-Stack',
+    timeframe: 'All-Time',
+    license: 'Apache-2.0',
+    tagline: 'Open-source Postgres platform bundling database, Auth, Storage, Vector (`pgvector`) & real-time APIs.',
+    summary: 'Ideal for shipping real full-stack apps with Row Level Security (RLS) without managing 5 separate servers.',
+    bestFor: ['PostgreSQL', 'Auth & RLS', 'Full-Stack'],
+    installCmd: {
+      windows: 'npx supabase init\n# Free cloud tier or self-host via Docker Compose',
+      unix: 'npx supabase init',
+    },
+    agentPrompt: 'Write strict Row Level Security (RLS) SQL policies ensuring users can only SELECT/UPDATE their own rows in `notes`.',
+    tips: ['Always enable RLS on every exposed table before putting a project online!'],
+    url: 'https://github.com/supabase/supabase',
+  },
+  {
+    id: 'playwright',
+    fullName: 'microsoft/playwright',
+    name: 'Playwright',
+    category: 'Web & Full-Stack',
+    timeframe: 'All-Time',
+    license: 'Apache-2.0',
+    tagline: 'Rock-solid end-to-end browser testing, screenshots & web automation for Chromium, Firefox & WebKit.',
+    summary: 'Verify real UI flows, mobile 375px layouts, console errors & regression bugs automatically before shipping.',
+    bestFor: ['E2E Testing', 'QA', 'AI Agent Verification'],
+    installCmd: {
+      windows: 'npm init playwright@latest',
+      unix: 'npm init playwright@latest',
+    },
+    agentPrompt: 'Write a 20-line Playwright test verifying `/` loads with zero console errors and zero horizontal scroll at 375×812 mobile width.',
+    tips: ['Inspect HTML traces (`npx playwright show-report`) instead of guessing why a click failed.'],
+    url: 'https://github.com/microsoft/playwright',
+  },
+
+  // DATA, ML & PYTHON
+  {
+    id: 'nn-zero-to-hero',
+    fullName: 'karpathy/nn-zero-to-hero',
+    name: 'Neural Networks: Zero to Hero',
+    category: 'Data, ML & Python',
+    timeframe: 'All-Time',
+    license: 'MIT',
+    tagline: 'Andrej Karpathy’s legendary free series building autograd, nanoGPT & tokenizers from pure Python scratch.',
+    summary: 'Turns black-box transformers and backpropagation into crystal-clear code you actually understand line by line.',
+    bestFor: ['Deep Learning', 'Track 6', 'PyTorch'],
+    installCmd: {
+      windows: 'git clone https://github.com/karpathy/nn-zero-to-hero.git',
+      unix: 'git clone https://github.com/karpathy/nn-zero-to-hero.git',
+    },
+    agentPrompt: 'Walk me through `micrograd` scalar backpropagation step by step using a 3-number addition + multiply example.',
+    tips: ['Code alongside each lecture slowly in Jupyter or free Kaggle GPUs — never rush passively!'],
+    url: 'https://github.com/karpathy/nn-zero-to-hero',
+  },
+  {
+    id: 'fastbook',
+    fullName: 'fastai/fastbook',
+    name: 'Practical Deep Learning (fast.ai)',
+    category: 'Data, ML & Python',
+    timeframe: 'All-Time',
+    license: 'GPL-3.0 / CC',
+    tagline: 'Free top-down deep learning book + runnable Jupyter notebooks (vision, tabular, NLP & recommender models).',
+    summary: 'Build a real working image classifier in Chapter 1 — brilliant bridge from Biology/Botany datasets straight into Deep Learning.',
+    bestFor: ['Vision / Leaf Classifier', 'Free Book', 'PyTorch'],
+    installCmd: {
+      windows: 'git clone https://github.com/fastai/fastbook.git\n# Best run free on Kaggle / Google Colab GPUs',
+      unix: 'git clone https://github.com/fastai/fastbook.git',
+    },
+    agentPrompt: 'Adapt fast.ai Chapter 1 vision training into a clean leaf-species classifier outline using my own labeled botany photos.',
+    tips: ['Run notebooks on free Kaggle T4 GPUs instead of straining an 8 GB laptop CPU.'],
+    url: 'https://github.com/fastai/fastbook',
+  },
+
+  // CYBERSECURITY & SYSTEMS
+  {
+    id: 'owasp-llm-top10',
+    fullName: 'GenAI-Security-Project/GenAI-LLM-Top10',
+    name: 'OWASP Top 10 for LLM Apps',
+    category: 'Cybersecurity & Systems',
+    timeframe: 'Trending 2026',
+    license: 'CC-BY-SA-4.0',
+    tagline: 'The official global standard covering Prompt Injection, Excessive Agency, Supply Chain & AI security risks.',
+    summary: 'Essential reading for every AI engineer, Cybersecurity student & Forward Deployed Engineer deploying LLMs safely.',
+    bestFor: ['Track 7', 'Security Audits', 'FDE'],
+    installCmd: {
+      windows: '# Read the official PDF/markdown directly on GitHub or clone:\ngit clone https://github.com/GenAI-Security-Project/GenAI-LLM-Top10.git',
+      unix: 'git clone https://github.com/GenAI-Security-Project/GenAI-LLM-Top10.git',
+    },
+    agentPrompt: 'Audit my RAG/agent design against OWASP LLM01–LLM10 and list the top 3 concrete mitigations to ship first.',
+    tips: ['Pair directly with Prompt Panda’s 12-lesson Cybersecurity & OWASP Mastery course!'],
+    url: 'https://github.com/GenAI-Security-Project/GenAI-LLM-Top10',
+  },
+  {
+    id: 'garak',
+    fullName: 'NVIDIA/garak',
+    name: 'NVIDIA garak (LLM Scanner)',
+    category: 'Cybersecurity & Systems',
+    timeframe: 'Trending 2026',
+    license: 'Apache-2.0',
+    tagline: 'Open-source vulnerability scanner probing LLMs for prompt injections, jailbreaks, toxicity & data leaks.',
+    summary: 'Think of it like `nmap` for AI applications — run automated security probes before showing an AI app to real clients.',
+    bestFor: ['AI Red Teaming', 'Cybersecurity', 'Eval Gates'],
+    installCmd: {
+      windows: 'pip install -U garak\n# Run probes ONLY on models/endpoints you own or have permission to test!',
+      unix: 'pip install -U garak',
+    },
+    agentPrompt: 'Write a safe minimal `garak` command to test my local Ollama endpoint (`localhost:11434`) for prompt injection resilience.',
+    tips: ['Log findings directly into your Personal Bug Log on `/dashboard` as security regression checks.'],
+    safetyNote: 'Authorized targets only: scan ONLY your own local models or explicitly authorized staging endpoints.',
+    url: 'https://github.com/NVIDIA/garak',
+  },
+  {
+    id: 'hexstrike-ai',
+    fullName: '0x4m4/hexstrike-ai',
+    name: 'HexStrike AI (MCP Security)',
+    category: 'Cybersecurity & Systems',
+    timeframe: 'Trending 2026',
+    license: 'Open Source',
+    tagline: 'MCP server letting AI coding agents coordinate authorized cybersecurity recon & audit utilities.',
+    summary: 'Widely trending bridge showing how Model Context Protocol connects defensive/authorized security tooling with LLMs.',
+    bestFor: ['Cyber Labs', 'MCP Architecture', 'CTF Practice'],
+    installCmd: {
+      windows: 'git clone https://github.com/0x4m4/hexstrike-ai.git\n# Read README carefully inside an isolated VM/lab only!',
+      unix: 'git clone https://github.com/0x4m4/hexstrike-ai.git',
+    },
+    agentPrompt: 'Explain how HexStrike AI exposes security tools via MCP without executing arbitrary untrusted shell strings.',
+    tips: ['Run security testing tools strictly inside isolated virtual machines (VMs) or local CTF containers.'],
+    safetyNote: 'Strict ethical rule: NEVER run offensive/scanning tools against systems without explicit written permission.',
+    url: 'https://github.com/0x4m4/hexstrike-ai',
+  },
+
+  // MORE ALL-TIME LEGENDS
+  {
+    id: 'coding-interview-university',
+    fullName: 'jwasham/coding-interview-university',
+    name: 'Coding Interview University',
+    category: 'All-Time Legends',
+    timeframe: 'All-Time',
+    license: 'CC-BY-SA-4.0',
+    tagline: 'Multi-month CS self-study roadmap covering Data Structures, Algorithms, Big-O, OS & Networks.',
+    summary: 'A legendary checklist created by a non-CS engineer who studied from scratch to land a software engineering role.',
+    bestFor: ['Non-CS Transition', 'DSA', 'CS Theory'],
+    installCmd: {
+      windows: '# Read & track directly on GitHub or bookmark!',
+      unix: '# Read & track directly on GitHub or bookmark!',
+    },
+    agentPrompt: 'Extract the top 10 essential CS topics from Coding Interview University that matter most for an FDE / Backend role (skip obscure trivia).',
+    tips: ['Use it as a reference checklist — prioritize building real projects over memorizing 500 LeetCode tricks!'],
+    url: 'https://github.com/jwasham/coding-interview-university',
+  },
+  {
+    id: 'project-based-learning',
+    fullName: 'practical-tutorials/project-based-learning',
+    name: 'Project-Based Learning',
+    category: 'All-Time Legends',
+    timeframe: 'All-Time',
+    license: 'MIT',
+    tagline: 'Curated directory of step-by-step tutorials building real apps in Python, JS, C, C++, Java, Go & Rust.',
+    summary: 'Bridge the gap between reading syntax and shipping real working software across every major language.',
+    bestFor: ['C / C++ / Java / Go / Rust', 'Python', 'Portfolio'],
+    installCmd: {
+      windows: '# Browse by language directly on GitHub!',
+      unix: '# Browse by language directly on GitHub!',
+    },
+    agentPrompt: 'Pick 1 weekend beginner project in Go or Rust from this list and break it into 4 tiny testable milestones.',
+    tips: ['Finish 1 tiny project completely from start to GitHub README before picking the next!'],
+    url: 'https://github.com/practical-tutorials/project-based-learning',
   },
 ];

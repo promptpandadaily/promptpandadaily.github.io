@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Check, ChevronLeft, ChevronRight, Bug, BookOpen, Eye, EyeOff, NotebookPen, Printer } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, Bug, BookOpen, Eye, EyeOff, NotebookPen, Printer, ExternalLink } from 'lucide-react';
 import type { CourseHubConfig } from '@/data/course-types';
+import { COURSE_COMPANIONS } from '@/data/course-companions';
 import { findGlossaryTerm } from '@/data/glossary';
 import CodeXRay from './CodeXRay';
 import SqlJoinVisualizer from './SqlJoinVisualizer';
@@ -25,6 +26,7 @@ export default function CourseHubPlayer({ config, baseUrl }: { config: CourseHub
   const doneCount = config.lessons.filter((l) => mastered.includes(l.slug)).length;
   const pct = Math.round((doneCount / config.lessons.length) * 100);
   const baseClean = (baseUrl || '/').replace(/\/+$/, '');
+  const companion = COURSE_COMPANIONS[config.id];
 
   useEffect(() => {
     const p = loadProgress();
@@ -291,6 +293,29 @@ export default function CourseHubPlayer({ config, baseUrl }: { config: CourseHub
           </div>
 
           <div className="space-y-3 no-print">
+            {companion && (
+              <div className="rounded-2xl p-4 border space-y-2 text-xs" style={{ background: 'var(--bg-soft)', borderColor: 'var(--border)' }}>
+                <div className="font-code uppercase tracking-wider font-bold" style={{ color: 'var(--teal)' }}>
+                  Verified Free Extra Practice &amp; Books (Optional)
+                </div>
+                <p style={{ color: 'var(--ink-secondary)' }}>{companion.auditNote}</p>
+                <div className="flex flex-wrap gap-2 pt-0.5">
+                  {companion.fccUrl && companion.fccLabel && (
+                    <a href={companion.fccUrl} target="_blank" rel="noopener noreferrer" className="pp-pill-ghost !py-1.5 !px-3 !text-[0.7rem]">
+                      {companion.fccLabel} <ExternalLink size={11} />
+                    </a>
+                  )}
+                  <a
+                    href={companion.booksUrl.startsWith('/') ? `${baseClean}${companion.booksUrl}` : companion.booksUrl}
+                    target={companion.booksUrl.startsWith('/') ? undefined : '_blank'}
+                    rel={companion.booksUrl.startsWith('/') ? undefined : 'noopener noreferrer'}
+                    className="pp-pill-ghost !py-1.5 !px-3 !text-[0.7rem]"
+                  >
+                    {companion.booksLabel} {companion.booksUrl.startsWith('/') ? '→' : <ExternalLink size={11} />}
+                  </a>
+                </div>
+              </div>
+            )}
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={() => setShowNotes((v) => !v)} className="pp-pill-ghost !py-1.5 !px-3.5 !text-xs">
                 <NotebookPen size={13} /> {showNotes ? 'Hide Notes' : 'Personal Notes'}

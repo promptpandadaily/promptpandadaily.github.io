@@ -73,11 +73,11 @@ const previewCards = [
       </div>
 
       <!-- Exact-width aligned Search + Animated Terminal + 4-Stat Strip -->
-      <div class="space-y-4">
+      <div class="flex flex-col gap-6">
         <HeroSearch client:load baseUrl={baseUrl} />
         <AnimatedTerminal client:load baseUrl={baseUrl} />
 
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-1">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
           {[
             [`${TRACKS.length}`, 'structured tracks'],
             ['144', 'full course lessons'],
