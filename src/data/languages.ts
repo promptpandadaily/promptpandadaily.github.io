@@ -68,7 +68,7 @@ export const LANGUAGES: LanguageEntry[] = [
     certAlignment: 'freeCodeCamp JS · Meta Front-End Developer',
     freeResourceName: 'MDN Web Docs (Free)',
     freeResourceUrl: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript',
-    trackLink: '/tracks/javascript-and-async',
+    trackLink: '/courses/javascript-mastery',
   },
   {
     id: 'html-css',

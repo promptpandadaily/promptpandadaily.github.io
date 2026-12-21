@@ -2,6 +2,9 @@ import MiniSearch from 'minisearch';
 import { TRACKS, LESSONS } from '../data/curriculum';
 import { PYTHON_LESSONS } from '../data/python-course';
 import { SQL_LESSONS } from '../data/sql-course';
+import { JS_COURSE } from '../data/js-course';
+import { AI_COURSE } from '../data/ai-course';
+import { CYBER_COURSE } from '../data/cyber-course';
 import { GLOSSARY } from '../data/glossary';
 import { TERMINAL_COMMANDS } from '../data/terminal-commands';
 import { LANGUAGES } from '../data/languages';
@@ -70,6 +73,20 @@ export function buildSearchDocs(): SearchDoc[] {
       href: `/courses/sql-mastery#${sq.slug}`,
       badge: `Lesson ${sq.lessonNum}`,
     });
+  }
+
+  for (const cfg of [JS_COURSE, AI_COURSE, CYBER_COURSE]) {
+    for (const ln of cfg.lessons) {
+      docs.push({
+        id: `${cfg.prefix}${ln.slug}`,
+        title: `${cfg.title.split(' ')[0]} ${ln.lessonNum}. ${ln.title}`,
+        category: 'Lesson',
+        summary: ln.summary,
+        keywords: `${cfg.title} ${ln.module} ${ln.certTag} ${ln.glossaryIds.join(' ')}`,
+        href: `${cfg.routePath}#${ln.slug}`,
+        badge: `Lesson ${ln.lessonNum}`,
+      });
+    }
   }
 
   for (const l of LESSONS) {

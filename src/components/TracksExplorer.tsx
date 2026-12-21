@@ -3,6 +3,9 @@ import { ArrowRight, Sparkles, Compass, CheckCircle2 } from 'lucide-react';
 import { TRACKS, LESSONS, LENSES, type LensTag } from '@/data/curriculum';
 import { PYTHON_LESSONS } from '@/data/python-course';
 import { SQL_LESSONS } from '@/data/sql-course';
+import { JS_COURSE } from '@/data/js-course';
+import { AI_COURSE } from '@/data/ai-course';
+import { CYBER_COURSE } from '@/data/cyber-course';
 
 const RECOMMENDED_SEQUENCES: Record<LensTag, { headline: string; steps: { title: string; note: string; href: string }[] }> = {
   all: {
@@ -169,42 +172,99 @@ export default function TracksExplorer({ baseUrl }: { baseUrl: string }) {
               </div>
 
               {t.id === 'track-1' && (
-                <div className="grid md:grid-cols-2 gap-4">
+                <div className="grid md:grid-cols-3 gap-4">
                   <a
                     href={`${baseClean}/courses/python-mastery`}
-                    className="pp-surface-dark p-5 sm:p-6 !rounded-2xl flex flex-col justify-between gap-4 transition-transform hover:-translate-y-0.5 block"
+                    className="pp-surface-dark p-5 !rounded-2xl flex flex-col justify-between gap-4 transition-transform hover:-translate-y-0.5 block"
                   >
                     <div className="space-y-1.5">
                       <div className="inline-flex items-center gap-1.5 text-[0.68rem] font-code uppercase tracking-wider text-teal-300">
-                        <Sparkles size={12} /> Full Course Live · {PYTHON_LESSONS.length} Real Lessons
+                        <Sparkles size={12} /> Full Course · {PYTHON_LESSONS.length} Lessons
                       </div>
-                      <h3 className="text-xl font-extrabold text-white">Course 1.1: Python Mastery</h3>
-                      <p className="text-xs sm:text-sm text-slate-300">
-                        From print() to OOP, files, pytest &amp; APIs — Code X-Ray, quizzes &amp; Harvard CS50P aligned.
+                      <h3 className="text-lg font-extrabold text-white">1.1: Python Mastery</h3>
+                      <p className="text-xs text-slate-300">
+                        print() → Loops → Functions → OOP, pytest &amp; APIs (CS50P).
                       </p>
                     </div>
                     <span className="pp-pill-light !text-xs self-start">
-                      Open Python Course <ArrowRight size={14} />
+                      Open Python <ArrowRight size={13} />
+                    </span>
+                  </a>
+                  <a
+                    href={`${baseClean}/courses/javascript-mastery`}
+                    className="pp-surface-dark p-5 !rounded-2xl flex flex-col justify-between gap-4 transition-transform hover:-translate-y-0.5 block"
+                  >
+                    <div className="space-y-1.5">
+                      <div className="inline-flex items-center gap-1.5 text-[0.68rem] font-code uppercase tracking-wider text-teal-300">
+                        <Sparkles size={12} /> Full Course · {JS_COURSE.lessons.length} Lessons
+                      </div>
+                      <h3 className="text-lg font-extrabold text-white">1.2: JS &amp; TypeScript</h3>
+                      <p className="text-xs text-slate-300">
+                        Arrays → Async/API → TS Interfaces → React State.
+                      </p>
+                    </div>
+                    <span className="pp-pill-light !text-xs self-start">
+                      Open JS/TS <ArrowRight size={13} />
                     </span>
                   </a>
                   <a
                     href={`${baseClean}/courses/sql-mastery`}
-                    className="pp-surface-dark p-5 sm:p-6 !rounded-2xl flex flex-col justify-between gap-4 transition-transform hover:-translate-y-0.5 block"
+                    className="pp-surface-dark p-5 !rounded-2xl flex flex-col justify-between gap-4 transition-transform hover:-translate-y-0.5 block"
                   >
                     <div className="space-y-1.5">
                       <div className="inline-flex items-center gap-1.5 text-[0.68rem] font-code uppercase tracking-wider text-teal-300">
-                        <Sparkles size={12} /> Full Course Live · {SQL_LESSONS.length} Real Lessons
+                        <Sparkles size={12} /> Full Course · {SQL_LESSONS.length} Lessons
                       </div>
-                      <h3 className="text-xl font-extrabold text-white">Course 1.3: SQL &amp; Databases</h3>
-                      <p className="text-xs sm:text-sm text-slate-300">
-                        SELECT to Live JOINs, CTEs, Window Functions, Indexes &amp; SQLi defense — CS50SQL aligned.
+                      <h3 className="text-lg font-extrabold text-white">1.3: SQL &amp; Databases</h3>
+                      <p className="text-xs text-slate-300">
+                        SELECT → Live JOINs → CTEs → Window &amp; Indexes (CS50SQL).
                       </p>
                     </div>
                     <span className="pp-pill-light !text-xs self-start">
-                      Open SQL Course <ArrowRight size={14} />
+                      Open SQL <ArrowRight size={13} />
                     </span>
                   </a>
                 </div>
+              )}
+
+              {t.id === 'track-4' && (
+                <a
+                  href={`${baseClean}/courses/ai-engineering-mastery`}
+                  className="pp-surface-dark p-5 sm:p-6 !rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-transform hover:-translate-y-0.5 block"
+                >
+                  <div className="space-y-1.5">
+                    <div className="inline-flex items-center gap-1.5 text-[0.68rem] font-code uppercase tracking-wider text-teal-300">
+                      <Sparkles size={12} /> Full Course Live · {AI_COURSE.lessons.length} Real Lessons
+                    </div>
+                    <h3 className="text-xl font-extrabold text-white">Prompting, RAG, MCP &amp; AI Agents Mastery</h3>
+                    <p className="text-xs sm:text-sm text-slate-300">
+                      Tokens, 5-part specs, JSON schemas, hybrid RAG, MCP tools, bounded agents, golden evals &amp; vibe coding.
+                    </p>
+                  </div>
+                  <span className="pp-pill-light !text-xs shrink-0 self-start sm:self-center">
+                    Open AI Course <ArrowRight size={14} />
+                  </span>
+                </a>
+              )}
+
+              {t.id === 'track-7' && (
+                <a
+                  href={`${baseClean}/courses/cybersecurity-mastery`}
+                  className="pp-surface-dark p-5 sm:p-6 !rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-transform hover:-translate-y-0.5 block"
+                >
+                  <div className="space-y-1.5">
+                    <div className="inline-flex items-center gap-1.5 text-[0.68rem] font-code uppercase tracking-wider text-teal-300">
+                      <Sparkles size={12} /> Full Course Live · {CYBER_COURSE.lessons.length} Real Lessons
+                    </div>
+                    <h3 className="text-xl font-extrabold text-white">Cybersecurity &amp; Computer Doctor Mastery (OWASP 2026)</h3>
+                    <p className="text-xs sm:text-sm text-slate-300">
+                      Linux, ports, Argon2 auth, SQLi/XSS/IDOR/RBAC, secrets, slopsquatting &amp; OWASP LLM Top 10 defenses.
+                    </p>
+                  </div>
+                  <span className="pp-pill-light !text-xs shrink-0 self-start sm:self-center">
+                    Open Cyber Course <ArrowRight size={14} />
+                  </span>
+                </a>
               )}
 
               <div className="grid gap-3">

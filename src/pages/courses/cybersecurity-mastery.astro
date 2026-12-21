@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CourseHubPlayer from '@/components/CourseHubPlayer.tsx';
+import { CYBER_COURSE } from '@/data/cyber-course';
+import { withBase } from '@/lib/url';
+---
+
+<BaseLayout title="Cybersecurity & Computer Doctor Mastery (12 Real Lessons) — Prompt Panda" description="Complete defensive security course: CIA triad, Linux permissions, networking, Argon2 auth, SQLi/XSS/IDOR/RBAC, secrets hygiene, supply chain safety & OWASP LLM Top 10 (2026).">
+  <section class="pp-container py-10 sm:py-14 space-y-6">
+    <nav class="text-xs font-code flex flex-wrap items-center gap-2 no-print" style="color: var(--ink-muted);">
+      <a href={withBase('/tracks')} class="hover:underline">Tracks</a>
+      <span>/</span>
+      <a href={withBase('/tracks#track-7')} class="hover:underline">Track 07: Cybersecurity</a>
+      <span>/</span>
+      <span style="color: var(--ink);">Cybersecurity Mastery (12 Lessons)</span>
+    </nav>
+    <CourseHubPlayer client:load config={CYBER_COURSE} baseUrl={import.meta.env.BASE_URL || '/'} />
+  </section>
+</BaseLayout>

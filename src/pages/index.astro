@@ -28,11 +28,11 @@ const previewCards = [
     badge: 'Full Course Live',
   },
   {
-    eyebrow: 'Track 07 · Computer Doctor',
+    eyebrow: 'Track 07 · Full Course Live',
     title: 'Cybersecurity & OWASP LLM Top 10',
-    desc: 'Defend real apps against SQL injection, XSS, IDOR, prompt injection, and excessive agent agency.',
-    href: '/tracks/owasp-llm-security',
-    badge: 'Security+ Aligned',
+    desc: '12 sequential lessons: Linux, ports, Argon2 auth, SQLi/XSS/IDOR/RBAC, secrets & OWASP LLM Top 10 (2026).',
+    href: '/courses/cybersecurity-mastery',
+    badge: '12 Lessons Live',
   },
   {
     eyebrow: 'Track 08 · Career Capstone',
@@ -80,7 +80,7 @@ const previewCards = [
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-1">
           {[
             [`${TRACKS.length}`, 'structured tracks'],
-            [`${PYTHON_LESSONS.length + SQL_LESSONS.length}`, 'Python + SQL lessons'],
+            ['60', 'full course lessons'],
             [`${GLOSSARY.length}+`, 'clickable A-B-C terms'],
             [`${CERTIFICATIONS.length}`, 'cert exam paths'],
           ].map(([num, label]) => (

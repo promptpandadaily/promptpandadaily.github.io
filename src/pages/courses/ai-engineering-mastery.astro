@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CourseHubPlayer from '@/components/CourseHubPlayer.tsx';
+import { AI_COURSE } from '@/data/ai-course';
+import { withBase } from '@/lib/url';
+---
+
+<BaseLayout title="Prompting, RAG, MCP & AI Agents Mastery (12 Real Lessons) — Prompt Panda" description="Complete 2026 applied AI course covering tokens, 5-part prompts, JSON schemas, hybrid RAG, MCP tool servers, bounded agents, golden evals, and AI coding discipline.">
+  <section class="pp-container py-10 sm:py-14 space-y-6">
+    <nav class="text-xs font-code flex flex-wrap items-center gap-2 no-print" style="color: var(--ink-muted);">
+      <a href={withBase('/tracks')} class="hover:underline">Tracks</a>
+      <span>/</span>
+      <a href={withBase('/tracks#track-4')} class="hover:underline">Track 04: Prompting, RAG &amp; MCP</a>
+      <span>/</span>
+      <span style="color: var(--ink);">AI Engineering Mastery (12 Lessons)</span>
+    </nav>
+    <CourseHubPlayer client:load config={AI_COURSE} baseUrl={import.meta.env.BASE_URL || '/'} />
+  </section>
+</BaseLayout>

@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CourseHubPlayer from '@/components/CourseHubPlayer.tsx';
+import { JS_COURSE } from '@/data/js-course';
+import { withBase } from '@/lib/url';
+---
+
+<BaseLayout title="JavaScript & TypeScript Mastery (12 Real Lessons) — Prompt Panda" description="Complete self-paced JS & TypeScript course from console.log and array methods to async/await, fetch, TS interfaces, npm, and React state.">
+  <section class="pp-container py-10 sm:py-14 space-y-6">
+    <nav class="text-xs font-code flex flex-wrap items-center gap-2 no-print" style="color: var(--ink-muted);">
+      <a href={withBase('/tracks')} class="hover:underline">Tracks</a>
+      <span>/</span>
+      <a href={withBase('/tracks#track-1')} class="hover:underline">Track 01: Core CS</a>
+      <span>/</span>
+      <span style="color: var(--ink);">JavaScript &amp; TypeScript Mastery (12 Lessons)</span>
+    </nav>
+    <CourseHubPlayer client:load config={JS_COURSE} baseUrl={import.meta.env.BASE_URL || '/'} />
+  </section>
+</BaseLayout>

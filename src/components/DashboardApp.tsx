@@ -3,6 +3,9 @@ import { Flame, CheckCircle2, Bug, Download, Upload, Trash2, ArrowRight, Award, 
 import { TRACKS, LESSONS } from '@/data/curriculum';
 import { PYTHON_LESSONS } from '@/data/python-course';
 import { SQL_LESSONS } from '@/data/sql-course';
+import { JS_COURSE } from '@/data/js-course';
+import { AI_COURSE } from '@/data/ai-course';
+import { CYBER_COURSE } from '@/data/cyber-course';
 import { CERTIFICATIONS } from '@/data/certifications';
 import {
   loadProgress,
@@ -17,7 +20,13 @@ import {
   defaultProgress,
 } from '@/lib/progress';
 
-const TOTAL_UNITS = PYTHON_LESSONS.length + SQL_LESSONS.length + LESSONS.length;
+const TOTAL_UNITS =
+  PYTHON_LESSONS.length +
+  SQL_LESSONS.length +
+  JS_COURSE.lessons.length +
+  AI_COURSE.lessons.length +
+  CYBER_COURSE.lessons.length +
+  LESSONS.length;
 
 function lastNDates(n: number): string[] {
   const out: string[] = [];
@@ -55,6 +64,12 @@ export default function DashboardApp({ baseUrl }: { baseUrl: string }) {
   const pyPct = Math.round((pyDone / PYTHON_LESSONS.length) * 100);
   const sqlDone = SQL_LESSONS.filter((l) => state.mastered.includes(l.slug)).length;
   const sqlPct = Math.round((sqlDone / SQL_LESSONS.length) * 100);
+  const jsDone = JS_COURSE.lessons.filter((l) => state.mastered.includes(l.slug)).length;
+  const jsPct = Math.round((jsDone / JS_COURSE.lessons.length) * 100);
+  const aiDone = AI_COURSE.lessons.filter((l) => state.mastered.includes(l.slug)).length;
+  const aiPct = Math.round((aiDone / AI_COURSE.lessons.length) * 100);
+  const cybDone = CYBER_COURSE.lessons.filter((l) => state.mastered.includes(l.slug)).length;
+  const cybPct = Math.round((cybDone / CYBER_COURSE.lessons.length) * 100);
   const dates = lastNDates(126); // 18 weeks crisp heatmap
   const baseClean = (baseUrl || '/').replace(/\/+$/, '');
 
@@ -63,6 +78,12 @@ export default function DashboardApp({ baseUrl }: { baseUrl: string }) {
       ? `${baseClean}/courses/python-mastery#${state.lastLesson}`
       : state.lastLesson.startsWith('sql-') && !state.lastLesson.includes('joins-deep-dive')
       ? `${baseClean}/courses/sql-mastery#${state.lastLesson}`
+      : state.lastLesson.startsWith('js-')
+      ? `${baseClean}/courses/javascript-mastery#${state.lastLesson}`
+      : state.lastLesson.startsWith('ai-')
+      ? `${baseClean}/courses/ai-engineering-mastery#${state.lastLesson}`
+      : state.lastLesson.startsWith('cyb-')
+      ? `${baseClean}/courses/cybersecurity-mastery#${state.lastLesson}`
       : `${baseClean}/tracks/${state.lastLesson}`
     : `${baseClean}/courses/python-mastery`;
 
@@ -206,24 +227,23 @@ export default function DashboardApp({ baseUrl }: { baseUrl: string }) {
       <div className="pp-card p-6 space-y-4">
         <div className="pp-eyebrow">Progress By Track</div>
         <div className="grid sm:grid-cols-2 gap-4">
-          <div className="space-y-1.5 p-3.5 rounded-xl border" style={{ background: 'var(--bg-soft)', borderColor: 'var(--border)' }}>
-            <div className="flex justify-between text-xs font-bold">
-              <span>Track 1.1 · Python Mastery (12 Lessons)</span>
-              <span style={{ color: 'var(--teal)' }}>{pyDone}/12 ({pyPct}%)</span>
+          {[
+            ['1.1 · Python Mastery (12 Lessons)', pyDone, 12, pyPct],
+            ['1.2 · JS & TypeScript (12 Lessons)', jsDone, 12, jsPct],
+            ['1.3 · SQL Mastery (12 Lessons)', sqlDone, 12, sqlPct],
+            ['4.0 · AI, RAG & MCP (12 Lessons)', aiDone, 12, aiPct],
+            ['7.0 · Cyber & OWASP (12 Lessons)', cybDone, 12, cybPct],
+          ].map(([label, done, total, p]) => (
+            <div key={String(label)} className="space-y-1.5 p-3.5 rounded-xl border" style={{ background: 'var(--bg-soft)', borderColor: 'var(--border)' }}>
+              <div className="flex justify-between text-xs font-bold">
+                <span>{label}</span>
+                <span style={{ color: 'var(--teal)' }}>{done}/{total} ({p}%)</span>
+              </div>
+              <div className="h-2 rounded-full overflow-hidden" style={{ background: 'var(--bg-elevated)' }}>
+                <div className="h-full" style={{ width: `${p}%`, background: 'var(--teal)' }} />
+              </div>
             </div>
-            <div className="h-2 rounded-full overflow-hidden" style={{ background: 'var(--bg-elevated)' }}>
-              <div className="h-full" style={{ width: `${pyPct}%`, background: 'var(--teal)' }} />
-            </div>
-          </div>
-          <div className="space-y-1.5 p-3.5 rounded-xl border" style={{ background: 'var(--bg-soft)', borderColor: 'var(--border)' }}>
-            <div className="flex justify-between text-xs font-bold">
-              <span>Track 1.3 · SQL Mastery (12 Lessons)</span>
-              <span style={{ color: 'var(--teal)' }}>{sqlDone}/12 ({sqlPct}%)</span>
-            </div>
-            <div className="h-2 rounded-full overflow-hidden" style={{ background: 'var(--bg-elevated)' }}>
-              <div className="h-full" style={{ width: `${sqlPct}%`, background: 'var(--teal)' }} />
-            </div>
-          </div>
+          ))}
           {TRACKS.filter((t) => t.id !== 'track-1').slice(0, 5).map((t) => {
             const ls = LESSONS.filter((l) => l.trackId === t.id);
             const done = ls.filter((l) => state.mastered.includes(l.slug)).length;
