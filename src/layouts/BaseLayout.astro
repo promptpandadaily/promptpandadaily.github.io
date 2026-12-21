@@ -121,12 +121,17 @@ const currentRel = path.startsWith(baseClean) ? path.slice(baseClean.length) || 
           <button
             type="button"
             id="pp-cmdk-trigger"
-            class="hidden sm:inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-code transition-colors hover:opacity-90 cursor-pointer"
+            class="inline-flex items-center justify-center gap-1.5 rounded-full border h-9 px-2.5 sm:px-3 text-xs font-code transition-colors hover:opacity-90 cursor-pointer"
             style="border-color: var(--border-strong); color: var(--ink-muted); background: var(--bg-elevated);"
-            aria-label="Open instant search (Command K)"
+            aria-label="Open instant search"
+            title="Search (Ctrl+K on Windows/Linux, ⌘K on Mac, or /)"
           >
-            <span>Search</span>
-            <kbd class="opacity-75">⌘K</kbd>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <span class="hidden sm:inline">Search</span>
+            <kbd id="pp-cmdk-kbd" class="hidden sm:inline opacity-80">Ctrl K</kbd>
           </button>
           <button
             type="button"
@@ -235,7 +240,24 @@ const currentRel = path.startsWith(baseClean) ? path.slice(baseClean.length) || 
     <GlossaryDrawer client:load baseUrl={import.meta.env.BASE_URL || '/'} />
 
     <script is:inline>
+      function updateSearchShortcutLabel() {
+        var kbd = document.getElementById('pp-cmdk-kbd');
+        if (!kbd) return;
+        var p = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '').toLowerCase();
+        var isApple = /mac|iphone|ipad|ipod/.test(p);
+        kbd.textContent = isApple ? '⌘K' : 'Ctrl K';
+      }
+
+      function requestOpenSearch(toggle) {
+        if (window.__ppSearchReady) {
+          window.dispatchEvent(new CustomEvent(toggle ? 'pp-toggle-search' : 'pp-open-search'));
+        } else {
+          window.__ppPendingSearch = true;
+        }
+      }
+
       function setupShellControls() {
+        updateSearchShortcutLabel();
         var btn = document.getElementById('pp-theme-toggle');
         if (btn && !btn.dataset.bound) {
           btn.dataset.bound = '1';
@@ -250,14 +272,35 @@ const currentRel = path.startsWith(baseClean) ? path.slice(baseClean.length) || 
             }
           });
         }
-        var cmdk = document.getElementById('pp-cmdk-trigger');
-        if (cmdk && !cmdk.dataset.bound) {
-          cmdk.dataset.bound = '1';
-          cmdk.addEventListener('click', function () {
-            window.dispatchEvent(new CustomEvent('pp-open-search'));
-          });
-        }
       }
+
+      // Single delegated click + capture-phase keyboard listener (works before hydration & across View Transitions!)
+      if (!window.__ppGlobalShellBound) {
+        window.__ppGlobalShellBound = true;
+        document.addEventListener('click', function (e) {
+          var target = e.target && e.target.closest ? e.target.closest('#pp-cmdk-trigger') : null;
+          if (target) {
+            e.preventDefault();
+            requestOpenSearch(false);
+          }
+        });
+        document.addEventListener('keydown', function (e) {
+          var isK = e.code === 'KeyK' || (e.key && e.key.toLowerCase() === 'k');
+          if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && isK) {
+            e.preventDefault();
+            e.stopPropagation();
+            requestOpenSearch(true);
+            return;
+          }
+          var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+          var isTyping = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
+          if (!isTyping && !e.metaKey && !e.ctrlKey && !e.altKey && e.key === '/') {
+            e.preventDefault();
+            requestOpenSearch(false);
+          }
+        }, true);
+      }
+
       setupShellControls();
       document.addEventListener('astro:after-swap', function () {
         try {

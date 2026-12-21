@@ -2,18 +2,26 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Search, X, ArrowRight } from 'lucide-react';
 import { runInstantSearch, type SearchDoc } from '@/lib/search';
 
+declare global {
+  interface Window {
+    __ppSearchReady?: boolean;
+    __ppPendingSearch?: boolean;
+  }
+}
+
 function joinBase(baseUrl: string, path: string): string {
   const cleanBase = (baseUrl || '/').replace(/\/+$/, '');
   const cleanPath = path.startsWith('/') ? path : `/${path}`;
   return cleanBase ? `${cleanBase}${cleanPath}` : cleanPath;
 }
 
-const STARTERS = ['shell', 'python', 'sql join', 'path', 'vram', 'owasp', 'fde', 'cs50'];
+const STARTERS = ['shell', 'python', 'sql join', 'path', 'vram', 'owasp', 'fde', 'repos'];
 
 export default function CommandSearch({ baseUrl }: { baseUrl: string }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
+  const [isApple, setIsApple] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const results: SearchDoc[] = useMemo(() => {
@@ -22,27 +30,40 @@ export default function CommandSearch({ baseUrl }: { baseUrl: string }) {
   }, [query]);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setOpen((v) => !v);
-      } else if (e.key === 'Escape') {
-        setOpen(false);
-      }
+    if (typeof window === 'undefined') return;
+    const nav = navigator as Navigator & { userAgentData?: { platform?: string } };
+    const p = `${nav.userAgentData?.platform || ''} ${navigator.platform || ''} ${navigator.userAgent || ''}`.toLowerCase();
+    setIsApple(/mac|iphone|ipad|ipod/.test(p));
+
+    const onOpen = () => setOpen(true);
+    const onToggle = () => setOpen((v) => !v);
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
     };
-    const onCustom = () => setOpen(true);
-    window.addEventListener('keydown', onKey);
-    window.addEventListener('pp-open-search', onCustom);
+
+    window.addEventListener('pp-open-search', onOpen);
+    window.addEventListener('pp-toggle-search', onToggle);
+    document.addEventListener('keydown', onEsc);
+
+    window.__ppSearchReady = true;
+    if (window.__ppPendingSearch) {
+      window.__ppPendingSearch = false;
+      setOpen(true);
+    }
+
     return () => {
-      window.removeEventListener('keydown', onKey);
-      window.removeEventListener('pp-open-search', onCustom);
+      window.__ppSearchReady = false;
+      window.removeEventListener('pp-open-search', onOpen);
+      window.removeEventListener('pp-toggle-search', onToggle);
+      document.removeEventListener('keydown', onEsc);
     };
   }, []);
 
   useEffect(() => {
     if (open) {
-      setTimeout(() => inputRef.current?.focus(), 20);
+      const id = requestAnimationFrame(() => inputRef.current?.focus());
       setActive(0);
+      return () => cancelAnimationFrame(id);
     } else {
       setQuery('');
     }
@@ -74,55 +95,66 @@ export default function CommandSearch({ baseUrl }: { baseUrl: string }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[10vh] px-4"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[6vh] sm:pt-[10vh] px-3 sm:px-4"
       style={{ background: 'rgba(11, 16, 32, 0.58)', backdropFilter: 'blur(6px)' }}
       onClick={() => setOpen(false)}
     >
       <div
         className="w-full max-w-2xl rounded-2xl border overflow-hidden shadow-2xl"
-        style={{ background: 'var(--bg-elevated)', borderColor: 'var(--border-strong)' }}
+        style={{ background: 'var(--bg-elevated)', borderColor: 'var(--border-strong)', animation: 'pp-fade-up 0.14s ease both' }}
         onClick={(e) => e.stopPropagation()}
         role="dialog"
+        aria-modal="true"
         aria-label="Instant search"
       >
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b" style={{ borderColor: 'var(--border)' }}>
-          <Search size={18} style={{ color: 'var(--accent)' }} />
+        <div className="flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-3 border-b" style={{ borderColor: 'var(--border)' }}>
+          <Search size={18} className="shrink-0" style={{ color: 'var(--accent)' }} />
           <input
             ref={inputRef}
+            type="search"
+            autoComplete="off"
+            autoCorrect="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            enterKeyHint="search"
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
               setActive(0);
             }}
             onKeyDown={handleKeyDown}
-            placeholder="Instant search: shell, Python, SQL JOIN, PATH, VRAM, OWASP..."
-            className="w-full bg-transparent outline-none text-[0.98rem]"
+            placeholder="Search shell, Python, SQL JOIN, VRAM, repos..."
+            className="w-full bg-transparent outline-none text-[16px] min-w-0"
             style={{ color: 'var(--ink)' }}
           />
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="p-1 rounded-md opacity-70 hover:opacity-100 cursor-pointer"
-            style={{ color: 'var(--ink)' }}
+            className="h-9 w-9 inline-flex items-center justify-center rounded-full opacity-80 hover:opacity-100 cursor-pointer shrink-0"
+            style={{ color: 'var(--ink)', background: 'var(--bg-soft)' }}
             aria-label="Close search"
           >
             <X size={18} />
           </button>
         </div>
 
-        <div className="max-h-[58vh] overflow-y-auto p-2.5">
+        <div className="max-h-[60dvh] overflow-y-auto overscroll-contain p-2.5">
           {!query.trim() ? (
-            <div className="p-3">
-              <div className="text-xs font-code uppercase tracking-wider mb-3" style={{ color: 'var(--ink-muted)' }}>
-                Instant Zero-Lag Search · Try One
+            <div className="p-2.5 sm:p-3 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[0.7rem] font-code uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
+                <span>Instant Search · Zero Lag</span>
+                <span className="hidden sm:inline">{isApple ? '⌘K' : 'Ctrl+K'} or / anytime · Esc closes</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 {STARTERS.map((s) => (
                   <button
                     key={s}
                     type="button"
-                    onClick={() => setQuery(s)}
-                    className="pp-pill-ghost !py-1.5 !px-3.5 !text-xs font-code"
+                    onClick={() => {
+                      setQuery(s);
+                      inputRef.current?.focus();
+                    }}
+                    className="pp-pill-ghost !py-2 !px-3.5 !text-xs font-code min-h-[38px]"
                   >
                     {s}
                   </button>
@@ -131,7 +163,7 @@ export default function CommandSearch({ baseUrl }: { baseUrl: string }) {
             </div>
           ) : results.length === 0 ? (
             <div className="p-6 text-center text-sm" style={{ color: 'var(--ink-muted)' }}>
-              No exact match for <strong>"{query}"</strong>. Try <code>shell</code>, <code>python</code>, <code>join</code>, <code>terminal</code>, or <code>vram</code>.
+              No exact match for <strong>"{query}"</strong>. Try <code>shell</code>, <code>python</code>, <code>join</code>, <code>repos</code>, or <code>vram</code>.
             </div>
           ) : (
             <ul className="space-y-1">
@@ -141,7 +173,7 @@ export default function CommandSearch({ baseUrl }: { baseUrl: string }) {
                     type="button"
                     onMouseEnter={() => setActive(idx)}
                     onClick={() => activateItem(r)}
-                    className="w-full text-left flex items-start justify-between gap-3 px-3.5 py-2.5 rounded-xl transition-colors cursor-pointer"
+                    className="w-full text-left flex items-start justify-between gap-3 px-3.5 py-3 min-h-[48px] rounded-xl transition-colors cursor-pointer"
                     style={{ background: idx === active ? 'var(--accent-soft)' : 'transparent' }}
                   >
                     <div className="min-w-0">
