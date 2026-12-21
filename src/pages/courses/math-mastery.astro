@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CourseHubPlayer from '@/components/CourseHubPlayer.tsx';
+import { MATH_COURSE } from '@/data/math-course';
+import { withBase } from '@/lib/url';
+---
+
+<BaseLayout title="Visual CS & AI Math (12 Lessons · MIT Companion) — Prompt Panda" description="Binary, logic, modular arithmetic, vectors, cosine similarity, matrices, derivatives, chain rule, gradient descent, Bayes, percentiles & Precision/Recall/F1 coded visually in Python.">
+  <section class="pp-container py-10 sm:py-14 space-y-6">
+    <nav class="text-xs font-code flex flex-wrap items-center gap-2 no-print" style="color: var(--ink-muted);">
+      <a href={withBase('/tracks')} class="hover:underline">Tracks</a><span>/</span>
+      <a href={withBase('/tracks#track-2')} class="hover:underline">Track 02</a><span>/</span>
+      <span style="color: var(--ink);">Visual CS &amp; AI Math (12 Lessons)</span>
+    </nav>
+    <CourseHubPlayer client:load config={MATH_COURSE} baseUrl={import.meta.env.BASE_URL || '/'} />
+  </section>
+</BaseLayout>

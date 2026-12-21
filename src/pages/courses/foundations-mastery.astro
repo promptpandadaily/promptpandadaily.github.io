@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CourseHubPlayer from '@/components/CourseHubPlayer.tsx';
+import { FOUNDATIONS_COURSE } from '@/data/foundations-course';
+import { withBase } from '@/lib/url';
+---
+
+<BaseLayout title="Digital ABCD, Setup & Computer Doctor (12 Lessons) — Prompt Panda" description="From Class 2–3 computers, visual kids coding, hardware & scam defense to VS Code, shell/Major/Minor/Build/Revision, PATH, Git & 6-Step debugging.">
+  <section class="pp-container py-10 sm:py-14 space-y-6">
+    <nav class="text-xs font-code flex flex-wrap items-center gap-2 no-print" style="color: var(--ink-muted);">
+      <a href={withBase('/tracks')} class="hover:underline">Tracks</a><span>/</span>
+      <a href={withBase('/tracks#track-0')} class="hover:underline">Track 00</a><span>/</span>
+      <span style="color: var(--ink);">Digital ABCD &amp; Setup (12 Lessons)</span>
+    </nav>
+    <CourseHubPlayer client:load config={FOUNDATIONS_COURSE} baseUrl={import.meta.env.BASE_URL || '/'} />
+  </section>
+</BaseLayout>

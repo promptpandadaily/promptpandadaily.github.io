@@ -5,6 +5,11 @@ import { SQL_LESSONS } from '../data/sql-course';
 import { JS_COURSE } from '../data/js-course';
 import { AI_COURSE } from '../data/ai-course';
 import { CYBER_COURSE } from '../data/cyber-course';
+import { FOUNDATIONS_COURSE } from '../data/foundations-course';
+import { MATH_COURSE } from '../data/math-course';
+import { FULLSTACK_COURSE } from '../data/fullstack-course';
+import { ML_COURSE } from '../data/ml-course';
+import { FDE_COURSE } from '../data/fde-course';
 import { GLOSSARY } from '../data/glossary';
 import { TERMINAL_COMMANDS } from '../data/terminal-commands';
 import { LANGUAGES } from '../data/languages';
@@ -75,7 +80,7 @@ export function buildSearchDocs(): SearchDoc[] {
     });
   }
 
-  for (const cfg of [JS_COURSE, AI_COURSE, CYBER_COURSE]) {
+  for (const cfg of [FOUNDATIONS_COURSE, JS_COURSE, MATH_COURSE, FULLSTACK_COURSE, AI_COURSE, ML_COURSE, CYBER_COURSE, FDE_COURSE]) {
     for (const ln of cfg.lessons) {
       docs.push({
         id: `${cfg.prefix}${ln.slug}`,

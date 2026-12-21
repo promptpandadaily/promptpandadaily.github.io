@@ -6,6 +6,11 @@ import { SQL_LESSONS } from '@/data/sql-course';
 import { JS_COURSE } from '@/data/js-course';
 import { AI_COURSE } from '@/data/ai-course';
 import { CYBER_COURSE } from '@/data/cyber-course';
+import { FOUNDATIONS_COURSE } from '@/data/foundations-course';
+import { MATH_COURSE } from '@/data/math-course';
+import { FULLSTACK_COURSE } from '@/data/fullstack-course';
+import { ML_COURSE } from '@/data/ml-course';
+import { FDE_COURSE } from '@/data/fde-course';
 
 const RECOMMENDED_SEQUENCES: Record<LensTag, { headline: string; steps: { title: string; note: string; href: string }[] }> = {
   all: {
@@ -170,6 +175,72 @@ export default function TracksExplorer({ baseUrl }: { baseUrl: string }) {
                   Outcome: {t.outcome}
                 </p>
               </div>
+
+              {t.id === 'track-0' && (
+                <a href={`${baseClean}/courses/foundations-mastery`} className="pp-surface-dark p-5 sm:p-6 !rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-transform hover:-translate-y-0.5 block">
+                  <div className="space-y-1.5">
+                    <div className="inline-flex items-center gap-1.5 text-[0.68rem] font-code uppercase tracking-wider text-teal-300"><Sparkles size={12} /> Full Course Live · {FOUNDATIONS_COURSE.lessons.length} Real Lessons</div>
+                    <h3 className="text-xl font-extrabold text-white">Digital ABCD, Setup &amp; Computer Doctor</h3>
+                    <p className="text-xs sm:text-sm text-slate-300">Class 2–3 computers, visual logic, hardware, scam defense, shell/Major/Minor/Build/Revision, PATH, Git &amp; debugging.</p>
+                  </div>
+                  <span className="pp-pill-light !text-xs shrink-0 self-start sm:self-center">Open Foundations <ArrowRight size={14} /></span>
+                </a>
+              )}
+
+              {t.id === 'track-2' && (
+                <a href={`${baseClean}/courses/math-mastery`} className="pp-surface-dark p-5 sm:p-6 !rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-transform hover:-translate-y-0.5 block">
+                  <div className="space-y-1.5">
+                    <div className="inline-flex items-center gap-1.5 text-[0.68rem] font-code uppercase tracking-wider text-teal-300"><Sparkles size={12} /> Full Course Live · {MATH_COURSE.lessons.length} Real Lessons</div>
+                    <h3 className="text-xl font-extrabold text-white">Visual CS &amp; AI Math (MIT 18.06 &amp; 6.041)</h3>
+                    <p className="text-xs sm:text-sm text-slate-300">Binary, logic, modulo, vectors, cosine similarity, matrices, gradients, Bayes &amp; Precision/Recall/F1 in Python.</p>
+                  </div>
+                  <span className="pp-pill-light !text-xs shrink-0 self-start sm:self-center">Open Math Course <ArrowRight size={14} /></span>
+                </a>
+              )}
+
+              {t.id === 'track-3' && (
+                <a href={`${baseClean}/courses/fullstack-system-design`} className="pp-surface-dark p-5 sm:p-6 !rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-transform hover:-translate-y-0.5 block">
+                  <div className="space-y-1.5">
+                    <div className="inline-flex items-center gap-1.5 text-[0.68rem] font-code uppercase tracking-wider text-teal-300"><Sparkles size={12} /> Full Course Live · {FULLSTACK_COURSE.lessons.length} Real Lessons</div>
+                    <h3 className="text-xl font-extrabold text-white">Full-Stack Web, System Design &amp; Cloud</h3>
+                    <p className="text-xs sm:text-sm text-slate-300">HTML/CSS, REST, Auth/RBAC, Redis, Queues, How Facebook Scales, Docker, GitHub Actions CI/CD &amp; Mini-Facebook Capstone.</p>
+                  </div>
+                  <span className="pp-pill-light !text-xs shrink-0 self-start sm:self-center">Open Full-Stack <ArrowRight size={14} /></span>
+                </a>
+              )}
+
+              {t.id === 'track-5' && (
+                <a href={`${baseClean}/local-ai-lab`} className="pp-surface-dark p-5 sm:p-6 !rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-transform hover:-translate-y-0.5 block">
+                  <div className="space-y-1.5">
+                    <div className="inline-flex items-center gap-1.5 text-[0.68rem] font-code uppercase tracking-wider text-teal-300"><Sparkles size={12} /> Full Interactive Lab · 9 Runtimes · 6 Models</div>
+                    <h3 className="text-xl font-extrabold text-white">Local &amp; Offline AI Lab (Zero Internet)</h3>
+                    <p className="text-xs sm:text-sm text-slate-300">Interactive VRAM &amp; KV-cache bar, hardware picker, copyable install commands &amp; 6-hour offline flight checklist.</p>
+                  </div>
+                  <span className="pp-pill-light !text-xs shrink-0 self-start sm:self-center">Open Local AI Lab <ArrowRight size={14} /></span>
+                </a>
+              )}
+
+              {t.id === 'track-6' && (
+                <a href={`${baseClean}/courses/ml-mlops-mastery`} className="pp-surface-dark p-5 sm:p-6 !rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-transform hover:-translate-y-0.5 block">
+                  <div className="space-y-1.5">
+                    <div className="inline-flex items-center gap-1.5 text-[0.68rem] font-code uppercase tracking-wider text-teal-300"><Sparkles size={12} /> Full Course Live · {ML_COURSE.lessons.length} Real Lessons</div>
+                    <h3 className="text-xl font-extrabold text-white">ML, Deep Learning &amp; MLOps Mastery</h3>
+                    <p className="text-xs sm:text-sm text-slate-300">Stanford CS229, MIT 6.S191, CS231n &amp; CS224N: XGBoost, PyTorch, CNN leaf classifier, Transformers, QLoRA, MLflow &amp; serving.</p>
+                  </div>
+                  <span className="pp-pill-light !text-xs shrink-0 self-start sm:self-center">Open ML &amp; MLOps <ArrowRight size={14} /></span>
+                </a>
+              )}
+
+              {t.id === 'track-8' && (
+                <a href={`${baseClean}/courses/fde-mastery`} className="pp-surface-dark p-5 sm:p-6 !rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-transform hover:-translate-y-0.5 block">
+                  <div className="space-y-1.5">
+                    <div className="inline-flex items-center gap-1.5 text-[0.68rem] font-code uppercase tracking-wider text-teal-300"><Sparkles size={12} /> Full Course Live · {FDE_COURSE.lessons.length} Real Lessons</div>
+                    <h3 className="text-xl font-extrabold text-white">Forward Deployed Engineer (FDE) &amp; Certs</h3>
+                    <p className="text-xs sm:text-sm text-slate-300">Discovery, dirty data, 2-week scoping, executive ROI, VPC/RBAC, eval harnesses, demos, runbooks &amp; cert launch plan.</p>
+                  </div>
+                  <span className="pp-pill-light !text-xs shrink-0 self-start sm:self-center">Open FDE Course <ArrowRight size={14} /></span>
+                </a>
+              )}
 
               {t.id === 'track-1' && (
                 <div className="grid md:grid-cols-3 gap-4">

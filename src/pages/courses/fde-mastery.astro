@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CourseHubPlayer from '@/components/CourseHubPlayer.tsx';
+import { FDE_COURSE } from '@/data/fde-course';
+import { withBase } from '@/lib/url';
+---
+
+<BaseLayout title="Forward Deployed Engineer (FDE) Mastery (12 Lessons) — Prompt Panda" description="Complete FDE career capstone: Palantir vs AI Lab styles, discovery interviews, dirty legacy data, 2-week scoping docs, executive ROI, VPC/RBAC, eval harnesses, demos, runbooks & certs.">
+  <section class="pp-container py-10 sm:py-14 space-y-6">
+    <nav class="text-xs font-code flex flex-wrap items-center gap-2 no-print" style="color: var(--ink-muted);">
+      <a href={withBase('/tracks')} class="hover:underline">Tracks</a><span>/</span>
+      <a href={withBase('/tracks#track-8')} class="hover:underline">Track 08</a><span>/</span>
+      <span style="color: var(--ink);">FDE Mastery &amp; Certs (12 Lessons)</span>
+    </nav>
+    <CourseHubPlayer client:load config={FDE_COURSE} baseUrl={import.meta.env.BASE_URL || '/'} />
+  </section>
+</BaseLayout>

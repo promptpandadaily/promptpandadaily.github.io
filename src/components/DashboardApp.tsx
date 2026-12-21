@@ -6,6 +6,11 @@ import { SQL_LESSONS } from '@/data/sql-course';
 import { JS_COURSE } from '@/data/js-course';
 import { AI_COURSE } from '@/data/ai-course';
 import { CYBER_COURSE } from '@/data/cyber-course';
+import { FOUNDATIONS_COURSE } from '@/data/foundations-course';
+import { MATH_COURSE } from '@/data/math-course';
+import { FULLSTACK_COURSE } from '@/data/fullstack-course';
+import { ML_COURSE } from '@/data/ml-course';
+import { FDE_COURSE } from '@/data/fde-course';
 import { CERTIFICATIONS } from '@/data/certifications';
 import {
   loadProgress,
@@ -20,13 +25,20 @@ import {
   defaultProgress,
 } from '@/lib/progress';
 
-const TOTAL_UNITS =
-  PYTHON_LESSONS.length +
-  SQL_LESSONS.length +
-  JS_COURSE.lessons.length +
-  AI_COURSE.lessons.length +
-  CYBER_COURSE.lessons.length +
-  LESSONS.length;
+const HUB_LIST = [
+  { label: '0.0 · Digital ABCD & Setup', slug: 'foundations-mastery', items: FOUNDATIONS_COURSE.lessons },
+  { label: '1.1 · Python Mastery', slug: 'python-mastery', items: PYTHON_LESSONS },
+  { label: '1.2 · JS & TypeScript', slug: 'javascript-mastery', items: JS_COURSE.lessons },
+  { label: '1.3 · SQL Mastery', slug: 'sql-mastery', items: SQL_LESSONS },
+  { label: '2.0 · Visual CS & AI Math', slug: 'math-mastery', items: MATH_COURSE.lessons },
+  { label: '3.0 · Full-Stack & Cloud', slug: 'fullstack-system-design', items: FULLSTACK_COURSE.lessons },
+  { label: '4.0 · AI, RAG & MCP', slug: 'ai-engineering-mastery', items: AI_COURSE.lessons },
+  { label: '6.0 · ML, DL & MLOps', slug: 'ml-mlops-mastery', items: ML_COURSE.lessons },
+  { label: '7.0 · Cyber & OWASP', slug: 'cybersecurity-mastery', items: CYBER_COURSE.lessons },
+  { label: '8.0 · FDE & Certs', slug: 'fde-mastery', items: FDE_COURSE.lessons },
+];
+
+const TOTAL_UNITS = HUB_LIST.reduce((a, h) => a + h.items.length, 0) + LESSONS.length;
 
 function lastNDates(n: number): string[] {
   const out: string[] = [];
@@ -60,32 +72,27 @@ export default function DashboardApp({ baseUrl }: { baseUrl: string }) {
   const streak = computeStreak(state.activity);
   const doneTotal = state.mastered.length;
   const pct = Math.round((doneTotal / TOTAL_UNITS) * 100);
-  const pyDone = PYTHON_LESSONS.filter((l) => state.mastered.includes(l.slug)).length;
-  const pyPct = Math.round((pyDone / PYTHON_LESSONS.length) * 100);
-  const sqlDone = SQL_LESSONS.filter((l) => state.mastered.includes(l.slug)).length;
-  const sqlPct = Math.round((sqlDone / SQL_LESSONS.length) * 100);
-  const jsDone = JS_COURSE.lessons.filter((l) => state.mastered.includes(l.slug)).length;
-  const jsPct = Math.round((jsDone / JS_COURSE.lessons.length) * 100);
-  const aiDone = AI_COURSE.lessons.filter((l) => state.mastered.includes(l.slug)).length;
-  const aiPct = Math.round((aiDone / AI_COURSE.lessons.length) * 100);
-  const cybDone = CYBER_COURSE.lessons.filter((l) => state.mastered.includes(l.slug)).length;
-  const cybPct = Math.round((cybDone / CYBER_COURSE.lessons.length) * 100);
   const dates = lastNDates(126); // 18 weeks crisp heatmap
   const baseClean = (baseUrl || '/').replace(/\/+$/, '');
 
+  const prefixMap: [string, string][] = [
+    ['fdn-', 'foundations-mastery'],
+    ['py-', 'python-mastery'],
+    ['js-', 'javascript-mastery'],
+    ['sql-', 'sql-mastery'],
+    ['mth-', 'math-mastery'],
+    ['fsd-', 'fullstack-system-design'],
+    ['ai-', 'ai-engineering-mastery'],
+    ['ml-', 'ml-mlops-mastery'],
+    ['cyb-', 'cybersecurity-mastery'],
+    ['fde-', 'fde-mastery'],
+  ];
+  const lastMatch = state.lastLesson ? prefixMap.find(([p]) => state.lastLesson!.startsWith(p) && !state.lastLesson!.includes('joins-deep-dive')) : undefined;
   const continueHref = state.lastLesson
-    ? state.lastLesson.startsWith('py-')
-      ? `${baseClean}/courses/python-mastery#${state.lastLesson}`
-      : state.lastLesson.startsWith('sql-') && !state.lastLesson.includes('joins-deep-dive')
-      ? `${baseClean}/courses/sql-mastery#${state.lastLesson}`
-      : state.lastLesson.startsWith('js-')
-      ? `${baseClean}/courses/javascript-mastery#${state.lastLesson}`
-      : state.lastLesson.startsWith('ai-')
-      ? `${baseClean}/courses/ai-engineering-mastery#${state.lastLesson}`
-      : state.lastLesson.startsWith('cyb-')
-      ? `${baseClean}/courses/cybersecurity-mastery#${state.lastLesson}`
+    ? lastMatch
+      ? `${baseClean}/courses/${lastMatch[1]}#${state.lastLesson}`
       : `${baseClean}/tracks/${state.lastLesson}`
-    : `${baseClean}/courses/python-mastery`;
+    : `${baseClean}/courses/foundations-mastery`;
 
   const filteredBugs = state.bugs.filter((b) =>
     `${b.error} ${b.cause} ${b.fix}`.toLowerCase().includes(bugFilter.toLowerCase()),
@@ -227,37 +234,19 @@ export default function DashboardApp({ baseUrl }: { baseUrl: string }) {
       <div className="pp-card p-6 space-y-4">
         <div className="pp-eyebrow">Progress By Track</div>
         <div className="grid sm:grid-cols-2 gap-4">
-          {[
-            ['1.1 · Python Mastery (12 Lessons)', pyDone, 12, pyPct],
-            ['1.2 · JS & TypeScript (12 Lessons)', jsDone, 12, jsPct],
-            ['1.3 · SQL Mastery (12 Lessons)', sqlDone, 12, sqlPct],
-            ['4.0 · AI, RAG & MCP (12 Lessons)', aiDone, 12, aiPct],
-            ['7.0 · Cyber & OWASP (12 Lessons)', cybDone, 12, cybPct],
-          ].map(([label, done, total, p]) => (
-            <div key={String(label)} className="space-y-1.5 p-3.5 rounded-xl border" style={{ background: 'var(--bg-soft)', borderColor: 'var(--border)' }}>
-              <div className="flex justify-between text-xs font-bold">
-                <span>{label}</span>
-                <span style={{ color: 'var(--teal)' }}>{done}/{total} ({p}%)</span>
-              </div>
-              <div className="h-2 rounded-full overflow-hidden" style={{ background: 'var(--bg-elevated)' }}>
-                <div className="h-full" style={{ width: `${p}%`, background: 'var(--teal)' }} />
-              </div>
-            </div>
-          ))}
-          {TRACKS.filter((t) => t.id !== 'track-1').slice(0, 5).map((t) => {
-            const ls = LESSONS.filter((l) => l.trackId === t.id);
-            const done = ls.filter((l) => state.mastered.includes(l.slug)).length;
-            const p = ls.length ? Math.round((done / ls.length) * 100) : 0;
+          {HUB_LIST.map((hub) => {
+            const done = hub.items.filter((l) => state.mastered.includes(l.slug)).length;
+            const p = Math.round((done / hub.items.length) * 100);
             return (
-              <div key={t.id} className="space-y-1.5 p-3.5 rounded-xl border" style={{ background: 'var(--bg-soft)', borderColor: 'var(--border)' }}>
+              <a key={hub.slug} href={`${baseClean}/courses/${hub.slug}`} className="space-y-1.5 p-3.5 rounded-xl border transition-colors hover:opacity-90" style={{ background: 'var(--bg-soft)', borderColor: 'var(--border)' }}>
                 <div className="flex justify-between text-xs font-bold gap-2">
-                  <span className="truncate">Track {t.number} · {t.title}</span>
-                  <span style={{ color: 'var(--accent-ink)' }}>{done}/{ls.length}</span>
+                  <span className="truncate">{hub.label}</span>
+                  <span style={{ color: 'var(--teal)' }} className="shrink-0">{done}/{hub.items.length} ({p}%)</span>
                 </div>
                 <div className="h-2 rounded-full overflow-hidden" style={{ background: 'var(--bg-elevated)' }}>
-                  <div className="h-full" style={{ width: `${p}%`, background: 'var(--accent)' }} />
+                  <div className="h-full" style={{ width: `${p}%`, background: 'var(--teal)' }} />
                 </div>
-              </div>
+              </a>
             );
           })}
         </div>

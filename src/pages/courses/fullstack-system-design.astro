@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CourseHubPlayer from '@/components/CourseHubPlayer.tsx';
+import { FULLSTACK_COURSE } from '@/data/fullstack-course';
+import { withBase } from '@/lib/url';
+---
+
+<BaseLayout title="Full-Stack Web, System Design & Cloud (12 Lessons) — Prompt Panda" description="Semantic HTML, Flexbox/Grid, REST APIs, Auth/RBAC, Redis caching, queues, How Facebook Scales, Docker, GitHub Actions CI/CD, Web Vitals & Mini-Facebook Capstone.">
+  <section class="pp-container py-10 sm:py-14 space-y-6">
+    <nav class="text-xs font-code flex flex-wrap items-center gap-2 no-print" style="color: var(--ink-muted);">
+      <a href={withBase('/tracks')} class="hover:underline">Tracks</a><span>/</span>
+      <a href={withBase('/tracks#track-3')} class="hover:underline">Track 03</a><span>/</span>
+      <span style="color: var(--ink);">Full-Stack &amp; System Design (12 Lessons)</span>
+    </nav>
+    <CourseHubPlayer client:load config={FULLSTACK_COURSE} baseUrl={import.meta.env.BASE_URL || '/'} />
+  </section>
+</BaseLayout>

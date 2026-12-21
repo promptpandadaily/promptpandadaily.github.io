@@ -442,7 +442,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     category: 'Web & Networks',
     short: 'A **static site** is pre-built HTML/CSS/JS files served instantly with zero live backend server needed — **GitHub Pages** hosts them free on `github.io`.',
     analogy: 'A printed high-speed brochure handed out immediately vs. cooking a fresh meal for every single visitor.',
-    background: 'Static sites are crazy fast, nearly impossible to hack, and 100% free on GitHub Pages (with no Netlify logo!). Dynamic secret-key APIs plug in separately later when needed.',
+    background: 'Static sites are crazy fast, nearly impossible to hack, and 100% free on GitHub Pages with clean unbranded hosting. Dynamic secret-key APIs plug in separately later when needed.',
     related: ['git', 'frontend-backend', 'server'],
   },
   {

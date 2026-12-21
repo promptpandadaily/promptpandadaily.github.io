@@ -14,11 +14,11 @@ import { CERTIFICATIONS } from '@/data/certifications';
 const baseUrl = import.meta.env.BASE_URL || '/';
 const previewCards = [
   {
-    eyebrow: 'Track 00 · Zero Start',
-    title: 'Computers, Kids Logic & Day 0 Setup',
-    desc: 'From Class 2–3 basics and Scratch loops to installing VS Code, understanding shell & PATH, and debugging calmly.',
-    href: '/tracks/day-0-setup-path-debugging',
-    badge: '3 full lessons',
+    eyebrow: 'Track 00 · Full Course Live',
+    title: 'Digital ABCD, Setup & Computer Doctor',
+    desc: '12 sequential lessons: Class 2–3 basics, visual logic, hardware, scam safety, shell/Major/Minor/Build/Revision, PATH & debugging.',
+    href: '/courses/foundations-mastery',
+    badge: '12 Lessons Live',
   },
   {
     eyebrow: 'Track 01 · Flagship Full Course',
@@ -35,11 +35,11 @@ const previewCards = [
     badge: '12 Lessons Live',
   },
   {
-    eyebrow: 'Track 08 · Career Capstone',
+    eyebrow: 'Track 08 · Full Course Live',
     title: 'Forward Deployed Engineer (FDE)',
-    desc: 'Turn messy data into evaluated, secure, production AI deployments with scoping docs, ROI summaries & cert paths.',
-    href: '/tracks/fde-delivery-and-certifications',
-    badge: 'AWS AI · CS50',
+    desc: '12 sequential lessons: discovery, dirty data, scoping docs, ROI, VPC/RBAC, evals, demos, runbooks & cert strategy.',
+    href: '/courses/fde-mastery',
+    badge: '12 Lessons Live',
   },
 ];
 ---
@@ -80,7 +80,7 @@ const previewCards = [
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-1">
           {[
             [`${TRACKS.length}`, 'structured tracks'],
-            ['60', 'full course lessons'],
+            ['120', 'full course lessons'],
             [`${GLOSSARY.length}+`, 'clickable A-B-C terms'],
             [`${CERTIFICATIONS.length}`, 'cert exam paths'],
           ].map(([num, label]) => (
