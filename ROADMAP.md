@@ -20,7 +20,7 @@ A transparent, community-first plan focused on **clarity, accuracy, and zero clu
 - [x] Full SEO pack (`canonical`, JSON-LD, `sitemap.xml`, `robots.txt`), CI quality checks & community templates
 
 ## Next Up (14-Day Discoverability & Quality Sprint)
-- [ ] Complete GitHub repository metadata (description, topics, Discussions, social preview `og-card.png`, org pin)
+- [x] Complete GitHub repository metadata (description, topics, Discussions, social preview `og-card.png`, org pin)
 - [ ] Submit `sitemap.xml` to Google Search Console & Bing Webmaster Tools
 - [ ] Open 3–5 labeled `good first issue` beginner contributions
 - [ ] Add deeper worked multi-step problem sets (`print()` vs `return`, JOIN fan-out lab, real CSV cleaning walkthrough)
